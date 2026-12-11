@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://skh03081-del.github.io/">
     <meta property="og:title" content="이재영 | 게임 기획자 포트폴리오">
-    <meta property="og:description" content="EA Korea 2년 실무 경험과 15년 FC 시리즈 챔피언스 티어의 통찰, 데이터 검증으로 라이브의 해답을 설계하는 기획자 이재영입니다.">
+    <meta property="og:description" content="EA Korea·컴투스 QA 실무 경험과 15년 FC 시리즈 챔피언스 티어의 통찰, 데이터 검증으로 라이브의 해답을 설계하는 기획자 이재영입니다.">
     <meta property="og:image" content="https://skh03081-del.github.io/S.png">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -120,6 +120,27 @@
             gap: 8px;
         }
 
+        .hud-portfolio-btn {
+            background: var(--accent-gold);
+            border: 1px solid #FDE047;
+            color: #090D14;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s;
+            box-shadow: 0 2px 10px rgba(251, 191, 36, 0.28);
+        }
+
+        .hud-portfolio-btn:hover {
+            background: #FDE047;
+            transform: translateY(-1px);
+        }
+
         .hud-stat-pill {
             background: rgba(18, 28, 40, 0.92);
             border: 1px solid var(--border-subtle);
@@ -154,7 +175,7 @@
         }
 
         /* =========================================================
-           2. HERO / SELF-INTRODUCTION & CAREER/CONTACT SECTION (#6)
+           2. HERO / SELF-INTRODUCTION & CAREER/CONTACT SECTION
         ========================================================= */
         .hero-intro {
             position: relative;
@@ -186,7 +207,7 @@
 
         .marquee-item {
             width: 400px;
-            height: 330px;
+            height: 340px;
             flex-shrink: 0;
         }
 
@@ -300,7 +321,58 @@
         .hero-bio-text strong { color: #FFFFFF; font-weight: 800; }
         .hero-bio-text .gold-hl { color: #FDE047; font-weight: 800; }
 
-        /* 우측: 포트폴리오.pdf 기반 실무 경력 · 학력 · 원클릭 컨택트 보드 (#6) */
+        /* 종합 포트폴리오 PDF 바로 열람 액션 바 */
+        .hero-action-row {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-open-portfolio-pdf {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #10B981 100%);
+            color: #04150B;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 20px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.32);
+            transition: all 0.2s ease;
+        }
+
+        .btn-open-portfolio-pdf:hover {
+            background: var(--accent-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 230, 118, 0.45);
+        }
+
+        .btn-scroll-squad {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px 17px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.18s;
+        }
+
+        .btn-scroll-squad:hover {
+            border-color: var(--accent-green);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        /* 우측: 실무 경력(컴투스 재직 중 + EA Korea 2년) · 교육 · 학력 & 컨택트 보드 */
         .career-profile-card {
             background: rgba(14, 22, 33, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -358,6 +430,11 @@
             padding: 8px 11px;
         }
 
+        .cp-item.current-career {
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+
         .cp-item.highlight-career {
             background: linear-gradient(90deg, rgba(0, 230, 118, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
             border-color: rgba(0, 230, 118, 0.38);
@@ -370,10 +447,11 @@
             border-radius: 4px;
             flex-shrink: 0;
             margin-top: 2px;
-            min-width: 48px;
+            min-width: 52px;
             text-align: center;
         }
 
+        .cp-tag.now  { background: var(--accent-gold); color: #090D14; }
         .cp-tag.work { background: var(--accent-green); color: #04150B; }
         .cp-tag.edu  { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
         .cp-tag.univ { background: rgba(255, 255, 255, 0.1); color: var(--text-sub); }
@@ -401,6 +479,23 @@
             color: var(--accent-gold);
         }
 
+        .cp-period.live-dot {
+            color: var(--accent-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cp-period.live-dot::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            display: inline-block;
+        }
+
         .cp-desc {
             font-size: 0.78rem;
             color: var(--text-muted);
@@ -409,7 +504,6 @@
             line-height: 1.4;
         }
 
-        /* 원클릭 이메일/연락처 복사 바 */
         .cp-contact-row {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
@@ -446,14 +540,14 @@
             gap: 6px;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: ellipsis;
+            white-space: nowrap;
         }
 
         .contact-copy-btn i.lead-ic { color: var(--accent-green); }
         .contact-copy-btn i.copy-ic { color: var(--text-muted); font-size: 0.72rem; }
 
         /* =========================================================
-           3. 4-3-3 TACTICAL PITCH + SPOTLIGHT FILTER (#3) + CHEMISTRY (#4)
+           3. 4-3-3 TACTICAL PITCH + SPOTLIGHT FILTER
         ========================================================= */
         .squad-section {
             max-width: 1400px;
@@ -536,7 +630,6 @@
             font-weight: 800;
         }
 
-        /* [#3] 포메이션을 깨지 않는 전술 스포트라이트 필터 바 */
         .spotlight-filter-bar {
             display: flex;
             align-items: center;
@@ -597,7 +690,7 @@
             color: var(--text-muted);
         }
 
-        /* FIFA 국제 표준 105 : 68 경기장 (내부 배경 레이어 분리로 호버 툴팁 잘림 방지!) */
+        /* FIFA 국제 표준 105 : 68 경기장 (overflow: visible 유지로 상단 말풍선이 절대 잘리지 않음) */
         .stadium-pitch {
             position: relative;
             width: 100%;
@@ -637,41 +730,6 @@
             pointer-events: none;
         }
 
-        /* [#4] 실시간 패스 라인(케미스트리) 점등 애니메이션 */
-        .chem-line {
-            stroke: rgba(0, 230, 118, 0.23);
-            stroke-width: 1.8;
-            stroke-dasharray: 6 6;
-            transition: stroke 0.22s ease, stroke-width 0.22s ease, opacity 0.22s ease;
-        }
-
-        .chem-line.is-dim {
-            opacity: 0.12;
-        }
-
-        .chem-line.is-lit {
-            stroke: #00FF88;
-            stroke-width: 3.4;
-            stroke-dasharray: 9 6;
-            opacity: 1;
-            filter: drop-shadow(0 0 6px rgba(0, 230, 118, 0.85));
-            animation: passFlow 0.75s linear infinite;
-        }
-
-        .chem-line.is-lit-gold {
-            stroke: #FDE047;
-            stroke-width: 3.4;
-            stroke-dasharray: 9 6;
-            opacity: 1;
-            filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.9));
-            animation: passFlow 0.75s linear infinite;
-        }
-
-        @keyframes passFlow {
-            from { stroke-dashoffset: 30; }
-            to   { stroke-dashoffset: 0; }
-        }
-
         /* 좌(FW 3) -> 중좌(MF 3) -> 중우(DF 4) -> 우(GK 1) 4열 그리드 */
         .formation-columns {
             position: relative;
@@ -686,10 +744,17 @@
         }
 
         .pitch-col {
+            position: relative;
+            z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             height: 100%;
+        }
+
+        /* 호버한 열과 슬롯이 다른 모든 카드보다 무조건 위에 올라오도록 z-index 승격! */
+        .pitch-col:hover {
+            z-index: 100;
         }
 
         .pitch-col.fw-col {
@@ -710,6 +775,21 @@
 
         .pitch-col.gk-col {
             justify-content: center;
+        }
+
+        .slot-rw, .slot-st, .slot-lw,
+        .slot-rcm, .slot-cam, .slot-lcm,
+        .slot-rb, .slot-rcb, .slot-lcb, .slot-lb,
+        .slot-gk {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slot-rw:hover, .slot-st:hover, .slot-lw:hover,
+        .slot-rcm:hover, .slot-cam:hover, .slot-lcm:hover,
+        .slot-rb:hover, .slot-rcb:hover, .slot-lcb:hover, .slot-lb:hover,
+        .slot-gk:hover {
+            z-index: 200;
         }
 
         .slot-st               { transform: translateX(-12px); }
@@ -752,10 +832,9 @@
 
         .player-float-wrap:hover {
             animation-play-state: paused;
-            z-index: 60;
+            z-index: 220;
         }
 
-        /* 사용자 최종 지정 크기 유지: width 212px, thumb height 95px */
         .player-card {
             width: 212px;
             background: #101926;
@@ -788,13 +867,7 @@
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 24px rgba(251, 191, 36, 0.55);
         }
 
-        /* 케미스트리 연계 파트너 하이라이트 */
-        .player-card.chem-partner {
-            border-color: rgba(0, 230, 118, 0.78);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 230, 118, 0.28);
-        }
-
-        /* 스포트라이트 필터 상태 (#3) */
+        /* 스포트라이트 필터 상태 */
         .player-card.filter-dimmed {
             opacity: 0.22;
             filter: grayscale(0.8);
@@ -815,23 +888,23 @@
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.55);
         }
 
-        /* [#4] 호버 시 뜨는 전술 요약 툴팁 */
+        /* 모든 카드의 말풍선이 카드 위쪽으로 선명하게 열려 밑 카드에 절대 가려지지 않음 */
         .pc-hover-tooltip {
             position: absolute;
             left: 50%;
             bottom: calc(100% + 10px);
             transform: translateX(-50%) translateY(6px);
-            width: 248px;
-            background: rgba(9, 15, 24, 0.97);
+            width: 252px;
+            background: rgba(9, 15, 24, 0.98);
             border: 1.5px solid var(--accent-green);
             border-radius: 9px;
-            padding: 9px 11px;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9);
+            padding: 10px 12px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92);
             pointer-events: none;
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-            z-index: 90;
+            z-index: 300;
         }
 
         .player-card.captain-card .pc-hover-tooltip {
@@ -853,23 +926,6 @@
             border-color: var(--accent-gold) transparent transparent transparent;
         }
 
-        /* 상단 줄 카드(RB 등)는 툴팁이 아래쪽으로 열려 화면 밖 잘림 원천 방지 */
-        .pc-hover-tooltip.tip-below {
-            bottom: auto;
-            top: calc(100% + 10px);
-            transform: translateX(-50%) translateY(-6px);
-        }
-
-        .pc-hover-tooltip.tip-below::after {
-            top: auto;
-            bottom: 100%;
-            border-color: transparent transparent var(--accent-green) transparent;
-        }
-
-        .player-card.captain-card .pc-hover-tooltip.tip-below::after {
-            border-color: transparent transparent var(--accent-gold) transparent;
-        }
-
         .player-card:hover .pc-hover-tooltip {
             opacity: 1;
             visibility: visible;
@@ -878,7 +934,7 @@
 
         .tip-sub {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.71rem;
             font-weight: 800;
             color: var(--accent-green);
             margin-bottom: 3px;
@@ -890,9 +946,9 @@
 
         .tip-desc {
             margin: 0;
-            font-size: 0.77rem;
+            font-size: 0.78rem;
             color: #F1F5F9;
-            line-height: 1.44;
+            line-height: 1.45;
         }
 
         .pc-header-row {
@@ -1324,7 +1380,7 @@
         }
 
         /* =========================================================
-           5. PROJECT DETAIL MODAL (#1 포지션 연속 이동 + #2 딥링크 & 로더)
+           5. PROJECT & PORTFOLIO DETAIL MODAL
         ========================================================= */
         .modal-backdrop {
             display: none;
@@ -1400,7 +1456,6 @@
             flex-wrap: wrap;
         }
 
-        /* [#1] 이전/다음 포지션 연속 탐색 컨트롤러 */
         .pos-nav-cluster {
             display: inline-flex;
             align-items: center;
@@ -1439,7 +1494,6 @@
             border-right: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* [#2] 직통 링크 복사 버튼 */
         .share-link-btn,
         .toggle-sidebar-btn {
             background: rgba(255, 255, 255, 0.06);
@@ -1475,7 +1529,6 @@
 
         .modal-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
 
-        /* 다중 기획서 전환 데크 */
         .modal-doc-deck {
             display: none;
             background: linear-gradient(180deg, #172334 0%, #101926 100%);
@@ -1794,7 +1847,6 @@
             justify-content: center;
         }
 
-        /* [#2] 전술 PDF 로딩 스피너 */
         .pdf-loading-overlay {
             position: absolute;
             inset: 0;
@@ -1809,9 +1861,7 @@
             transition: opacity 0.3s ease;
         }
 
-        .pdf-loading-overlay.is-loaded {
-            opacity: 0;
-        }
+        .pdf-loading-overlay.is-loaded { opacity: 0; }
 
         .tactical-spinner {
             width: 38px;
@@ -1843,7 +1893,6 @@
             display: block;
         }
 
-        /* 세로형 A4 PDF 기본 노출 = 화면 높이의 5/6 */
         .pdf-embed-frame.portrait-default {
             width: 730px;
             width: min(100%, calc(85cqh + 36px));
@@ -1898,7 +1947,6 @@
         .file-action-text h4 { margin: 0 0 3px 0; font-size: 0.98rem; color: #FFFFFF; }
         .file-action-text p { margin: 0; font-size: 0.84rem; color: var(--text-sub); }
 
-        /* 클립보드 복사 알림 토스트 */
         .copy-toast {
             position: fixed;
             bottom: 26px;
@@ -2029,7 +2077,10 @@
             </div>
         </div>
         <div class="hud-badges tactical-font">
-            <span class="hud-stat-pill gold">EA KOREA <strong>2Y QA EXP</strong></span>
+            <button type="button" class="hud-portfolio-btn" onclick="openMasterPortfolio()">
+                <i class="fas fa-file-pdf"></i> 종합 포트폴리오 PDF
+            </button>
+            <span class="hud-stat-pill gold">CAREER <strong>EA KOREA · COM2US</strong></span>
             <span class="hud-stat-pill gold">FC SERIES <strong>15Y+ · CHAMPIONS</strong></span>
             <button type="button" class="hud-contact-btn" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
                 <i class="fas fa-envelope"></i> skh03081@naver.com
@@ -2084,18 +2135,41 @@
                 </div>
 
                 <p class="hero-bio-text">
-                    약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고, 현재도 <span class="gold-hl">챔피언스 티어를 유지</span>하며 라이브 메타와 유저 동향을 최전선에서 체감하고 있습니다. <strong>EA Korea Gameplay 밸런스 QA 실무 경험</strong>으로 다진 개발~라이브 전 과정의 이해도에 <strong>정량 데이터 리서치와 Excel/VBA 검증 도구(결함 0%)</strong>를 더해, 유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
+                    약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고, 현재도 <span class="gold-hl">챔피언스 티어를 유지</span>하며 라이브 메타와 유저 동향을 최전선에서 체감하고 있습니다. <strong>EA Korea 및 컴투스(Com2uS) QA 실무 경험</strong>으로 다진 개발~라이브 전 과정의 이해도에 <strong>정량 데이터 리서치와 Excel/VBA 검증 도구(결함 0%)</strong>를 더해, 유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
                 </p>
+
+                <!-- 종합 포트폴리오 원본 PDF 바로 열람 버튼 -->
+                <div class="hero-action-row">
+                    <button type="button" class="btn-open-portfolio-pdf" onclick="openMasterPortfolio()">
+                        <i class="fas fa-file-pdf"></i> 종합 포트폴리오 원본 보기 (36p PDF)
+                    </button>
+                    <a href="#squad-pitch-section" class="btn-scroll-squad">
+                        <i class="fas fa-futbol" style="color:var(--accent-green);"></i> 4-3-3 프로젝트 스쿼드 보기 ↓
+                    </a>
+                </div>
             </div>
 
-            <!-- [#6] 포트폴리오.pdf 기반 실무 경력 · 교육 · 학력 & 원클릭 컨택트 카드 -->
+            <!-- 실무 경력(컴투스 재직 중 + EA Korea) · 교육 · 학력 & 컨택트 카드 -->
             <div class="career-profile-card">
                 <div class="cp-header">
                     <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER & PROFILE SUMMARY</span>
-                    <span class="cp-exp-badge tactical-font">QA → GAME DESIGNER</span>
+                    <span class="cp-exp-badge tactical-font">LIVE QA & GAME DESIGN</span>
                 </div>
 
                 <div class="cp-timeline">
+                    <!-- 현재 진행형 컴투스 경력 반영 -->
+                    <div class="cp-item current-career">
+                        <span class="cp-tag now tactical-font">재직중</span>
+                        <div class="cp-body">
+                            <div class="cp-top-line">
+                                <strong>컴투스 (Com2uS) — 게임 QA</strong>
+                                <span class="cp-period live-dot">2026.10 ~ 현재</span>
+                            </div>
+                            <span class="cp-desc">상용 라이브 및 신규 빌드 품질 검증, 인게임·아웃게임 시스템 및 유저 경험 테스트 수행 중</span>
+                        </div>
+                    </div>
+
+                    <!-- EA Korea 경력 -->
                     <div class="cp-item highlight-career">
                         <span class="cp-tag work tactical-font">경력</span>
                         <div class="cp-body">
@@ -2107,6 +2181,7 @@
                         </div>
                     </div>
 
+                    <!-- 게임 기획 양성 교육 -->
                     <div class="cp-item">
                         <span class="cp-tag edu tactical-font">교육</span>
                         <div class="cp-body">
@@ -2114,21 +2189,11 @@
                                 <strong>유니티 엔진 기반 모바일 게임 기획자 양성</strong>
                                 <span class="cp-period">2025.06 ~ 2026.01</span>
                             </div>
-                            <span class="cp-desc">10인 기업 연계 팀 협업 프로젝트, 시스템·레벨·UI/UX 명세 및 VBA 툴 개발</span>
+                            <span class="cp-desc">10인 기업 연계 팀 협업 프로젝트, 시스템·레벨·UI/UX 명세 및 VBA 자동화 툴 개발</span>
                         </div>
                     </div>
 
-                    <div class="cp-item">
-                        <span class="cp-tag edu tactical-font">교육</span>
-                        <div class="cp-body">
-                            <div class="cp-top-line">
-                                <strong>데이터 분석 청년 인재 양성 과정</strong>
-                                <span class="cp-period">2022.06 ~ 2022.08</span>
-                            </div>
-                            <span class="cp-desc">Python · QGIS 기반 다변량 데이터 전처리, 가중치 모델링 및 시각화 프로젝트</span>
-                        </div>
-                    </div>
-
+                    <!-- 학력 -->
                     <div class="cp-item">
                         <span class="cp-tag univ tactical-font">학력</span>
                         <div class="cp-body">
@@ -2162,7 +2227,7 @@
                     <span class="squad-badge tactical-font">4-3-3</span>
                     PROJECT STARTING XI
                 </h2>
-                <p class="squad-subhint">카드에 마우스를 올리면 전술 연계 라인이 점등되며, 클릭 시 상세 기획서(PDF)와 시뮬레이터가 열립니다.</p>
+                <p class="squad-subhint">왼쪽 공격진(FW)부터 골키퍼(GK)까지 각 포지션 카드를 클릭하면 기획서(PDF)와 시뮬레이터가 열립니다.</p>
             </div>
             <div class="view-controls">
                 <button type="button" class="view-toggle-btn active" id="btnPitchView" onclick="switchSquadView('pitch')">
@@ -2174,7 +2239,7 @@
             </div>
         </div>
 
-        <!-- [#3] 포메이션을 유지한 채 역량별 카드만 점등시키는 전술 스포트라이트 필터 -->
+        <!-- 포메이션 유지 스포트라이트 필터 -->
         <div class="spotlight-filter-bar">
             <div class="sf-pills">
                 <span class="sf-label tactical-font"><i class="fas fa-crosshairs"></i> TACTICAL FILTER</span>
@@ -2187,7 +2252,7 @@
             <span class="sf-hint"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent-green);"></i> 역량 탭 선택 시 해당 포지션이 하이라이트됩니다</span>
         </div>
 
-        <!-- [A] FIFA 표준 105:68 가로형 축구 경기장 전술 보드 (좌 FW 3 -> MF 3 -> DF 4 -> 우 GK 1) -->
+        <!-- [A] FIFA 표준 105:68 가로형 축구 경기장 전술 보드 (바닥 점선 제거 완료) -->
         <div class="stadium-pitch" id="pitchBoard">
             <div class="pitch-turf-backdrop"></div>
 
@@ -2200,14 +2265,14 @@
                 <circle cx="525" cy="340" r="88" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
                 <circle cx="525" cy="340" r="4.5" fill="rgba(255,255,255,0.45)"/>
 
-                <!-- 좌측 상대 진영 페널티 에어리어 (FW 공격 구역) -->
+                <!-- 좌측 페널티 에어리어 -->
                 <rect x="25" y="146" width="158" height="388" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="25" y="252" width="53" height="176" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="9" y="303" width="16" height="74" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
                 <circle cx="130" cy="340" r="3.5" fill="rgba(255,255,255,0.4)"/>
                 <path d="M 183 270 A 88 88 0 0 1 183 410" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.2"/>
 
-                <!-- 우측 아군 진영 페널티 에어리어 (GK 수비 구역) -->
+                <!-- 우측 페널티 에어리어 -->
                 <rect x="867" y="146" width="158" height="388" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="972" y="252" width="53" height="176" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="1025" y="303" width="16" height="74" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
@@ -2219,40 +2284,6 @@
                 <path d="M 1010 25 A 15 15 0 0 0 1025 40" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
                 <path d="M 40 655 A 15 15 0 0 0 25 640" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
                 <path d="M 1025 640 A 15 15 0 0 0 1010 655" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
-
-                <!-- [#4] 실시간 호버 점등 케미스트리 패스 라인 (data-nodes로 포지션 인덱스 양방향 연결) -->
-                <g id="chemistryLinesGroup">
-                    <!-- FW 삼각 연계 -->
-                    <line class="chem-line" data-nodes="0,1" x1="170" y1="155" x2="150" y2="340"/>
-                    <line class="chem-line" data-nodes="1,2" x1="150" y1="340" x2="170" y2="525"/>
-                    <!-- MF <-> FW 패스 라인 -->
-                    <line class="chem-line" data-nodes="0,3" x1="435" y1="175" x2="170" y2="155"/>
-                    <line class="chem-line" data-nodes="0,4" x1="412" y1="340" x2="170" y2="155"/>
-                    <line class="chem-line" data-nodes="1,3" x1="435" y1="175" x2="150" y2="340"/>
-                    <line class="chem-line" data-nodes="1,4" x1="412" y1="340" x2="150" y2="340"/>
-                    <line class="chem-line" data-nodes="1,5" x1="435" y1="505" x2="150" y2="340"/>
-                    <line class="chem-line" data-nodes="2,4" x1="412" y1="340" x2="170" y2="525"/>
-                    <line class="chem-line" data-nodes="2,5" x1="435" y1="505" x2="170" y2="525"/>
-                    <!-- MF 내부 연계 -->
-                    <line class="chem-line" data-nodes="3,4" x1="435" y1="175" x2="412" y2="340"/>
-                    <line class="chem-line" data-nodes="4,5" x1="412" y1="340" x2="435" y2="505"/>
-                    <!-- DF <-> MF 빌드업 라인 -->
-                    <line class="chem-line" data-nodes="3,6" x1="678" y1="102" x2="435" y2="175"/>
-                    <line class="chem-line" data-nodes="3,7" x1="700" y1="255" x2="435" y2="175"/>
-                    <line class="chem-line" data-nodes="4,7" x1="700" y1="255" x2="412" y2="340"/>
-                    <line class="chem-line" data-nodes="4,8" x1="700" y1="425" x2="412" y2="340"/>
-                    <line class="chem-line" data-nodes="5,8" x1="700" y1="425" x2="435" y2="505"/>
-                    <line class="chem-line" data-nodes="5,9" x1="678" y1="578" x2="435" y2="505"/>
-                    <!-- DF 포백 라인 연계 -->
-                    <line class="chem-line" data-nodes="6,7" x1="678" y1="102" x2="700" y2="255"/>
-                    <line class="chem-line" data-nodes="7,8" x1="700" y1="255" x2="700" y2="425"/>
-                    <line class="chem-line" data-nodes="8,9" x1="700" y1="425" x2="678" y2="578"/>
-                    <!-- GK <-> DF 최후방 빌드업 -->
-                    <line class="chem-line" data-nodes="7,10" x1="920" y1="340" x2="700" y2="255"/>
-                    <line class="chem-line" data-nodes="8,10" x1="920" y1="340" x2="700" y2="425"/>
-                    <line class="chem-line" data-nodes="6,10" x1="920" y1="340" x2="678" y2="102"/>
-                    <line class="chem-line" data-nodes="9,10" x1="920" y1="340" x2="678" y2="578"/>
-                </g>
             </svg>
 
             <div class="formation-columns">
@@ -2262,8 +2293,8 @@
                     <!-- 0: FCO 라이브 서비스 개선 -->
                     <div class="slot-rw">
                         <div class="player-float-wrap float-1">
-                            <div class="player-card captain-card" data-idx="0" data-cats="fco research" onmouseenter="highlightChemistry(0, true)" onmouseleave="resetChemistry()" onclick="openModal(0)">
-                                <div class="pc-hover-tooltip tip-below">
+                            <div class="player-card captain-card" data-idx="0" data-cats="fco research" onclick="openModal(0)">
+                                <div class="pc-hover-tooltip">
                                     <span class="tip-sub">EA Korea 실무 기반 · 로빙 스루 & 수비 AI</span>
                                     <p class="tip-desc">로빙 스루 83% 급감 원인(수비 AI 간접 너프) 규명 및 2,000건+ 유저 여론·패치 영향도 검증</p>
                                 </div>
@@ -2286,7 +2317,7 @@
                     <!-- 1: MLB 9이닝스 라이벌 분석 -->
                     <div class="slot-st">
                         <div class="player-float-wrap float-2">
-                            <div class="player-card captain-card" data-idx="1" data-cats="fco research collab" onmouseenter="highlightChemistry(1, true)" onmouseleave="resetChemistry()" onclick="openModal(1)">
+                            <div class="player-card captain-card" data-idx="1" data-cats="fco research collab" onclick="openModal(1)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">스포츠 라이브 · 과금 효율 & UX/QA 명세</span>
                                     <p class="tip-desc">무과금(94.4) vs 과금(108.3) 3주 육성 비교, 랭킹전·라인업 조작 90% 단축 및 QA 예외 설계</p>
@@ -2314,7 +2345,7 @@
                     <!-- 2: FCO 신규 시스템 설계 -->
                     <div class="slot-lw">
                         <div class="player-float-wrap float-3">
-                            <div class="player-card captain-card" data-idx="2" data-cats="fco research collab" onmouseenter="highlightChemistry(2, true)" onmouseleave="resetChemistry()" onclick="openModal(2)">
+                            <div class="player-card captain-card" data-idx="2" data-cats="fco research collab" onclick="openModal(2)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">FC ONLINE 신규 제안 · 감독의 전술 노트</span>
                                     <p class="tip-desc">수집-조합-시너지-성장 루프, 매니저 시즌 패스(1,900 FC)·감독팩 투트랙 BM 및 UI 설계</p>
@@ -2341,8 +2372,8 @@
                     <!-- 3: 다인 협업 프로젝트 (코코두기) -->
                     <div class="slot-rcm">
                         <div class="player-float-wrap float-4">
-                            <div class="player-card" data-idx="3" data-cats="data collab" onmouseenter="highlightChemistry(3, false)" onmouseleave="resetChemistry()" onclick="openModal(3)">
-                                <div class="pc-hover-tooltip tip-below">
+                            <div class="player-card" data-idx="3" data-cats="data collab" onclick="openModal(3)">
+                                <div class="pc-hover-tooltip">
                                     <span class="tip-sub">10인 기업 연계 협업 · VBA 데이터 매니저</span>
                                     <p class="tip-desc">자체 개발 VBA 입력기로 휴먼 에러 0%·효율 30%↑, Figma UI 명세 및 단계별 튜토리얼 설계</p>
                                 </div>
@@ -2365,7 +2396,7 @@
                     <!-- 4: 던파 라이브 이벤트·BM 분석 -->
                     <div class="slot-cam">
                         <div class="player-float-wrap float-5">
-                            <div class="player-card" data-idx="4" data-cats="research" onmouseenter="highlightChemistry(4, false)" onmouseleave="resetChemistry()" onclick="openModal(4)">
+                            <div class="player-card" data-idx="4" data-cats="research" onclick="openModal(4)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">Open API 표본 리서치 · 차세대 패스 BM</span>
                                     <p class="tip-desc">실유저 API 데이터로 세팅 불균형 이탈 구간을 입증하고 후결제 소급형 패스 및 DW 검증안 수립</p>
@@ -2389,7 +2420,7 @@
                     <!-- 5: 자체 개발 축구 전략 리듬 -->
                     <div class="slot-lcm">
                         <div class="player-float-wrap float-6">
-                            <div class="player-card" data-idx="5" data-cats="fco collab" onmouseenter="highlightChemistry(5, false)" onmouseleave="resetChemistry()" onclick="openModal(5)">
+                            <div class="player-card" data-idx="5" data-cats="fco collab" onclick="openModal(5)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">RHYTHM ELEVEN · 축구 전략 + 리듬 1인 개발</span>
                                     <p class="tip-desc">포지션 거리·패스 판단 연동 9단계 동적 난이도(DDA) 설계 및 화면 설계도·포스트모템 완수</p>
@@ -2416,8 +2447,8 @@
                     <!-- 6: 배틀그라운드 신규 총기 기획 -->
                     <div class="slot-rb">
                         <div class="player-float-wrap float-7">
-                            <div class="player-card" data-idx="6" data-cats="research data" onmouseenter="highlightChemistry(6, false)" onmouseleave="resetChemistry()" onclick="openModal(6)">
-                                <div class="pc-hover-tooltip tip-below">
+                            <div class="player-card" data-idx="6" data-cats="research data" onclick="openModal(6)">
+                                <div class="pc-hover-tooltip">
                                     <span class="tip-sub">AN-94 : The Learning Bridge · VBA 검증</span>
                                     <p class="tip-desc">초기 이탈률(39.6%)·DMR 격차 분석 기반 2점사 브릿지 총기 기획 및 엑셀 TTK 시뮬레이션</p>
                                 </div>
@@ -2440,7 +2471,7 @@
                     <!-- 7: 자체 개발 디펜스 게임 -->
                     <div class="slot-rcb">
                         <div class="player-float-wrap float-8">
-                            <div class="player-card" data-idx="7" data-cats="data" onmouseenter="highlightChemistry(7, false)" onmouseleave="resetChemistry()" onclick="openModal(7)">
+                            <div class="player-card" data-idx="7" data-cats="data" onclick="openModal(7)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">실시간 경로 탐색(Mazing) 레벨 & 밸런싱</span>
                                     <p class="tip-desc">타워 배치가 적 동선이 되는 레벨 시스템 구축 및 Excel 성장 곡선 시뮬레이션(2시간+ 몰입)</p>
@@ -2464,7 +2495,7 @@
                     <!-- 8: 아크레이더스 PVPVE 분석 -->
                     <div class="slot-lcb">
                         <div class="player-float-wrap float-9">
-                            <div class="player-card" data-idx="8" data-cats="research" onmouseenter="highlightChemistry(8, false)" onmouseleave="resetChemistry()" onclick="openModal(8)">
+                            <div class="player-card" data-idx="8" data-cats="research" onclick="openModal(8)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">PVPVE 장르 리텐션 방어 & 레이드 생태계</span>
                                     <p class="tip-desc">하드코어 이탈을 방어하는 PVE 협동 레이드 상성 구조와 부위 파괴-거점 성장 루프 도식화</p>
@@ -2488,7 +2519,7 @@
                     <!-- 9: 데이터 기반 입지 분석 (약국) -->
                     <div class="slot-lb">
                         <div class="player-float-wrap float-10">
-                            <div class="player-card" data-idx="9" data-cats="data" onmouseenter="highlightChemistry(9, false)" onmouseleave="resetChemistry()" onclick="openModal(9)">
+                            <div class="player-card" data-idx="9" data-cats="data" onclick="openModal(9)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">서울시 공공 야간약국 최적 입지 데이터 분석</span>
                                     <p class="tip-desc">시민 불만 정량화 및 Python·QGIS 7개 복합 변수 가중치 정규화로 최적 입지 1순위 도출</p>
@@ -2514,7 +2545,7 @@
                 <div class="pitch-col gk-col">
                     <div class="slot-gk">
                         <div class="player-float-wrap float-11">
-                            <div class="player-card" data-idx="10" data-cats="data" onmouseenter="highlightChemistry(10, false)" onmouseleave="resetChemistry()" onclick="openModal(10)">
+                            <div class="player-card" data-idx="10" data-cats="data" onclick="openModal(10)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">최후방 밸런스 검증 수문장 · VBA 시뮬레이터</span>
                                     <p class="tip-desc">정규분포 기반 치명타·회피 기댓값 수식화 및 대량 반복 매크로로 데이터 검토 시간 70% 단축</p>
@@ -2550,7 +2581,7 @@
                 <span class="squad-badge tactical-font" style="background: var(--accent-gold);">FIT</span>
                 LIVE SERVICE CAPABILITIES & WORKFLOW
             </h2>
-            <p class="squad-subhint">EA Korea 밸런스 QA 실무 경험과 15년 FC 시리즈 플레이 통찰을 바탕으로 라이브 기획 실무에 즉시 기여합니다.</p>
+            <p class="squad-subhint">EA Korea·컴투스 QA 실무 경험과 15년 FC 시리즈 플레이 통찰을 바탕으로 라이브 기획 실무에 즉시 기여합니다.</p>
         </div>
 
         <div class="cap-role-grid">
@@ -2637,10 +2668,10 @@
                 <ul class="cap-points-list">
                     <li>
                         <div class="cap-point-head">
-                            <strong>EA Korea 실무 기반 개발~라이브 프로세스</strong>
-                            <span class="cap-proof-tag">EA 실무 2년</span>
+                            <strong>EA Korea · 컴투스 실무 기반 프로세스</strong>
+                            <span class="cap-proof-tag">현업 QA 실무</span>
                         </div>
-                        <p>EA Korea Gameplay 밸런스 QA 근무를 통해 체득한 개발 초기~라이브 전 과정 워크플로우와 Jira·Confluence 협업 체계에 익숙합니다.</p>
+                        <p>EA Korea 및 컴투스 현업 QA 근무를 통해 체득한 개발 초기~라이브 전 단계 워크플로우와 Jira·Confluence 협업 체계에 익숙합니다.</p>
                     </li>
                     <li>
                         <div class="cap-point-head">
@@ -2676,8 +2707,11 @@
     </section>
 
     <footer class="site-footer">
-        <div><strong>이재영 (LEE JAE YOUNG)</strong> — Game Designer Portfolio · EA Korea 2Y Balance QA & 15+ Years FC Series Experience</div>
+        <div><strong>이재영 (LEE JAE YOUNG)</strong> — Game Designer Portfolio · EA Korea & Com2uS QA Experience · 15+ Years FC Series</div>
         <div class="footer-contact-links">
+            <button type="button" class="footer-copy-chip" onclick="openMasterPortfolio()">
+                <i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i> 종합 포트폴리오 (36p PDF) 열기
+            </button>
             <button type="button" class="footer-copy-chip" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
                 <i class="fas fa-envelope" style="color:var(--accent-green);"></i> skh03081@naver.com (클릭 복사)
             </button>
@@ -2687,7 +2721,7 @@
         </div>
     </footer>
 
-    <!-- 5. PROJECT DETAIL MODAL -->
+    <!-- 5. PROJECT & PORTFOLIO DETAIL MODAL -->
     <div id="projectModal" class="modal-backdrop">
         <div class="modal-panel">
             <div class="modal-top">
@@ -2696,8 +2730,7 @@
                     <h2 id="modalTitle">프로젝트명</h2>
                 </div>
                 <div class="modal-top-right">
-                    <!-- [#1] 모달을 닫지 않고 11개 포지션을 연속으로 넘겨보는 컨트롤러 -->
-                    <div class="pos-nav-cluster">
+                    <div class="pos-nav-cluster" id="posNavCluster">
                         <button type="button" class="pos-nav-btn" id="prevProjBtn" onclick="navigateProject(-1)" title="키보드 왼쪽 방향키(←)">
                             ◀ 이전
                         </button>
@@ -2707,8 +2740,7 @@
                         </button>
                     </div>
 
-                    <!-- [#2] 현재 열람 중인 기획서 직통 URL 복사 -->
-                    <button type="button" class="share-link-btn" onclick="copyCurrentProjectLink()" title="이 기획서가 바로 열리는 링크 복사">
+                    <button type="button" class="share-link-btn" onclick="copyCurrentProjectLink()" title="이 문서가 바로 열리는 링크 복사">
                         <i class="fas fa-link" style="color:var(--accent-green);"></i> 링크 복사
                     </button>
 
@@ -2736,7 +2768,7 @@
                 <aside class="modal-left-info" id="modalLeftInfo">
                     <div class="modal-summary-box" id="modalDesc"></div>
                     <div class="modal-ach-stack" id="modalAchievements"></div>
-                    <div class="modal-kbd-hint">💡 키보드 <strong>← / →</strong> 방향키로 이전·다음 포지션 기획서를 연속 열람할 수 있습니다.</div>
+                    <div class="modal-kbd-hint" id="modalKbdHint">💡 키보드 <strong>← / →</strong> 방향키로 이전·다음 포지션 기획서를 연속 열람할 수 있습니다.</div>
                 </aside>
                 <section class="modal-right-stage" id="modalViewerBox"></section>
             </div>
@@ -2753,9 +2785,30 @@
     <script>
         var currentProjIndex = 0;
         var currentAssetIndex = 0;
+        var isMasterPortfolioOpen = false;
         var toastTimer = null;
 
-        // 클립보드 복사 & 토스트 알림 (#2, #6)
+        // 종합 포트폴리오(36p PDF) 메타 데이터
+        var masterPortfolioDoc = {
+            tag: "MASTER PORTFOLIO · 36 PAGES PDF",
+            title: "이재영 종합 게임 기획 포트폴리오 (36p)",
+            desc: "이력 및 실무 경력 소개부터 1인 개발(RHYTHM ELEVEN), 10인 협업(코코두기), FCO 밸런스 개선안 및 신규 시스템(감독의 전술 노트), 배틀그라운드 AN-94 기획, 데이터 분석 프로젝트까지 핵심 과정을 한 권으로 집약한 종합 포트폴리오입니다.",
+            achievements: [
+                { title: "Part 1 · 게임 기획 & 개발 프로젝트", desc: "축구 전략 리듬 게임 'RHYTHM ELEVEN' 1인 개발 및 10인 협업 프로젝트 '코코두기'(VBA 데이터 매니저 결함 0%·Figma 명세) 수록" },
+                { title: "Part 2 · 라이브 밸런스 & 신규 시스템 제안", desc: "EA Korea 실무 기반 FCO 로빙 스루·수비 AI 밸런스 개선안, FCO '감독의 전술 노트' 시스템·BM, 배그 브릿지 총기 기획 수록" },
+                { title: "Part 3 · 정량 데이터 모델링 & 이력 요약", desc: "Python·QGIS 복합 가중치 기반 최적 입지 데이터 분석 및 실무 협업 툴킷·경력 사항 수록" }
+            ],
+            assets: [
+                {
+                    type: "pdf",
+                    title: "종합 포트폴리오 원본 (36p)",
+                    url: "포트폴리오.pdf",
+                    altUrls: ["Portfolio.pdf", "portfolio.pdf", "P0.pdf"],
+                    portrait: false
+                }
+            ]
+        };
+
         window.copyText = function(text, msg) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(function() {
@@ -2792,13 +2845,15 @@
             }, 2300);
         }
 
-        // 현재 열린 프로젝트 직통 딥링크 복사 (#2)
         window.copyCurrentProjectLink = function() {
             var base = window.location.href.split('#')[0];
+            if (isMasterPortfolioOpen) {
+                copyText(base + '#portfolio', '[종합 포트폴리오 PDF] 직통 링크가 복사되었습니다!');
+                return;
+            }
             var hash = '#project-' + currentProjIndex + (currentAssetIndex > 0 ? '-' + currentAssetIndex : '');
-            var fullUrl = base + hash;
             var pTitle = projectsData[currentProjIndex] ? projectsData[currentProjIndex].title : '기획서';
-            copyText(fullUrl, '[' + pTitle + '] 직통 링크가 복사되었습니다!');
+            copyText(base + hash, '[' + pTitle + '] 직통 링크가 복사되었습니다!');
         };
 
         function handleMlbThumbError(img) {
@@ -2817,45 +2872,6 @@
             }
         }
 
-        // [#4] 호버 시 전술 패스 라인(케미스트리) 점등 & 연계 파트너 카드 강조
-        window.highlightChemistry = function(idx, isCaptain) {
-            var lines = document.querySelectorAll('#chemistryLinesGroup .chem-line');
-            var partnerSet = {};
-
-            for (var i = 0; i < lines.length; i++) {
-                var nodes = (lines[i].getAttribute('data-nodes') || '').split(',');
-                var n0 = parseInt(nodes[0], 10);
-                var n1 = parseInt(nodes[1], 10);
-
-                if (n0 === idx || n1 === idx) {
-                    lines[i].classList.remove('is-dim');
-                    lines[i].classList.add(isCaptain ? 'is-lit-gold' : 'is-lit');
-                    partnerSet[n0 === idx ? n1 : n0] = true;
-                } else {
-                    lines[i].classList.remove('is-lit', 'is-lit-gold');
-                    lines[i].classList.add('is-dim');
-                }
-            }
-
-            var cards = document.querySelectorAll('#pitchBoard .player-card');
-            for (var c = 0; c < cards.length; c++) {
-                var cIdx = parseInt(cards[c].getAttribute('data-idx'), 10);
-                cards[c].classList.toggle('chem-partner', !!partnerSet[cIdx]);
-            }
-        };
-
-        window.resetChemistry = function() {
-            var lines = document.querySelectorAll('#chemistryLinesGroup .chem-line');
-            for (var i = 0; i < lines.length; i++) {
-                lines[i].classList.remove('is-lit', 'is-lit-gold', 'is-dim');
-            }
-            var cards = document.querySelectorAll('#pitchBoard .player-card');
-            for (var c = 0; c < cards.length; c++) {
-                cards[c].classList.remove('chem-partner');
-            }
-        };
-
-        // [#3] 4-3-3 대형 유지 스포트라이트 필터
         window.applySpotlightFilter = function(cat, btnEl) {
             var btns = document.querySelectorAll('.sf-btn');
             for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
@@ -2886,7 +2902,6 @@
             }
         };
 
-        // [#2] PDF 로딩 스피너 숨김 처리
         window.hidePdfLoader = function(iframeEl) {
             if (!iframeEl || !iframeEl.parentElement) return;
             var loader = iframeEl.parentElement.querySelector('.pdf-loading-overlay');
@@ -2910,7 +2925,6 @@
             btn.textContent = collapsed ? '▶ 좌측 요약 펼치기' : '◀ 좌측 요약 접기';
         };
 
-        // 포메이션 순서와 100% 일치 + 포트폴리오.pdf 세부 수치 반영된 11개 프로젝트 데이터
         var projectsData = [
             // 0: FW 상단 (RW) - FCO 라이브 서비스 개선
             {
@@ -3248,7 +3262,6 @@
             }
         };
 
-        // PDF [기본 보기 (5/6 노출)] <-> [한 페이지 전체] 전환 핸들러
         window.setPdfViewMode = function(paneId, rawUrl, isPortrait, mode, btnEl) {
             var holder = document.getElementById('holder-' + paneId);
             if (!holder) return;
@@ -3299,10 +3312,11 @@
                                 if (link) link.href = testUrl;
                                 var holder = document.getElementById('holder-' + paneId);
                                 var cls = 'pdf-embed-frame' + (asset.portrait ? ' portrait-default' : '');
+                                var defView = asset.portrait ? 'FitH' : 'Fit';
                                 if (holder) {
                                     holder.innerHTML =
-                                        '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>기획서 데이터를 불러오는 중...</span></div>' +
-                                        '<iframe class="' + cls + '" onload="hidePdfLoader(this)" src="' + testUrl + '#page=1&view=FitH&toolbar=0&navpanes=0"></iframe>';
+                                        '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>문서 데이터를 불러오는 중...</span></div>' +
+                                        '<iframe class="' + cls + '" onload="hidePdfLoader(this)" src="' + testUrl + '#page=1&view=' + defView + '&toolbar=0&navpanes=0"></iframe>';
                                     schedulePdfLoaderFallback();
                                 }
                             }
@@ -3316,15 +3330,86 @@
             tryIndex(0);
         }
 
-        // URL 해시 동기화 (#2)
-        function syncUrlHash(projIdx, assetIdx) {
+        function syncUrlHash(hashStr) {
             if (!window.history || !window.history.replaceState) return;
-            var hash = '#project-' + projIdx + (assetIdx > 0 ? '-' + assetIdx : '');
-            window.history.replaceState(null, '', hash);
+            window.history.replaceState(null, '', hashStr);
         }
 
-        // [#1] 모달 내 이전/다음 포지션 연속 이동
+        // 종합 포트폴리오(포트폴리오.pdf) 전용 모달 열기
+        window.openMasterPortfolio = function() {
+            isMasterPortfolioOpen = true;
+            var p = masterPortfolioDoc;
+            var modal = document.getElementById('projectModal');
+
+            var cockpit = document.getElementById('modalCockpitBody');
+            var toggleBtn = document.getElementById('toggleSidebarBtn');
+            if (cockpit) cockpit.classList.remove('sidebar-collapsed');
+            if (toggleBtn) toggleBtn.textContent = '◀ 좌측 요약 접기';
+
+            document.getElementById('modalPosTag').textContent = p.tag;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalDesc').textContent = p.desc;
+
+            document.getElementById('posNavCluster').style.display = 'none';
+            document.getElementById('modalKbdHint').style.display = 'none';
+            document.getElementById('modalDocDeck').classList.remove('has-multi');
+
+            var achHtml = '';
+            for (var i = 0; i < p.achievements.length; i++) {
+                var a = p.achievements[i];
+                achHtml += '<div class="ach-card">' +
+                               '<span class="ach-step tactical-font">SECTION 0' + (i + 1) + '</span>' +
+                               '<strong>' + a.title + '</strong>' +
+                               '<p>' + a.desc + '</p>' +
+                           '</div>';
+            }
+            document.getElementById('modalAchievements').innerHTML = achHtml;
+
+            var as = p.assets[0];
+            var paneId = 'modal-pane-master-0';
+            var safeUrl = encodeURI(as.url);
+            var escapedRawUrl = as.url.replace(/'/g, "\\'");
+
+            var switchButtonsHtml =
+                '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'full\', this)">한 페이지 전체</button>' +
+                '<button type="button" class="fit-mode-btn" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'default\', this)">가로폭 채우기</button>';
+
+            var panesHtml =
+                '<div class="asset-view-pane active" id="' + paneId + '">' +
+                    '<div class="stage-control-bar">' +
+                        '<div class="stage-doc-info">' +
+                            '<i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i>' +
+                            '<span>' + as.title + '</span>' +
+                        '</div>' +
+                        '<div class="stage-right-actions">' +
+                            '<div class="fit-mode-switch">' + switchButtonsHtml + '</div>' +
+                            '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig">' +
+                                '<i class="fas fa-up-right-from-square"></i> 새 창에서 원본 PDF 크게 보기' +
+                            '</a>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="stage-canvas-center">' +
+                        '<div class="pdf-frame-holder" id="holder-' + paneId + '">' +
+                            '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>종합 포트폴리오 PDF를 불러오는 중...</span></div>' +
+                            '<iframe class="pdf-embed-frame" onload="hidePdfLoader(this)" src="' + safeUrl + '#page=1&view=Fit&toolbar=0&navpanes=0"></iframe>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+
+            document.getElementById('modalAssetTabs').innerHTML = '';
+            document.getElementById('modalViewerBox').innerHTML = panesHtml;
+
+            verifyPdfUrlWithFallback(as, paneId);
+            schedulePdfLoaderFallback();
+            syncUrlHash('#portfolio');
+
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('modalLeftInfo').scrollTop = 0;
+        };
+
         window.navigateProject = function(delta) {
+            if (isMasterPortfolioOpen) return;
             var total = projectsData.length;
             var nextProj = (currentProjIndex + delta + total) % total;
             openModal(nextProj, 0);
@@ -3350,7 +3435,7 @@
                 pageNum.textContent = (assetIdx + 1) + ' / ' + p.assets.length;
             }
 
-            syncUrlHash(currentProjIndex, currentAssetIndex);
+            syncUrlHash('#project-' + currentProjIndex + (currentAssetIndex > 0 ? '-' + currentAssetIndex : ''));
         };
 
         window.stepModalAsset = function(delta) {
@@ -3364,6 +3449,7 @@
             var p = projectsData[projIdx];
             if (!p) return;
 
+            isMasterPortfolioOpen = false;
             currentProjIndex = projIdx;
             currentAssetIndex = (typeof initTabIdx === 'number' && p.assets[initTabIdx]) ? initTabIdx : 0;
 
@@ -3377,11 +3463,13 @@
                 if (toggleBtn) toggleBtn.textContent = '◀ 좌측 요약 접기';
             }
 
+            document.getElementById('posNavCluster').style.display = 'inline-flex';
+            document.getElementById('modalKbdHint').style.display = 'block';
+
             document.getElementById('modalPosTag').textContent = p.tag;
             document.getElementById('modalTitle').textContent = p.title;
             document.getElementById('modalDesc').textContent = p.desc;
 
-            // 상단 이전/다음 포지션 버튼 라벨 업데이트 (#1)
             var total = projectsData.length;
             var prevP = projectsData[(projIdx - 1 + total) % total];
             var nextP = projectsData[(projIdx + 1) % total];
@@ -3522,7 +3610,7 @@
             }
 
             schedulePdfLoaderFallback();
-            syncUrlHash(projIdx, currentAssetIndex);
+            syncUrlHash('#project-' + projIdx + (currentAssetIndex > 0 ? '-' + currentAssetIndex : ''));
 
             modal.classList.add('is-open');
             document.body.style.overflow = 'hidden';
@@ -3533,16 +3621,20 @@
             var modal = document.getElementById('projectModal');
             if (!modal) return;
             modal.classList.remove('is-open');
+            isMasterPortfolioOpen = false;
             document.getElementById('modalViewerBox').innerHTML = '';
             document.body.style.overflow = 'auto';
-            if (window.history && window.history.replaceState && window.location.hash.indexOf('#project-') === 0) {
+            if (window.history && window.history.replaceState && (window.location.hash.indexOf('#project-') === 0 || window.location.hash === '#portfolio')) {
                 window.history.replaceState(null, '', window.location.pathname + window.location.search);
             }
         };
 
-        // 직통 딥링크(#project-0 또는 #project-3-2) 접속 시 자동 오픈 (#2)
         function checkDeepLinkOnLoad() {
             var hash = window.location.hash || '';
+            if (hash === '#portfolio') {
+                openMasterPortfolio();
+                return;
+            }
             var match = hash.match(/^#project-(\d+)(?:-(\d+))?$/);
             if (match) {
                 var pIdx = parseInt(match[1], 10);
@@ -3566,9 +3658,9 @@
 
             if (e.key === 'Escape') {
                 closeProjectModal();
-            } else if (e.key === 'ArrowLeft') {
+            } else if (!isMasterPortfolioOpen && e.key === 'ArrowLeft') {
                 navigateProject(-1);
-            } else if (e.key === 'ArrowRight') {
+            } else if (!isMasterPortfolioOpen && e.key === 'ArrowRight') {
                 navigateProject(1);
             }
         });

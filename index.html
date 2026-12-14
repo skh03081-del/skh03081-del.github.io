@@ -291,14 +291,16 @@
             100% { transform: translateX(-50%); }
         }
 
+        /* 좌측 자기소개 가로 폭 확장 + 우측 프로필 요약 카드와 간격 밀착 */
         .hero-container {
             position: relative;
             z-index: 3;
-            max-width: 1380px;
+            max-width: 1310px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.22fr 0.98fr;
-            gap: 30px;
+            grid-template-columns: minmax(0, 695px) minmax(0, 550px);
+            justify-content: center;
+            gap: 18px;
             align-items: center;
         }
 
@@ -378,13 +380,14 @@
         .fc-career-pill i { color: var(--accent-gold); font-size: 0.85rem; }
         .fc-career-pill strong { color: #FDE047; font-weight: 800; }
 
-        /* 문맥 흐름에 맞춘 2단락·의미 단위 줄바꿈 자기소개 */
+        /* 가로로 시원하게 뻗는 2단락 자기소개 */
         .hero-bio-text {
             margin: 14px 0 0 0;
-            font-size: 0.93rem;
+            font-size: 0.97rem;
             color: var(--text-sub);
             line-height: 1.72;
-            max-width: 720px;
+            width: 100%;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -766,7 +769,7 @@
             color: var(--text-muted);
         }
 
-        /* FIFA 국제 표준 105 : 68 경기장 (overflow: visible 유지로 상단 말풍선이 절대 잘리지 않음) */
+        /* FIFA 국제 표준 105 : 68 경기장 */
         .stadium-pitch {
             position: relative;
             width: 100%;
@@ -828,7 +831,6 @@
             height: 100%;
         }
 
-        /* 호버한 열과 슬롯이 다른 모든 카드보다 무조건 위에 올라오도록 z-index 승격! */
         .pitch-col:hover {
             z-index: 100;
         }
@@ -868,59 +870,35 @@
             z-index: 200;
         }
 
-        .slot-st               { transform: translateX(-12px); }
-        .slot-rw, .slot-lw     { transform: translateX(8px); }
-        .slot-cam              { transform: translateX(-14px); }
-        .slot-rcm, .slot-lcm   { transform: translateX(8px); }
-        .slot-rb, .slot-lb     { transform: translateX(-14px); }
-        .slot-rcb, .slot-lcb   { transform: translateX(8px); }
+        /* transform 대신 정수 픽셀 left 오프셋을 사용하여 텍스트·이미지 반픽셀 블러 원천 차단 */
+        .slot-st               { left: -12px; }
+        .slot-rw, .slot-lw     { left: 8px; }
+        .slot-cam              { left: -14px; }
+        .slot-rcm, .slot-lcm   { left: 8px; }
+        .slot-rb, .slot-lb     { left: -14px; }
+        .slot-rcb, .slot-lcb   { left: 8px; }
 
-        .player-float-wrap { display: inline-block; position: relative; }
-
-        .float-1  { animation: driftA 5.2s ease-in-out infinite; }
-        .float-2  { animation: driftB 5.8s ease-in-out infinite 0.6s; }
-        .float-3  { animation: driftC 5.4s ease-in-out infinite 1.2s; }
-        .float-4  { animation: driftD 6.0s ease-in-out infinite 0.4s; }
-        .float-5  { animation: driftA 5.5s ease-in-out infinite 1.5s; }
-        .float-6  { animation: driftB 6.1s ease-in-out infinite 0.9s; }
-        .float-7  { animation: driftC 5.3s ease-in-out infinite 0.3s; }
-        .float-8  { animation: driftD 5.7s ease-in-out infinite 1.3s; }
-        .float-9  { animation: driftA 5.9s ease-in-out infinite 0.7s; }
-        .float-10 { animation: driftB 5.1s ease-in-out infinite 1.6s; }
-        .float-11 { animation: driftC 5.6s ease-in-out infinite 1.0s; }
-
-        @keyframes driftA {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(3px, -3px); }
-        }
-        @keyframes driftB {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-3px, -3px); }
-        }
-        @keyframes driftC {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(3px, 3px); }
-        }
-        @keyframes driftD {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-3px, 3px); }
+        .player-float-wrap {
+            display: block;
+            position: relative;
         }
 
         .player-float-wrap:hover {
-            animation-play-state: paused;
             z-index: 220;
         }
 
+        /* 정수(2px) 테두리 및 transform 없는 호버 이동으로 ClearType 폰트·썸네일 선명도 100% 유지 */
         .player-card {
             width: 212px;
             background: #101926;
-            border: 1.5px solid rgba(255, 255, 255, 0.24);
+            border: 2px solid rgba(255, 255, 255, 0.22);
             border-radius: 11px;
             padding: 7px 8px 8px;
             cursor: pointer;
             user-select: none;
             position: relative;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, opacity 0.25s ease, filter 0.25s ease;
+            top: 0;
+            transition: top 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.22s ease, filter 0.22s ease;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
             text-align: left;
         }
@@ -932,7 +910,7 @@
         }
 
         .player-card:hover {
-            transform: translateY(-5px);
+            top: -4px;
             background: #162335;
             border-color: var(--accent-green);
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 230, 118, 0.45);
@@ -964,22 +942,21 @@
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.55);
         }
 
-        /* 모든 카드의 말풍선이 카드 위쪽으로 선명하게 열려 밑 카드에 절대 가려지지 않음 */
+        /* 말풍선 역시 transform(-50%) 대신 정확한 정수 픽셀 좌표(-22px)로 배치하여 글자 흐림 방지 */
         .pc-hover-tooltip {
             position: absolute;
-            left: 50%;
-            bottom: calc(100% + 10px);
-            transform: translateX(-50%) translateY(6px);
+            left: -22px;
+            bottom: calc(100% + 6px);
             width: 252px;
             background: rgba(9, 15, 24, 0.98);
-            border: 1.5px solid var(--accent-green);
+            border: 2px solid var(--accent-green);
             border-radius: 9px;
             padding: 10px 12px;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92);
             pointer-events: none;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            transition: opacity 0.18s ease, bottom 0.18s ease, visibility 0.18s;
             z-index: 300;
         }
 
@@ -991,8 +968,7 @@
             content: "";
             position: absolute;
             top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 118px;
             border-width: 6px;
             border-style: solid;
             border-color: var(--accent-green) transparent transparent transparent;
@@ -1005,7 +981,7 @@
         .player-card:hover .pc-hover-tooltip {
             opacity: 1;
             visibility: visible;
-            transform: translateX(-50%) translateY(0);
+            bottom: calc(100% + 10px);
         }
 
         .tip-sub {
@@ -1078,6 +1054,15 @@
             justify-content: center;
             padding: 3px;
             margin-bottom: 6px;
+            transition: border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .player-card:hover .pc-thumb {
+            border-color: rgba(0, 230, 118, 0.45);
+        }
+
+        .player-card.captain-card:hover .pc-thumb {
+            border-color: rgba(251, 191, 36, 0.55);
         }
 
         .pc-thumb img {
@@ -1085,11 +1070,6 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            transition: transform 0.25s ease;
-        }
-
-        .player-card:hover .pc-thumb img {
-            transform: scale(1.05);
         }
 
         .mlb-mini-fallback {
@@ -1172,7 +1152,9 @@
             display: flex;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s, background 0.2s, opacity 0.2s;
+            position: relative;
+            top: 0;
+            transition: top 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
             min-height: 170px;
         }
 
@@ -1182,7 +1164,7 @@
         }
 
         .list-card:hover {
-            transform: translateY(-3px);
+            top: -3px;
             background: var(--card-hover);
             border-color: var(--accent-green);
             opacity: 1;
@@ -2105,10 +2087,19 @@
         /* =========================================================
            반응형 대응
         ========================================================= */
+        @media (max-width: 1260px) {
+            .hero-container {
+                grid-template-columns: 1.2fr 0.98fr;
+                gap: 18px;
+            }
+            .bio-br { display: none; }
+        }
+
         @media (max-width: 1240px) {
             .stadium-pitch { min-height: 780px; padding: 24px 22px 20px; }
             .formation-columns { min-height: 732px; }
             .player-card { width: 194px; }
+            .pc-hover-tooltip { left: -31px; }
             .pc-thumb { height: 86px; }
             .pc-title { font-size: 0.86rem; }
         }
@@ -2120,7 +2111,10 @@
         }
 
         @media (max-width: 1040px) {
-            .hero-container { grid-template-columns: 1fr; }
+            .hero-container {
+                grid-template-columns: 1fr;
+                max-width: 780px;
+            }
             .cap-role-grid { grid-template-columns: 1fr; }
             .squad-list-view { grid-template-columns: 1fr; }
             .pc-hover-tooltip { display: none !important; }
@@ -2155,7 +2149,7 @@
                 padding: 0 !important;
             }
             .slot-rb, .slot-lb, .slot-rcb, .slot-lcb, .slot-cam, .slot-rcm, .slot-lcm, .slot-st, .slot-rw, .slot-lw {
-                transform: none;
+                left: 0;
             }
             .player-card { width: 224px; }
             .pc-thumb { height: 104px; }
@@ -2180,7 +2174,6 @@
         }
 
         @media (max-width: 720px) {
-            .bio-br { display: none; }
             .toolkit-grid {
                 grid-template-columns: 1fr;
             }
@@ -2282,16 +2275,15 @@
                     </div>
                 </div>
 
-                <!-- 문맥 흐름에 맞춰 단락과 줄바꿈을 깔끔하게 정렬한 자기소개 -->
+                <!-- 가로 폭을 넓혀 우측 프로필 카드와 자연스럽게 밀착되는 2+2줄 자기소개 -->
                 <div class="hero-bio-text">
                     <p class="bio-para">
                         약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고,<br class="bio-br">
                         현재도 <span class="gold-hl">챔피언스 티어를 유지</span>하며 라이브 메타와 유저 동향을 꾸준하게 체감하고 있습니다.
                     </p>
                     <p class="bio-para">
-                        <strong>EA Korea 및 컴투스 QA 실무 경험</strong>을 통한 개발~라이브 전 과정의 이해도에<br class="bio-br">
-                        <strong>정량 데이터 리서치와 Excel/VBA 검증 도구</strong>를 더해,<br class="bio-br">
-                        유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
+                        <strong>EA Korea 및 컴투스 QA 실무 경험</strong>을 통한 개발~라이브 전 과정의 이해도에 <strong>정량 데이터 리서치와</strong><br class="bio-br">
+                        <strong>Excel/VBA 검증 도구</strong>를 더해, 유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
                     </p>
                 </div>
 
@@ -2409,7 +2401,7 @@
             <span class="sf-hint"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent-green);"></i> 역량 탭 선택 시 해당 포지션이 하이라이트됩니다</span>
         </div>
 
-        <!-- [A] FIFA 표준 105:68 가로형 축구 경기장 전술 보드 (바닥 점선 제거 완료) -->
+        <!-- [A] FIFA 표준 105:68 가로형 축구 경기장 전술 보드 -->
         <div class="stadium-pitch" id="pitchBoard">
             <div class="pitch-turf-backdrop"></div>
 
@@ -2449,7 +2441,7 @@
                 <div class="pitch-col fw-col">
                     <!-- 0: FCO 라이브 서비스 개선 -->
                     <div class="slot-rw">
-                        <div class="player-float-wrap float-1">
+                        <div class="player-float-wrap">
                             <div class="player-card captain-card" data-idx="0" data-cats="fco research" onclick="openModal(0)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">EA Korea 실무 기반 · 로빙 스루 & 수비 AI</span>
@@ -2473,7 +2465,7 @@
 
                     <!-- 1: MLB 9이닝스 라이벌 분석 -->
                     <div class="slot-st">
-                        <div class="player-float-wrap float-2">
+                        <div class="player-float-wrap">
                             <div class="player-card captain-card" data-idx="1" data-cats="fco research collab" onclick="openModal(1)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">스포츠 라이브 · 과금 효율 & UX/QA 명세</span>
@@ -2501,7 +2493,7 @@
 
                     <!-- 2: FCO 신규 시스템 설계 -->
                     <div class="slot-lw">
-                        <div class="player-float-wrap float-3">
+                        <div class="player-float-wrap">
                             <div class="player-card captain-card" data-idx="2" data-cats="fco research collab" onclick="openModal(2)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">FC ONLINE 신규 제안 · 감독의 전술 노트</span>
@@ -2528,7 +2520,7 @@
                 <div class="pitch-col mf-col">
                     <!-- 3: 다인 협업 프로젝트 (코코두기) -->
                     <div class="slot-rcm">
-                        <div class="player-float-wrap float-4">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="3" data-cats="data collab" onclick="openModal(3)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">10인 기업 연계 협업 · VBA 데이터 매니저</span>
@@ -2552,7 +2544,7 @@
 
                     <!-- 4: 던파 라이브 이벤트·BM 분석 -->
                     <div class="slot-cam">
-                        <div class="player-float-wrap float-5">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="4" data-cats="research" onclick="openModal(4)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">Open API 표본 리서치 · 차세대 패스 BM</span>
@@ -2576,7 +2568,7 @@
 
                     <!-- 5: 자체 개발 축구 전략 리듬 -->
                     <div class="slot-lcm">
-                        <div class="player-float-wrap float-6">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="5" data-cats="fco collab" onclick="openModal(5)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">RHYTHM ELEVEN · 축구 전략 + 리듬 1인 개발</span>
@@ -2603,7 +2595,7 @@
                 <div class="pitch-col df-col">
                     <!-- 6: 배틀그라운드 신규 총기 기획 -->
                     <div class="slot-rb">
-                        <div class="player-float-wrap float-7">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="6" data-cats="research data" onclick="openModal(6)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">AN-94 : The Learning Bridge · VBA 검증</span>
@@ -2627,7 +2619,7 @@
 
                     <!-- 7: 자체 개발 디펜스 게임 -->
                     <div class="slot-rcb">
-                        <div class="player-float-wrap float-8">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="7" data-cats="data" onclick="openModal(7)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">실시간 경로 탐색(Mazing) 레벨 & 밸런싱</span>
@@ -2651,7 +2643,7 @@
 
                     <!-- 8: 아크레이더스 PVPVE 분석 -->
                     <div class="slot-lcb">
-                        <div class="player-float-wrap float-9">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="8" data-cats="research" onclick="openModal(8)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">PVPVE 장르 리텐션 방어 & 레이드 생태계</span>
@@ -2675,7 +2667,7 @@
 
                     <!-- 9: 데이터 기반 입지 분석 (약국) -->
                     <div class="slot-lb">
-                        <div class="player-float-wrap float-10">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="9" data-cats="data" onclick="openModal(9)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">서울시 공공 야간약국 최적 입지 데이터 분석</span>
@@ -2701,7 +2693,7 @@
                 <!-- ================= [4열 (오른쪽): GK 골키퍼 1인] ================= -->
                 <div class="pitch-col gk-col">
                     <div class="slot-gk">
-                        <div class="player-float-wrap float-11">
+                        <div class="player-float-wrap">
                             <div class="player-card" data-idx="10" data-cats="data" onclick="openModal(10)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">최후방 밸런스 검증 수문장 · VBA 시뮬레이터</span>

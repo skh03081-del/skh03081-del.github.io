@@ -62,6 +62,74 @@
         }
 
         /* =========================================================
+           0. INTRO TYPING SPLASH & FULL SITE REVEAL
+        ========================================================= */
+        body.intro-active {
+            overflow: hidden;
+        }
+
+        .intro-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 95000;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            cursor: pointer;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .intro-splash.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-typing-title {
+            margin: 0;
+            font-size: clamp(2rem, 4.6vw, 3.6rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            text-align: center;
+            user-select: none;
+        }
+
+        .top-hud-bar {
+            opacity: 1;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-intro,
+        .squad-section,
+        .capabilities-section,
+        .site-footer {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.intro-active .top-hud-bar {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.intro-active .hero-intro,
+        body.intro-active .squad-section,
+        body.intro-active .capabilities-section,
+        body.intro-active .site-footer {
+            opacity: 0;
+            transform: translateY(18px);
+            pointer-events: none;
+        }
+
+        /* =========================================================
            1. TOP HUD NAVIGATION BAR
         ========================================================= */
         .top-hud-bar {
@@ -310,12 +378,20 @@
         .fc-career-pill i { color: var(--accent-gold); font-size: 0.85rem; }
         .fc-career-pill strong { color: #FDE047; font-weight: 800; }
 
+        /* 문맥 흐름에 맞춘 2단락·의미 단위 줄바꿈 자기소개 */
         .hero-bio-text {
-            margin: 12px 0 0 0;
+            margin: 14px 0 0 0;
             font-size: 0.93rem;
             color: var(--text-sub);
-            line-height: 1.68;
-            max-width: 670px;
+            line-height: 1.72;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hero-bio-text .bio-para {
+            margin: 0;
         }
 
         .hero-bio-text strong { color: #FFFFFF; font-weight: 800; }
@@ -1296,21 +1372,31 @@
             line-height: 1.5;
         }
 
+        /* 빈칸 없이 깔끔하게 꽉 차는 3x2 그리드형 PRACTICAL TOOLKIT */
         .toolkit-strip {
-            margin-top: 16px;
-            background: var(--card-bg);
+            margin-top: 18px;
+            background: linear-gradient(180deg, #121C2A 0%, #0E1622 100%);
             border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 14px 20px;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .toolkit-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .toolkit-label {
-            font-size: 0.83rem;
+            font-size: 0.86rem;
             font-weight: 800;
             color: var(--accent-gold);
             display: flex;
@@ -1319,30 +1405,70 @@
             white-space: nowrap;
         }
 
-        .toolkit-pills {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            flex: 1;
-            justify-content: flex-end;
+        .toolkit-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .toolkit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
         }
 
         .tool-pill {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 6px;
-            padding: 6px 12px;
-            display: inline-flex;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.81rem;
-            color: #FFFFFF;
-            font-weight: 700;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+            transition: border-color 0.18s ease, background 0.18s ease;
         }
 
-        .tool-pill i { color: var(--accent-green); }
-        .tool-pill span { color: var(--text-muted); font-weight: 500; font-size: 0.76rem; }
+        .tool-pill:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 230, 118, 0.38);
+        }
+
+        .tool-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.84rem;
+            color: #FFFFFF;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .tool-main i {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--accent-green-soft);
+            color: var(--accent-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .tool-role {
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 0.76rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px 9px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
 
         .site-footer {
             border-top: 1px solid var(--border-subtle);
@@ -1987,6 +2113,12 @@
             .pc-title { font-size: 0.86rem; }
         }
 
+        @media (max-width: 1120px) {
+            .toolkit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 1040px) {
             .hero-container { grid-template-columns: 1fr; }
             .cap-role-grid { grid-template-columns: 1fr; }
@@ -2047,13 +2179,22 @@
             }
         }
 
+        @media (max-width: 720px) {
+            .bio-br { display: none; }
+            .toolkit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 640px) {
             .hud-links, .hud-badges { display: none; }
             .hero-name-en { font-size: 1.85rem; }
             .cp-contact-row { grid-template-columns: 1fr; }
             .player-card { width: 100%; max-width: 280px; }
             .pc-thumb { height: 122px; }
-            .toolkit-pills { justify-content: flex-start; }
+            .tool-pill {
+                flex-wrap: wrap;
+            }
             .btn-large-orig { width: 100%; justify-content: center; }
             .pdf-embed-frame.portrait-default,
             .pdf-embed-frame.portrait-fullpage {
@@ -2062,7 +2203,14 @@
         }
     </style>
 </head>
-<body>
+<body class="intro-active">
+
+    <!-- 0. 빈 화면 중앙 타이핑 인트로 스플래시 -->
+    <div id="introSplash" class="intro-splash" onclick="finishIntro(false)" title="클릭하면 바로 이동합니다">
+        <div class="intro-typing-title tactical-font">
+            <span id="introTypingName"></span><span class="cursor-blink">_</span>
+        </div>
+    </div>
 
     <!-- 1. TOP HUD BAR -->
     <nav class="top-hud-bar">
@@ -2119,7 +2267,7 @@
                     <span id="typingName">LEE JAE YOUNG</span><span class="cursor-blink">_</span>
                 </h1>
                 <div class="hero-slogan-box">
-                    <span>끈기 있는 데이터 기반의 게임 체인저</span> ·  기획자 이재영입니다.
+                    <span>끈기 있는 데이터 기반의 게임 체인저</span> · 기획자 이재영입니다.
                 </div>
 
                 <!-- 15년 FC 시리즈 경험 & 챔피언스 티어 어필 배지 -->
@@ -2130,13 +2278,22 @@
                     </div>
                     <div class="fc-career-pill">
                         <i class="fas fa-trophy"></i>
-                        <span>FCO <strong>챔피언스 티어</strong> </span>
+                        <span>FCO <strong>챔피언스 티어</strong></span>
                     </div>
                 </div>
 
-                <p class="hero-bio-text">
-                    약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고, 현재도 <span class="gold-hl">챔피언스 티어를 유지</span>하며 라이브 메타와 유저 동향을 꾸준하게 체감하고 있습니다. <strong>EA Korea 및 컴투스 QA 실무 경험</strong>을 통한 개발~라이브 전 과정의 이해도에 <strong>정량 데이터 리서치와 Excel/VBA 검증 도구</strong>를 더해, 유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
-                </p>
+                <!-- 문맥 흐름에 맞춰 단락과 줄바꿈을 깔끔하게 정렬한 자기소개 -->
+                <div class="hero-bio-text">
+                    <p class="bio-para">
+                        약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고,<br class="bio-br">
+                        현재도 <span class="gold-hl">챔피언스 티어를 유지</span>하며 라이브 메타와 유저 동향을 꾸준하게 체감하고 있습니다.
+                    </p>
+                    <p class="bio-para">
+                        <strong>EA Korea 및 컴투스 QA 실무 경험</strong>을 통한 개발~라이브 전 과정의 이해도에<br class="bio-br">
+                        <strong>정량 데이터 리서치와 Excel/VBA 검증 도구</strong>를 더해,<br class="bio-br">
+                        유관 부서가 오차 없이 협업할 수 있는 논리적 기획안을 구체화합니다.
+                    </p>
+                </div>
 
                 <!-- 종합 포트폴리오 원본 PDF 바로 열람 버튼 -->
                 <div class="hero-action-row">
@@ -2691,17 +2848,39 @@
             </div>
         </div>
 
+        <!-- 빈칸 없이 3x2 그리드로 정돈된 PRACTICAL TOOLKIT -->
         <div class="toolkit-strip">
-            <div class="toolkit-label tactical-font">
-                <i class="fas fa-toolbox"></i> PRACTICAL TOOLKIT
+            <div class="toolkit-header">
+                <div class="toolkit-label tactical-font">
+                    <i class="fas fa-toolbox"></i> PRACTICAL TOOLKIT
+                </div>
+                <span class="toolkit-sub">기획 표준 문서화 · 데이터 검증 · 라이브 협업 활용 도구</span>
             </div>
-            <div class="toolkit-pills">
-                <div class="tool-pill"><i class="fas fa-file-excel"></i> Excel / VBA <span>데이터 매니저 · 시뮬레이터</span></div>
-                <div class="tool-pill"><i class="fab fa-jira"></i> Jira & Confluence <span>마일스톤 · 이슈 트래킹</span></div>
-                <div class="tool-pill"><i class="fab fa-slack"></i> Slack <span>유관 부서 실시간 협업</span></div>
-                <div class="tool-pill"><i class="fab fa-figma"></i> Figma <span>UI/UX 플로우 · 화면 명세</span></div>
-                <div class="tool-pill"><i class="fas fa-book"></i> Notion · Office <span>기획 표준 문서화 · DB</span></div>
-                <div class="tool-pill"><i class="fas fa-brain"></i> Gemini & NotebookLM <span>자료 분석 · 논리 구조 검증</span></div>
+            <div class="toolkit-grid">
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fas fa-file-excel"></i> Excel / VBA</span>
+                    <span class="tool-role">데이터 매니저 · 시뮬레이터</span>
+                </div>
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fab fa-jira"></i> Jira & Confluence</span>
+                    <span class="tool-role">마일스톤 · 이슈 트래킹</span>
+                </div>
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fab fa-slack"></i> Slack</span>
+                    <span class="tool-role">유관 부서 실시간 협업</span>
+                </div>
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fab fa-figma"></i> Figma</span>
+                    <span class="tool-role">UI/UX 플로우 · 화면 명세</span>
+                </div>
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fas fa-book"></i> Notion · Office</span>
+                    <span class="tool-role">기획 표준 문서화 · DB</span>
+                </div>
+                <div class="tool-pill">
+                    <span class="tool-main"><i class="fas fa-brain"></i> Gemini & NotebookLM</span>
+                    <span class="tool-role">자료 분석 · 논리 구조 검증</span>
+                </div>
             </div>
         </div>
     </section>
@@ -2787,6 +2966,8 @@
         var currentAssetIndex = 0;
         var isMasterPortfolioOpen = false;
         var toastTimer = null;
+        var introFinished = false;
+        var introStepTimer = null;
 
         // 종합 포트폴리오(36p PDF) 메타 데이터
         var masterPortfolioDoc = {
@@ -3194,20 +3375,63 @@
             }
         ];
 
-        function runTypingIntro() {
-            var target = document.getElementById('typingName');
-            if (!target) return;
+        // 인트로 완료 및 전체 기능 동시 노출
+        window.finishIntro = function(instant) {
+            if (introFinished) return;
+            introFinished = true;
+            if (introStepTimer) clearTimeout(introStepTimer);
+
+            var splash = document.getElementById('introSplash');
+            var splashText = document.getElementById('introTypingName');
+            if (splashText) splashText.textContent = "LEE JAE YOUNG";
+
+            if (splash) {
+                if (instant) {
+                    splash.style.transition = 'none';
+                }
+                splash.classList.add('is-hidden');
+            }
+            document.body.classList.remove('intro-active');
+        };
+
+        // 빈 화면 중앙에서 영어 이름 한 글자씩 타이핑 후 전체 화면 오픈
+        function runIntroSequence() {
+            var hash = window.location.hash || '';
+            var isDeepLink = (hash === '#portfolio' || /^#project-\d+/.test(hash));
+            if (isDeepLink) {
+                finishIntro(true);
+                return;
+            }
+
+            var splashText = document.getElementById('introTypingName');
+            if (!splashText) {
+                finishIntro(true);
+                return;
+            }
+
             var fullText = "LEE JAE YOUNG";
-            target.textContent = "";
+            splashText.textContent = "";
             var idx = 0;
+
             function step() {
+                if (introFinished) return;
                 if (idx < fullText.length) {
-                    target.textContent += fullText.charAt(idx);
+                    splashText.textContent += fullText.charAt(idx);
                     idx++;
-                    setTimeout(step, 85);
+                    introStepTimer = setTimeout(step, 80);
+                } else {
+                    introStepTimer = setTimeout(function() {
+                        finishIntro(false);
+                    }, 340);
                 }
             }
-            step();
+
+            introStepTimer = setTimeout(step, 180);
+
+            // 예외 상황 대비 안전 타이머
+            setTimeout(function() {
+                finishIntro(false);
+            }, 3200);
         }
 
         function buildListView() {
@@ -3337,6 +3561,7 @@
 
         // 종합 포트폴리오(포트폴리오.pdf) 전용 모달 열기
         window.openMasterPortfolio = function() {
+            finishIntro(true);
             isMasterPortfolioOpen = true;
             var p = masterPortfolioDoc;
             var modal = document.getElementById('projectModal');
@@ -3449,6 +3674,7 @@
             var p = projectsData[projIdx];
             if (!p) return;
 
+            finishIntro(true);
             isMasterPortfolioOpen = false;
             currentProjIndex = projIdx;
             currentAssetIndex = (typeof initTabIdx === 'number' && p.assets[initTabIdx]) ? initTabIdx : 0;
@@ -3654,7 +3880,12 @@
         window.addEventListener('keydown', function(e) {
             var modal = document.getElementById('projectModal');
             var isOpen = modal && modal.classList.contains('is-open');
-            if (!isOpen) return;
+            if (!isOpen) {
+                if (!introFinished && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+                    finishIntro(false);
+                }
+                return;
+            }
 
             if (e.key === 'Escape') {
                 closeProjectModal();
@@ -3667,8 +3898,8 @@
 
         window.addEventListener('hashchange', checkDeepLinkOnLoad);
 
-        runTypingIntro();
         buildListView();
+        runIntroSequence();
         checkDeepLinkOnLoad();
     </script>
 </body>

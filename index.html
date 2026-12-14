@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이재영 | Game Designer Portfolio (4-3-3 Starting XI)</title>
 
+    <!-- 별도 파일 없이 동작하는 인라인 SVG 파비콘 (TOTY 네이비 & 골드 전술 아이콘) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101E' stroke='%23D4AF37' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338BDF8' stroke-width='2.5'/%3E%3Cpolygon points='32,19 41,26 37,37 27,37 23,26' fill='%23FBBF24'/%3E%3C/svg%3E">
+
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://skh03081-del.github.io/">
     <meta property="og:title" content="이재영 | 게임 기획자 포트폴리오">
@@ -17,25 +20,32 @@
 
     <style>
         :root {
-            --bg-dark: #070B10;
-            --bg-panel: #0E151F;
-            --card-bg: #101926;
-            --card-hover: #172436;
+            --bg-dark: #060B14;
+            --bg-panel: #0B1322;
+            --card-bg: #0F1A2C;
+            --card-hover: #16253E;
 
-            --accent-green: #00E676;
-            --accent-green-hover: #26FF94;
-            --accent-green-soft: rgba(0, 230, 118, 0.14);
             --accent-gold: #FBBF24;
+            --accent-gold-bright: #FDE047;
+            --accent-gold-metal: #D4AF37;
             --accent-gold-soft: rgba(251, 191, 36, 0.16);
-            --accent-blue: #38BDF8;
+
+            --accent-sky: #38BDF8;
+            --accent-sky-hover: #7DD3FC;
+            --accent-sky-soft: rgba(56, 189, 248, 0.15);
+
+            --accent-green: #10B981;
+            --accent-green-bright: #34D399;
+            --accent-green-soft: rgba(16, 185, 129, 0.16);
             --accent-red: #FB7185;
 
             --text-main: #FFFFFF;
             --text-sub: #E2E8F0;
             --text-muted: #94A3B8;
 
-            --border-subtle: rgba(255, 255, 255, 0.1);
-            --border-green: rgba(0, 230, 118, 0.35);
+            --border-subtle: rgba(255, 255, 255, 0.11);
+            --border-gold: rgba(212, 175, 55, 0.45);
+            --border-sky: rgba(56, 189, 248, 0.42);
         }
 
         * { box-sizing: border-box; }
@@ -62,20 +72,22 @@
         }
 
         /* =========================================================
-           0. INTRO TYPING SPLASH & FULL SITE REVEAL
+           0. KICKOFF INTRO SPLASH & SESSION AUTO-SKIP
         ========================================================= */
-        body.intro-active {
-            overflow: hidden;
-        }
+        body.intro-active { overflow: hidden; }
 
         .intro-splash {
             position: fixed;
             inset: 0;
             z-index: 95000;
-            background-color: var(--bg-dark);
+            background:
+                radial-gradient(circle at 50% 45%, rgba(22, 59, 122, 0.28) 0%, rgba(6, 11, 20, 0.98) 65%),
+                var(--bg-dark);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 14px;
             padding: 24px;
             cursor: pointer;
             opacity: 1;
@@ -89,20 +101,45 @@
             pointer-events: none;
         }
 
+        .intro-kicker-badge {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-gold);
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
         .intro-typing-title {
             margin: 0;
-            font-size: clamp(2rem, 4.6vw, 3.6rem);
+            font-size: clamp(2.1rem, 4.8vw, 3.8rem);
             font-weight: 800;
             color: #FFFFFF;
             letter-spacing: 3px;
-            line-height: 1.2;
+            line-height: 1.18;
             text-align: center;
             user-select: none;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .intro-gold-line {
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .intro-skip-hint {
+            margin-top: 8px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .top-hud-bar {
             opacity: 1;
-            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hero-intro,
@@ -111,8 +148,8 @@
         .site-footer {
             opacity: 1;
             transform: none;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         body.intro-active .top-hud-bar {
@@ -125,33 +162,33 @@
         body.intro-active .capabilities-section,
         body.intro-active .site-footer {
             opacity: 0;
-            transform: translateY(18px);
+            transform: translateY(16px);
             pointer-events: none;
         }
 
         /* =========================================================
-           1. TOP HUD NAVIGATION BAR
+           1. TOP HUD NAVIGATION BAR (TOTY NAVY & GOLD)
         ========================================================= */
         .top-hud-bar {
             position: sticky;
             top: 0;
             z-index: 8000;
             width: 100%;
-            height: 52px;
-            background: rgba(7, 11, 16, 0.94);
+            height: 54px;
+            background: rgba(6, 11, 20, 0.94);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-green);
+            border-bottom: 1px solid var(--border-gold);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 28px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
 
         .hud-nav {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 22px;
         }
 
         .hud-brand {
@@ -164,7 +201,7 @@
             text-decoration: none;
         }
 
-        .hud-brand i { color: var(--accent-green); }
+        .hud-brand i { color: var(--accent-gold); }
 
         .hud-links {
             display: flex;
@@ -180,7 +217,7 @@
             transition: color 0.2s;
         }
 
-        .hud-links a:hover { color: var(--accent-green); }
+        .hud-links a:hover { color: var(--accent-gold); }
 
         .hud-badges {
             display: flex;
@@ -189,9 +226,9 @@
         }
 
         .hud-portfolio-btn {
-            background: var(--accent-gold);
-            border: 1px solid #FDE047;
-            color: #090D14;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
+            border: 1px solid var(--accent-gold-bright);
+            color: #090D16;
             font-size: 0.78rem;
             font-weight: 800;
             padding: 5px 12px;
@@ -201,16 +238,15 @@
             align-items: center;
             gap: 6px;
             transition: all 0.18s;
-            box-shadow: 0 2px 10px rgba(251, 191, 36, 0.28);
+            box-shadow: 0 2px 12px rgba(251, 191, 36, 0.28);
         }
 
         .hud-portfolio-btn:hover {
-            background: #FDE047;
-            transform: translateY(-1px);
+            background: var(--accent-gold-bright);
         }
 
         .hud-stat-pill {
-            background: rgba(18, 28, 40, 0.92);
+            background: rgba(15, 26, 44, 0.92);
             border: 1px solid var(--border-subtle);
             padding: 4px 10px;
             border-radius: 4px;
@@ -219,13 +255,13 @@
             color: var(--text-muted);
         }
 
-        .hud-stat-pill strong { color: var(--accent-green); margin-left: 5px; }
+        .hud-stat-pill strong { color: var(--accent-sky); margin-left: 5px; }
         .hud-stat-pill.gold strong { color: var(--accent-gold); }
 
         .hud-contact-btn {
-            background: rgba(0, 230, 118, 0.14);
-            border: 1px solid var(--border-green);
-            color: var(--accent-green);
+            background: var(--accent-sky-soft);
+            border: 1px solid var(--border-sky);
+            color: var(--accent-sky);
             font-size: 0.76rem;
             font-weight: 800;
             padding: 5px 11px;
@@ -238,8 +274,8 @@
         }
 
         .hud-contact-btn:hover {
-            background: var(--accent-green);
-            color: #04150B;
+            background: var(--accent-sky);
+            color: #061220;
         }
 
         /* =========================================================
@@ -250,11 +286,11 @@
             width: 100%;
             overflow: hidden;
             padding: 34px 24px 32px;
-            border-bottom: 2px solid var(--accent-green);
+            border-bottom: 2px solid var(--accent-gold-metal);
             background:
-                radial-gradient(circle at 20% 20%, rgba(0, 230, 118, 0.11) 0%, transparent 45%),
-                radial-gradient(circle at 80% 30%, rgba(251, 191, 36, 0.08) 0%, transparent 45%),
-                linear-gradient(180deg, #0D1722 0%, #070B10 100%);
+                radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.13) 0%, transparent 46%),
+                radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.11) 0%, transparent 46%),
+                linear-gradient(180deg, #0C1729 0%, #060B14 100%);
         }
 
         .hero-marquee {
@@ -262,7 +298,7 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.14;
+            opacity: 0.13;
             overflow: hidden;
         }
 
@@ -283,7 +319,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: blur(1.5px) brightness(0.55);
+            filter: blur(1.5px) brightness(0.52);
         }
 
         @keyframes heroScroll {
@@ -291,7 +327,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* 좌측 자기소개 가로 폭 확장 + 우측 프로필 요약 카드와 간격 밀착 */
         .hero-container {
             position: relative;
             z-index: 3;
@@ -308,15 +343,15 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: var(--accent-green);
-            color: #04150B;
+            background: linear-gradient(90deg, var(--accent-gold) 0%, #EAB308 100%);
+            color: #090E17;
             font-size: 0.75rem;
             font-weight: 800;
             padding: 4px 13px;
             border-radius: 3px;
             letter-spacing: 0.06em;
             margin-bottom: 10px;
-            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.25);
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.24);
         }
 
         .hero-name-en {
@@ -330,7 +365,7 @@
         }
 
         .cursor-blink {
-            color: var(--accent-green);
+            color: var(--accent-gold);
             animation: blinkCursor 0.85s step-end infinite;
         }
 
@@ -344,9 +379,9 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(14, 23, 34, 0.94);
-            border: 1px solid var(--border-green);
-            border-left: 4px solid var(--accent-green);
+            background: rgba(13, 23, 39, 0.95);
+            border: 1px solid var(--border-sky);
+            border-left: 4px solid var(--accent-sky);
             padding: 8px 16px;
             border-radius: 4px;
             font-size: 0.98rem;
@@ -354,7 +389,7 @@
             color: #FFFFFF;
         }
 
-        .hero-slogan-box span { color: var(--accent-green); }
+        .hero-slogan-box span { color: var(--accent-sky); }
 
         .fc-career-strip {
             margin-top: 12px;
@@ -367,7 +402,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(16, 25, 38, 0.95) 100%);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(15, 26, 44, 0.95) 100%);
             border: 1px solid rgba(251, 191, 36, 0.55);
             color: #FEF3C7;
             font-size: 0.83rem;
@@ -380,27 +415,21 @@
         .fc-career-pill i { color: var(--accent-gold); font-size: 0.85rem; }
         .fc-career-pill strong { color: #FDE047; font-weight: 800; }
 
-        /* 가로로 시원하게 뻗는 2단락 자기소개 */
         .hero-bio-text {
             margin: 14px 0 0 0;
             font-size: 0.97rem;
             color: var(--text-sub);
             line-height: 1.72;
             width: 100%;
-            max-width: 100%;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        .hero-bio-text .bio-para {
-            margin: 0;
-        }
-
+        .hero-bio-text .bio-para { margin: 0; }
         .hero-bio-text strong { color: #FFFFFF; font-weight: 800; }
         .hero-bio-text .gold-hl { color: #FDE047; font-weight: 800; }
 
-        /* 종합 포트폴리오 PDF 바로 열람 액션 바 */
         .hero-action-row {
             margin-top: 16px;
             display: flex;
@@ -410,31 +439,33 @@
         }
 
         .btn-open-portfolio-pdf {
-            background: linear-gradient(135deg, var(--accent-green) 0%, #10B981 100%);
-            color: #04150B;
-            border: none;
+            background: linear-gradient(135deg, #163B7A 0%, #1E40AF 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--accent-gold);
             border-radius: 8px;
-            padding: 11px 20px;
+            padding: 10px 20px;
             font-size: 0.92rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.32);
+            box-shadow: 0 6px 20px rgba(22, 59, 122, 0.5);
             transition: all 0.2s ease;
         }
 
+        .btn-open-portfolio-pdf i { color: var(--accent-gold); }
+
         .btn-open-portfolio-pdf:hover {
-            background: var(--accent-green-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 230, 118, 0.45);
+            background: linear-gradient(135deg, #1E4B9B 0%, #2563EB 100%);
+            border-color: var(--accent-gold-bright);
+            box-shadow: 0 8px 24px rgba(251, 191, 36, 0.28);
         }
 
         .btn-scroll-squad {
             background: rgba(255, 255, 255, 0.06);
             color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 8px;
             padding: 10px 17px;
             font-size: 0.88rem;
@@ -447,13 +478,13 @@
         }
 
         .btn-scroll-squad:hover {
-            border-color: var(--accent-green);
-            background: rgba(0, 230, 118, 0.1);
+            border-color: var(--accent-sky);
+            background: var(--accent-sky-soft);
         }
 
-        /* 우측: 실무 경력(컴투스 재직 중 + EA Korea 2년) · 교육 · 학력 & 컨택트 보드 */
+        /* 우측: 실무 경력 · 교육 · 학력 & 컨택트 보드 */
         .career-profile-card {
-            background: rgba(14, 22, 33, 0.95);
+            background: rgba(13, 22, 37, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-top: 3px solid var(--accent-gold);
             border-radius: 11px;
@@ -504,19 +535,19 @@
             align-items: flex-start;
             gap: 10px;
             background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 7px;
             padding: 8px 11px;
         }
 
         .cp-item.current-career {
-            background: linear-gradient(90deg, rgba(251, 191, 36, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
-            border-color: rgba(251, 191, 36, 0.5);
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-color: rgba(251, 191, 36, 0.52);
         }
 
         .cp-item.highlight-career {
-            background: linear-gradient(90deg, rgba(0, 230, 118, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-            border-color: rgba(0, 230, 118, 0.38);
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-color: rgba(56, 189, 248, 0.42);
         }
 
         .cp-tag {
@@ -531,8 +562,8 @@
         }
 
         .cp-tag.now  { background: var(--accent-gold); color: #090D14; }
-        .cp-tag.work { background: var(--accent-green); color: #04150B; }
-        .cp-tag.edu  { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
+        .cp-tag.work { background: var(--accent-sky); color: #051322; }
+        .cp-tag.edu  { background: rgba(56, 189, 248, 0.16); color: var(--accent-sky); border: 1px solid rgba(56, 189, 248, 0.38); }
         .cp-tag.univ { background: rgba(255, 255, 255, 0.1); color: var(--text-sub); }
 
         .cp-body { flex: 1; min-width: 0; }
@@ -559,7 +590,7 @@
         }
 
         .cp-period.live-dot {
-            color: var(--accent-green);
+            color: var(--accent-green-bright);
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -570,8 +601,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--accent-green);
-            box-shadow: 0 0 8px var(--accent-green);
+            background: var(--accent-green-bright);
+            box-shadow: 0 0 8px var(--accent-green-bright);
             display: inline-block;
         }
 
@@ -608,8 +639,8 @@
         }
 
         .contact-copy-btn:hover {
-            border-color: var(--accent-green);
-            background: rgba(0, 230, 118, 0.12);
+            border-color: var(--accent-gold);
+            background: var(--accent-gold-soft);
             color: #FFFFFF;
         }
 
@@ -622,17 +653,17 @@
             white-space: nowrap;
         }
 
-        .contact-copy-btn i.lead-ic { color: var(--accent-green); }
+        .contact-copy-btn i.lead-ic { color: var(--accent-sky); }
         .contact-copy-btn i.copy-ic { color: var(--text-muted); font-size: 0.72rem; }
 
         /* =========================================================
-           3. 4-3-3 TACTICAL PITCH + SPOTLIGHT FILTER
+           3. 4-3-3 TACTICAL PITCH + SPOTLIGHT FILTER + VIEWED TRACKER
         ========================================================= */
         .squad-section {
             max-width: 1400px;
             margin: 24px auto 54px;
             padding: 0 20px;
-            scroll-margin-top: 56px;
+            scroll-margin-top: 58px;
         }
 
         .squad-header-bar {
@@ -664,8 +695,8 @@
         .squad-badge {
             font-size: 0.75rem;
             font-weight: 800;
-            background: var(--accent-green);
-            color: #04150B;
+            background: var(--accent-gold);
+            color: #090D14;
             padding: 3px 10px;
             border-radius: 4px;
         }
@@ -698,14 +729,14 @@
         }
 
         .view-toggle-btn:hover {
-            border-color: var(--accent-green);
+            border-color: var(--accent-gold);
             color: #FFFFFF;
         }
 
         .view-toggle-btn.active {
-            background: var(--accent-green);
-            color: #04150B;
-            border-color: var(--accent-green);
+            background: var(--accent-gold);
+            color: #090D14;
+            border-color: var(--accent-gold);
             font-weight: 800;
         }
 
@@ -715,7 +746,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 10px;
-            background: rgba(16, 25, 38, 0.82);
+            background: rgba(15, 26, 44, 0.88);
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 8px 14px;
@@ -752,24 +783,57 @@
         }
 
         .sf-btn:hover {
-            border-color: var(--accent-green);
+            border-color: var(--accent-sky);
             color: #FFFFFF;
         }
 
         .sf-btn.active {
-            background: var(--accent-green);
-            color: #04150B;
-            border-color: var(--accent-green);
+            background: var(--accent-sky);
+            color: #051322;
+            border-color: var(--accent-sky);
             font-weight: 800;
-            box-shadow: 0 0 14px rgba(0, 230, 118, 0.32);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
         }
 
-        .sf-hint {
-            font-size: 0.77rem;
+        .sf-right-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .viewed-progress-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .viewed-progress-pill strong {
+            color: var(--accent-gold);
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .viewed-reset-btn {
+            background: none;
+            border: none;
             color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 2px;
+            text-decoration: underline;
         }
 
-        /* FIFA 국제 표준 105 : 68 경기장 */
+        .viewed-reset-btn:hover { color: #FFFFFF; }
+
+        /* FIFA 국제 표준 105 : 68 경기장 (잔디 그린 + TOTY 골드 외곽 라인) */
         .stadium-pitch {
             position: relative;
             width: 100%;
@@ -777,8 +841,8 @@
             min-height: 810px;
             border-radius: 18px;
             padding: 28px 36px 24px;
-            border: 2px solid rgba(0, 230, 118, 0.38);
-            box-shadow: 0 22px 56px rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--border-gold);
+            box-shadow: 0 22px 56px rgba(0, 0, 0, 0.75);
         }
 
         .pitch-turf-backdrop {
@@ -788,9 +852,9 @@
             overflow: hidden;
             z-index: 0;
             pointer-events: none;
-            box-shadow: inset 0 0 85px rgba(0, 0, 0, 0.45);
+            box-shadow: inset 0 0 85px rgba(0, 0, 0, 0.48);
             background:
-                radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.07) 0%, rgba(3, 12, 8, 0.46) 86%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.07) 0%, rgba(3, 12, 8, 0.48) 86%),
                 repeating-linear-gradient(
                     90deg,
                     #0E2D1E 0%,
@@ -809,7 +873,6 @@
             pointer-events: none;
         }
 
-        /* 좌(FW 3) -> 중좌(MF 3) -> 중우(DF 4) -> 우(GK 1) 4열 그리드 */
         .formation-columns {
             position: relative;
             z-index: 10;
@@ -831,29 +894,11 @@
             height: 100%;
         }
 
-        .pitch-col:hover {
-            z-index: 100;
-        }
-
-        .pitch-col.fw-col {
-            justify-content: space-around;
-            padding: 36px 0;
-        }
-
-        .pitch-col.mf-col {
-            justify-content: space-around;
-            padding: 50px 0;
-        }
-
-        .pitch-col.df-col {
-            justify-content: space-between;
-            gap: 14px;
-            padding: 6px 0;
-        }
-
-        .pitch-col.gk-col {
-            justify-content: center;
-        }
+        .pitch-col:hover { z-index: 100; }
+        .pitch-col.fw-col { justify-content: space-around; padding: 36px 0; }
+        .pitch-col.mf-col { justify-content: space-around; padding: 50px 0; }
+        .pitch-col.df-col { justify-content: space-between; gap: 14px; padding: 6px 0; }
+        .pitch-col.gk-col { justify-content: center; }
 
         .slot-rw, .slot-st, .slot-lw,
         .slot-rcm, .slot-cam, .slot-lcm,
@@ -870,7 +915,7 @@
             z-index: 200;
         }
 
-        /* transform 대신 정수 픽셀 left 오프셋을 사용하여 텍스트·이미지 반픽셀 블러 원천 차단 */
+        /* 정수 픽셀 오프셋으로 반픽셀 블러 원천 방지 */
         .slot-st               { left: -12px; }
         .slot-rw, .slot-lw     { left: 8px; }
         .slot-cam              { left: -14px; }
@@ -878,19 +923,12 @@
         .slot-rb, .slot-lb     { left: -14px; }
         .slot-rcb, .slot-lcb   { left: 8px; }
 
-        .player-float-wrap {
-            display: block;
-            position: relative;
-        }
+        .player-float-wrap { display: block; position: relative; }
+        .player-float-wrap:hover { z-index: 220; }
 
-        .player-float-wrap:hover {
-            z-index: 220;
-        }
-
-        /* 정수(2px) 테두리 및 transform 없는 호버 이동으로 ClearType 폰트·썸네일 선명도 100% 유지 */
         .player-card {
             width: 212px;
-            background: #101926;
+            background: #0F1929;
             border: 2px solid rgba(255, 255, 255, 0.22);
             border-radius: 11px;
             padding: 7px 8px 8px;
@@ -899,60 +937,101 @@
             position: relative;
             top: 0;
             transition: top 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.22s ease, filter 0.22s ease;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.74);
             text-align: left;
         }
 
         .player-card.captain-card {
-            background: linear-gradient(165deg, #172334 0%, #0F1824 100%);
-            border: 2px solid rgba(251, 191, 36, 0.85);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78), 0 0 16px rgba(251, 191, 36, 0.18);
+            background: linear-gradient(165deg, #17263D 0%, #0D1626 100%);
+            border: 2px solid rgba(251, 191, 36, 0.88);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(251, 191, 36, 0.2);
         }
 
         .player-card:hover {
             top: -4px;
-            background: #162335;
-            border-color: var(--accent-green);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 230, 118, 0.45);
+            background: #16253D;
+            border-color: var(--accent-sky);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(56, 189, 248, 0.45);
         }
 
         .player-card.captain-card:hover {
             border-color: #FDE047;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 24px rgba(251, 191, 36, 0.55);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9), 0 0 24px rgba(251, 191, 36, 0.58);
         }
 
-        /* 스포트라이트 필터 상태 */
-        .player-card.filter-dimmed {
-            opacity: 0.22;
-            filter: grayscale(0.8);
-        }
-
-        .player-card.filter-dimmed:hover {
-            opacity: 0.95;
-            filter: grayscale(0);
-        }
+        .player-card.filter-dimmed { opacity: 0.22; filter: grayscale(0.8); }
+        .player-card.filter-dimmed:hover { opacity: 0.95; filter: grayscale(0); }
 
         .player-card.filter-spotlight {
-            border-color: var(--accent-green);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(0, 230, 118, 0.48);
+            border-color: var(--accent-sky);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(56, 189, 248, 0.5);
         }
 
         .player-card.captain-card.filter-spotlight {
             border-color: #FDE047;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.58);
         }
 
-        /* 말풍선 역시 transform(-50%) 대신 정확한 정수 픽셀 좌표(-22px)로 배치하여 글자 흐림 방지 */
+        /* 주장 완장 [C] 배지 & 열람 완료 배지 */
+        .pc-pos-cluster {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .captain-armband {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FDE047 0%, #D97706 100%);
+            color: #090D14;
+            padding: 1px 5px;
+            border-radius: 3px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3);
+        }
+
+        .viewed-check-chip {
+            display: none;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 12;
+            background: rgba(6, 18, 32, 0.92);
+            border: 1px solid var(--accent-sky);
+            color: var(--accent-sky);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .player-card.is-viewed .viewed-check-chip { display: inline-flex; align-items: center; gap: 3px; }
+        .list-card .list-viewed-chip {
+            display: none;
+            margin-left: 6px;
+            background: var(--accent-sky-soft);
+            border: 1px solid var(--border-sky);
+            color: var(--accent-sky);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 4px;
+        }
+        .list-card.is-viewed .list-viewed-chip { display: inline-block; }
+
+        /* 말풍선 툴팁 (정수 픽셀 좌표) */
         .pc-hover-tooltip {
             position: absolute;
             left: -22px;
             bottom: calc(100% + 6px);
             width: 252px;
-            background: rgba(9, 15, 24, 0.98);
-            border: 2px solid var(--accent-green);
+            background: rgba(8, 14, 24, 0.98);
+            border: 2px solid var(--accent-sky);
             border-radius: 9px;
             padding: 10px 12px;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.94);
             pointer-events: none;
             opacity: 0;
             visibility: hidden;
@@ -960,9 +1039,7 @@
             z-index: 300;
         }
 
-        .player-card.captain-card .pc-hover-tooltip {
-            border-color: var(--accent-gold);
-        }
+        .player-card.captain-card .pc-hover-tooltip { border-color: var(--accent-gold); }
 
         .pc-hover-tooltip::after {
             content: "";
@@ -971,7 +1048,7 @@
             left: 118px;
             border-width: 6px;
             border-style: solid;
-            border-color: var(--accent-green) transparent transparent transparent;
+            border-color: var(--accent-sky) transparent transparent transparent;
         }
 
         .player-card.captain-card .pc-hover-tooltip::after {
@@ -988,13 +1065,11 @@
             display: block;
             font-size: 0.71rem;
             font-weight: 800;
-            color: var(--accent-green);
+            color: var(--accent-sky);
             margin-bottom: 3px;
         }
 
-        .player-card.captain-card .tip-sub {
-            color: var(--accent-gold);
-        }
+        .player-card.captain-card .tip-sub { color: var(--accent-gold); }
 
         .tip-desc {
             margin: 0;
@@ -1022,7 +1097,7 @@
         }
 
         .pos-badge.fw { background: #FB7185; color: #190408; }
-        .pos-badge.mf { background: #00E676; color: #03170C; }
+        .pos-badge.mf { background: #34D399; color: #03170C; }
         .pos-badge.df { background: #38BDF8; color: #041521; }
         .pos-badge.gk { background: #FBBF24; color: #1A1102; }
 
@@ -1043,9 +1118,10 @@
         }
 
         .pc-thumb {
+            position: relative;
             width: 100%;
             height: 95px;
-            background: radial-gradient(circle at center, #22354D 0%, #0A1019 100%);
+            background: radial-gradient(circle at center, #20334C 0%, #09101B 100%);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 6px;
             overflow: hidden;
@@ -1054,16 +1130,11 @@
             justify-content: center;
             padding: 3px;
             margin-bottom: 6px;
-            transition: border-color 0.18s ease, background 0.18s ease;
+            transition: border-color 0.18s ease;
         }
 
-        .player-card:hover .pc-thumb {
-            border-color: rgba(0, 230, 118, 0.45);
-        }
-
-        .player-card.captain-card:hover .pc-thumb {
-            border-color: rgba(251, 191, 36, 0.55);
-        }
+        .player-card:hover .pc-thumb { border-color: rgba(56, 189, 248, 0.5); }
+        .player-card.captain-card:hover .pc-thumb { border-color: rgba(251, 191, 36, 0.6); }
 
         .pc-thumb img {
             width: 100%;
@@ -1089,7 +1160,7 @@
         }
 
         .mlb-mini-fallback i {
-            color: var(--accent-blue);
+            color: var(--accent-sky);
             font-size: 1.25rem;
             margin-bottom: 3px;
         }
@@ -1125,17 +1196,13 @@
         .pc-arrow {
             font-size: 0.7rem;
             font-weight: 800;
-            color: var(--accent-green);
+            color: var(--accent-sky);
             flex-shrink: 0;
         }
 
-        .player-card.captain-card .pc-arrow {
-            color: var(--accent-gold);
-        }
+        .player-card.captain-card .pc-arrow { color: var(--accent-gold); }
 
-        /* =========================================================
-           3-B. 한눈에 보는 리스트 뷰
-        ========================================================= */
+        /* 3-B. 한눈에 보는 리스트 뷰 */
         .squad-list-view {
             display: none;
             grid-template-columns: repeat(2, 1fr);
@@ -1158,22 +1225,19 @@
             min-height: 170px;
         }
 
-        .list-card.filter-dimmed {
-            opacity: 0.28;
-            filter: grayscale(0.7);
-        }
+        .list-card.filter-dimmed { opacity: 0.28; filter: grayscale(0.7); }
 
         .list-card:hover {
             top: -3px;
             background: var(--card-hover);
-            border-color: var(--accent-green);
+            border-color: var(--accent-gold);
             opacity: 1;
             filter: none;
         }
 
         .list-thumb {
             width: 190px;
-            background: #0C131D;
+            background: #0A1220;
             border-right: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
@@ -1197,7 +1261,7 @@
         }
 
         .list-body h3 {
-            margin: 6px 0 6px;
+            margin: 6px 0;
             font-size: 1.05rem;
             font-weight: 800;
             color: #FFFFFF;
@@ -1214,7 +1278,7 @@
         .list-bullets li { margin-bottom: 3px; }
 
         /* =========================================================
-           4. FCO 직무 맞춤형 LIVE SERVICE CAPABILITIES & WORKFLOW
+           4. INTERACTIVE CAPABILITIES (클릭 시 근거 기획서 오픈)
         ========================================================= */
         .capabilities-section {
             max-width: 1400px;
@@ -1231,19 +1295,19 @@
         }
 
         .cap-role-card {
-            background: linear-gradient(180deg, #131E2C 0%, #0F1722 100%);
+            background: linear-gradient(180deg, #121E33 0%, #0C1524 100%);
             border: 1px solid var(--border-subtle);
-            border-top: 3px solid var(--accent-green);
+            border-top: 3px solid var(--accent-sky);
             border-radius: 12px;
             padding: 20px 22px;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
         }
 
         .cap-role-card.gold-accent { border-top-color: var(--accent-gold); }
-        .cap-role-card.blue-accent { border-top-color: var(--accent-blue); }
+        .cap-role-card.green-accent { border-top-color: var(--accent-green-bright); }
 
         .cap-role-head {
             display: flex;
@@ -1263,8 +1327,8 @@
             width: 36px;
             height: 36px;
             border-radius: 8px;
-            background: var(--accent-green-soft);
-            color: var(--accent-green);
+            background: var(--accent-sky-soft);
+            color: var(--accent-sky);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1277,9 +1341,9 @@
             color: var(--accent-gold);
         }
 
-        .cap-role-card.blue-accent .cap-role-icon {
-            background: rgba(56, 189, 248, 0.14);
-            color: var(--accent-blue);
+        .cap-role-card.green-accent .cap-role-icon {
+            background: var(--accent-green-soft);
+            color: var(--accent-green-bright);
         }
 
         .cap-role-head h3 {
@@ -1306,11 +1370,18 @@
             list-style: none;
         }
 
-        .cap-points-list li {
+        .cap-points-list li.cap-interactive {
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 8px;
             padding: 10px 12px;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .cap-points-list li.cap-interactive:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: var(--accent-gold);
         }
 
         .cap-point-head {
@@ -1330,8 +1401,8 @@
         .cap-proof-tag {
             font-size: 0.69rem;
             font-weight: 800;
-            color: var(--accent-green);
-            background: var(--accent-green-soft);
+            color: var(--accent-sky);
+            background: var(--accent-sky-soft);
             padding: 1px 7px;
             border-radius: 4px;
             white-space: nowrap;
@@ -1342,9 +1413,9 @@
             background: var(--accent-gold-soft);
         }
 
-        .cap-role-card.blue-accent .cap-proof-tag {
-            color: var(--accent-blue);
-            background: rgba(56, 189, 248, 0.14);
+        .cap-role-card.green-accent .cap-proof-tag {
+            color: var(--accent-green-bright);
+            background: var(--accent-green-soft);
         }
 
         .cap-points-list p {
@@ -1354,17 +1425,33 @@
             line-height: 1.5;
         }
 
-        /* 빈칸 없이 깔끔하게 꽉 차는 3x2 그리드형 PRACTICAL TOOLKIT */
+        .cap-jump-link {
+            margin-top: 6px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            transition: color 0.16s;
+        }
+
+        .cap-points-list li.cap-interactive:hover .cap-jump-link {
+            color: var(--accent-gold);
+        }
+
+        /* 3x2 그리드형 PRACTICAL TOOLKIT */
         .toolkit-strip {
             margin-top: 18px;
-            background: linear-gradient(180deg, #121C2A 0%, #0E1622 100%);
+            background: linear-gradient(180deg, #111C2E 0%, #0C1422 100%);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 16px 20px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
         .toolkit-header {
@@ -1415,7 +1502,7 @@
 
         .tool-pill:hover {
             background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(0, 230, 118, 0.38);
+            border-color: var(--border-gold);
         }
 
         .tool-main {
@@ -1432,8 +1519,8 @@
             width: 26px;
             height: 26px;
             border-radius: 6px;
-            background: var(--accent-green-soft);
-            color: var(--accent-green);
+            background: var(--accent-gold-soft);
+            color: var(--accent-gold);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1454,7 +1541,7 @@
 
         .site-footer {
             border-top: 1px solid var(--border-subtle);
-            background: #05080C;
+            background: #040810;
             padding: 24px 20px;
             text-align: center;
             font-size: 0.82rem;
@@ -1466,7 +1553,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
@@ -1483,19 +1570,19 @@
         }
 
         .footer-copy-chip:hover {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
         }
 
         /* =========================================================
-           5. PROJECT & PORTFOLIO DETAIL MODAL
+           5. PROJECT & PORTFOLIO DETAIL MODAL + WEB SIMULATOR
         ========================================================= */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: rgba(3, 6, 11, 0.93);
+            background: rgba(3, 6, 12, 0.94);
             backdrop-filter: blur(8px);
             justify-content: center;
             align-items: center;
@@ -1507,7 +1594,7 @@
 
         .modal-panel {
             background: var(--bg-panel);
-            border: 1px solid rgba(0, 230, 118, 0.42);
+            border: 1px solid var(--border-gold);
             border-radius: 14px;
             width: 100%;
             max-width: 1480px;
@@ -1516,11 +1603,11 @@
             flex-direction: column;
             overflow: hidden;
             cursor: default;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.94);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
         }
 
         .modal-top {
-            background: #121B28;
+            background: #101A2C;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             padding: 10px 18px;
             display: flex;
@@ -1542,9 +1629,9 @@
         #modalPosTag {
             font-size: 0.74rem;
             font-weight: 800;
-            color: var(--accent-green);
-            background: var(--accent-green-soft);
-            border: 1px solid var(--border-green);
+            color: var(--accent-gold);
+            background: var(--accent-gold-soft);
+            border: 1px solid var(--border-gold);
             padding: 2px 9px;
             border-radius: 4px;
         }
@@ -1567,7 +1654,7 @@
         .pos-nav-cluster {
             display: inline-flex;
             align-items: center;
-            background: #0A1018;
+            background: #080E18;
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 7px;
             padding: 2px;
@@ -1588,8 +1675,8 @@
         }
 
         .pos-nav-btn:hover {
-            background: rgba(0, 230, 118, 0.18);
-            color: var(--accent-green);
+            background: var(--accent-sky-soft);
+            color: var(--accent-sky);
         }
 
         .pos-nav-idx {
@@ -1620,7 +1707,7 @@
 
         .share-link-btn:hover,
         .toggle-sidebar-btn:hover {
-            border-color: var(--accent-green);
+            border-color: var(--accent-gold);
             color: #FFFFFF;
         }
 
@@ -1639,7 +1726,7 @@
 
         .modal-doc-deck {
             display: none;
-            background: linear-gradient(180deg, #172334 0%, #101926 100%);
+            background: linear-gradient(180deg, #162338 0%, #0F1929 100%);
             border-bottom: 2px solid var(--accent-gold);
             padding: 8px 20px 10px;
             flex-shrink: 0;
@@ -1663,8 +1750,8 @@
         }
 
         .asset-tab-btn {
-            background: #1B2A3E;
-            border: 1.5px solid rgba(251, 191, 36, 0.48);
+            background: #18273E;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
             color: #FFFFFF;
             padding: 6px 13px;
             border-radius: 8px;
@@ -1677,8 +1764,8 @@
         }
 
         .asset-tab-btn:hover {
-            background: #233650;
-            border-color: var(--accent-green);
+            background: #213452;
+            border-color: var(--accent-sky);
         }
 
         .tab-num-box {
@@ -1704,19 +1791,19 @@
         }
 
         .asset-tab-btn.active {
-            background: linear-gradient(135deg, var(--accent-green) 0%, #10B981 100%);
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
             border-color: #FFFFFF;
-            color: #04150B;
-            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.35);
+            color: #090D14;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
         }
 
         .asset-tab-btn.active .tab-num-box {
-            background: #04150B;
-            border-color: #04150B;
-            color: var(--accent-green);
+            background: #090D14;
+            border-color: #090D14;
+            color: var(--accent-gold);
         }
 
-        .asset-tab-btn.active .tab-main-title { color: #04150B; }
+        .asset-tab-btn.active .tab-main-title { color: #090D14; }
 
         .deck-step-controls {
             display: flex;
@@ -1765,16 +1852,11 @@
             overflow: hidden;
         }
 
-        .modal-cockpit-body.sidebar-collapsed {
-            grid-template-columns: 1fr;
-        }
-
-        .modal-cockpit-body.sidebar-collapsed .modal-left-info {
-            display: none;
-        }
+        .modal-cockpit-body.sidebar-collapsed { grid-template-columns: 1fr; }
+        .modal-cockpit-body.sidebar-collapsed .modal-left-info { display: none; }
 
         .modal-left-info {
-            background: #0B1119;
+            background: #09101C;
             border-right: 1px solid rgba(255, 255, 255, 0.1);
             padding: 15px 16px;
             overflow-y: auto;
@@ -1842,7 +1924,7 @@
         }
 
         .modal-right-stage {
-            background: #06090F;
+            background: #050911;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -1862,8 +1944,8 @@
         .asset-view-pane.active { display: flex; }
 
         .stage-control-bar {
-            background: linear-gradient(90deg, rgba(0, 230, 118, 0.16) 0%, rgba(15, 23, 34, 0.98) 100%);
-            border-bottom: 1px solid var(--accent-green);
+            background: linear-gradient(90deg, rgba(22, 59, 122, 0.36) 0%, rgba(15, 25, 41, 0.98) 100%);
+            border-bottom: 1px solid var(--border-sky);
             padding: 8px 16px;
             display: flex;
             align-items: center;
@@ -1891,7 +1973,7 @@
 
         .fit-mode-switch {
             display: inline-flex;
-            background: #0B1119;
+            background: #09101C;
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 6px;
             overflow: hidden;
@@ -1909,8 +1991,8 @@
         }
 
         .fit-mode-btn.active {
-            background: rgba(0, 230, 118, 0.24);
-            color: var(--accent-green);
+            background: var(--accent-sky-soft);
+            color: var(--accent-sky);
             font-weight: 800;
         }
 
@@ -1918,20 +2000,48 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: var(--accent-green);
-            color: #04150B;
-            font-size: 0.91rem;
+            background: var(--accent-gold);
+            color: #090D14;
+            font-size: 0.9rem;
             font-weight: 800;
             padding: 8px 18px;
             border-radius: 7px;
             text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.34);
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.3);
             transition: all 0.18s;
         }
 
         .btn-large-orig:hover {
-            background: var(--accent-green-hover);
-            transform: translateY(-1px);
+            background: var(--accent-gold-bright);
+        }
+
+        /* 모바일·태블릿 다중 페이지 PDF 열람 안내 바 */
+        .mobile-pdf-banner {
+            display: none;
+            background: rgba(22, 59, 122, 0.45);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 8px 14px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            color: #FEF3C7;
+        }
+
+        .mobile-pdf-banner a {
+            background: var(--accent-gold);
+            color: #090D14;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1040px), (hover: none) and (pointer: coarse) {
+            .mobile-pdf-banner { display: flex; }
         }
 
         .stage-canvas-center {
@@ -1963,7 +2073,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: rgba(10, 15, 23, 0.86);
+            background: rgba(9, 15, 26, 0.88);
             z-index: 5;
             pointer-events: none;
             transition: opacity 0.3s ease;
@@ -1975,14 +2085,12 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            border: 3px solid rgba(0, 230, 118, 0.2);
-            border-top-color: var(--accent-green);
+            border: 3px solid rgba(251, 191, 36, 0.2);
+            border-top-color: var(--accent-gold);
             animation: spinLoader 0.8s linear infinite;
         }
 
-        @keyframes spinLoader {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
 
         .pdf-loading-overlay span {
             font-size: 0.82rem;
@@ -1997,7 +2105,7 @@
             height: 100%;
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 8px;
-            background: #141C27;
+            background: #121B2B;
             display: block;
         }
 
@@ -2030,7 +2138,7 @@
             aspect-ratio: 16 / 9;
             border-radius: 8px;
             overflow: hidden;
-            border: 1px solid var(--accent-green);
+            border: 1px solid var(--border-gold);
             background: #000;
         }
 
@@ -2055,19 +2163,135 @@
         .file-action-text h4 { margin: 0 0 3px 0; font-size: 0.98rem; color: #FFFFFF; }
         .file-action-text p { margin: 0; font-size: 0.84rem; color: var(--text-sub); }
 
+        /* 웹 내장 인터랙티브 시뮬레이터 패널 */
+        .websim-wrap {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .websim-board {
+            width: 100%;
+            max-width: 920px;
+            background: linear-gradient(180deg, #111D30 0%, #0B1422 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .websim-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+        }
+
+        .websim-head h3 { margin: 0; font-size: 1.08rem; color: #FFFFFF; }
+        .websim-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+
+        .websim-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .sim-ctrl-box {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 11px 14px;
+        }
+
+        .sim-ctrl-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 7px;
+        }
+
+        .sim-ctrl-label strong {
+            color: var(--accent-gold);
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .sim-ctrl-box input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        .websim-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .sim-kpi-card {
+            background: rgba(6, 11, 20, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-top: 3px solid var(--accent-sky);
+            border-radius: 9px;
+            padding: 12px 14px;
+        }
+
+        .sim-kpi-card.gold { border-top-color: var(--accent-gold); }
+        .sim-kpi-card span { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; display: block; }
+        .sim-kpi-card strong { font-family: 'Chakra Petch', sans-serif; font-size: 1.38rem; color: #FFFFFF; display: block; margin-top: 3px; }
+        .sim-kpi-card small { font-size: 0.75rem; color: var(--accent-gold); font-weight: 700; }
+
+        .sim-bars-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(6, 11, 20, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 14px 16px;
+        }
+
+        .sim-bar-row { display: flex; flex-direction: column; gap: 4px; }
+        .sim-bar-top { display: flex; justify-content: space-between; font-size: 0.81rem; font-weight: 700; }
+        .sim-bar-track { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+        .sim-bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+        .sim-run-btn {
+            background: var(--accent-gold);
+            color: #090D14;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 15px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .sim-run-btn:hover { background: var(--accent-gold-bright); }
+
         .copy-toast {
             position: fixed;
             bottom: 26px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: #062816;
-            border: 1.5px solid var(--accent-green);
+            background: #0D1E38;
+            border: 1.5px solid var(--accent-gold);
             color: #FFFFFF;
             font-size: 0.88rem;
             font-weight: 800;
             padding: 10px 20px;
             border-radius: 999px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
             z-index: 100005;
             opacity: 0;
             pointer-events: none;
@@ -2082,16 +2306,13 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        .copy-toast i { color: var(--accent-green); }
+        .copy-toast i { color: var(--accent-gold); }
 
         /* =========================================================
            반응형 대응
         ========================================================= */
         @media (max-width: 1260px) {
-            .hero-container {
-                grid-template-columns: 1.2fr 0.98fr;
-                gap: 18px;
-            }
+            .hero-container { grid-template-columns: 1.2fr 0.98fr; gap: 18px; }
             .bio-br { display: none; }
         }
 
@@ -2105,78 +2326,34 @@
         }
 
         @media (max-width: 1120px) {
-            .toolkit-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .toolkit-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 1040px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                max-width: 780px;
-            }
+            .hero-container { grid-template-columns: 1fr; max-width: 780px; }
             .cap-role-grid { grid-template-columns: 1fr; }
             .squad-list-view { grid-template-columns: 1fr; }
             .pc-hover-tooltip { display: none !important; }
 
-            .stadium-pitch {
-                aspect-ratio: auto;
-                min-height: auto;
-                padding: 32px 16px 28px;
-            }
+            .stadium-pitch { aspect-ratio: auto; min-height: auto; padding: 32px 16px 28px; }
             .pitch-turf-backdrop {
-                background:
-                    repeating-linear-gradient(
-                        180deg,
-                        #0E2D1E 0px,
-                        #0E2D1E 64px,
-                        #123826 64px,
-                        #123826 128px
-                    );
+                background: repeating-linear-gradient(180deg, #0E2D1E 0px, #0E2D1E 64px, #123826 64px, #123826 128px);
             }
             .pitch-markings-svg { display: none; }
-            .formation-columns {
-                min-height: auto;
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-            }
-            .pitch-col {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center !important;
-                gap: 14px;
-                padding: 0 !important;
-            }
-            .slot-rb, .slot-lb, .slot-rcb, .slot-lcb, .slot-cam, .slot-rcm, .slot-lcm, .slot-st, .slot-rw, .slot-lw {
-                left: 0;
-            }
+            .formation-columns { min-height: auto; display: flex; flex-direction: column; gap: 24px; }
+            .pitch-col { flex-direction: row; flex-wrap: wrap; justify-content: center !important; gap: 14px; padding: 0 !important; }
+            .slot-rb, .slot-lb, .slot-rcb, .slot-lcb, .slot-cam, .slot-rcm, .slot-lcm, .slot-st, .slot-rw, .slot-lw { left: 0; }
             .player-card { width: 224px; }
             .pc-thumb { height: 104px; }
 
             .toggle-sidebar-btn { display: none; }
-            .modal-cockpit-body {
-                display: flex;
-                flex-direction: column;
-                overflow-y: auto;
-            }
-            .modal-left-info {
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                overflow-y: visible;
-                flex-shrink: 0;
-            }
-            .modal-right-stage {
-                height: 75vh;
-                min-height: 75vh;
-                flex-shrink: 0;
-            }
+            .modal-cockpit-body { display: flex; flex-direction: column; overflow-y: auto; }
+            .modal-left-info { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); overflow-y: visible; flex-shrink: 0; }
+            .modal-right-stage { height: 75vh; min-height: 75vh; flex-shrink: 0; }
         }
 
         @media (max-width: 720px) {
-            .toolkit-grid {
-                grid-template-columns: 1fr;
-            }
+            .toolkit-grid, .websim-controls, .websim-metrics { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 640px) {
@@ -2185,24 +2362,22 @@
             .cp-contact-row { grid-template-columns: 1fr; }
             .player-card { width: 100%; max-width: 280px; }
             .pc-thumb { height: 122px; }
-            .tool-pill {
-                flex-wrap: wrap;
-            }
+            .tool-pill { flex-wrap: wrap; }
             .btn-large-orig { width: 100%; justify-content: center; }
-            .pdf-embed-frame.portrait-default,
-            .pdf-embed-frame.portrait-fullpage {
-                width: 100%;
-            }
+            .pdf-embed-frame.portrait-default, .pdf-embed-frame.portrait-fullpage { width: 100%; }
         }
     </style>
 </head>
 <body class="intro-active">
 
-    <!-- 0. 빈 화면 중앙 타이핑 인트로 스플래시 -->
-    <div id="introSplash" class="intro-splash" onclick="finishIntro(false)" title="클릭하면 바로 이동합니다">
+    <!-- 0. 킥오프 타이핑 인트로 스플래시 (최초 1회 재생 후 세션 내 재방문 자동 스킵) -->
+    <div id="introSplash" class="intro-splash" onclick="finishIntro(false)" title="클릭하면 바로 시작합니다">
+        <span class="intro-kicker-badge tactical-font">FC ONLINE · JUNIOR GAME DESIGNER</span>
         <div class="intro-typing-title tactical-font">
             <span id="introTypingName"></span><span class="cursor-blink">_</span>
         </div>
+        <div class="intro-gold-line"></div>
+        <span class="intro-skip-hint">화면을 클릭하거나 ESC를 누르면 바로 열립니다</span>
     </div>
 
     <!-- 1. TOP HUD BAR -->
@@ -2263,7 +2438,6 @@
                     <span>끈기 있는 데이터 기반의 게임 체인저</span> · 기획자 이재영입니다.
                 </div>
 
-                <!-- 15년 FC 시리즈 경험 & 챔피언스 티어 어필 배지 -->
                 <div class="fc-career-strip">
                     <div class="fc-career-pill">
                         <i class="fas fa-futbol"></i>
@@ -2275,7 +2449,6 @@
                     </div>
                 </div>
 
-                <!-- 가로 폭을 넓혀 우측 프로필 카드와 자연스럽게 밀착되는 2+2줄 자기소개 -->
                 <div class="hero-bio-text">
                     <p class="bio-para">
                         약 <strong>15년간 FC 시리즈를 꾸준히 플레이</strong>하며 다양한 컨텐츠와 시스템을 깊이 경험해 왔고,<br class="bio-br">
@@ -2287,18 +2460,17 @@
                     </p>
                 </div>
 
-                <!-- 종합 포트폴리오 원본 PDF 바로 열람 버튼 -->
                 <div class="hero-action-row">
                     <button type="button" class="btn-open-portfolio-pdf" onclick="openMasterPortfolio()">
                         <i class="fas fa-file-pdf"></i> 종합 포트폴리오 원본 보기 (36p PDF)
                     </button>
                     <a href="#squad-pitch-section" class="btn-scroll-squad">
-                        <i class="fas fa-futbol" style="color:var(--accent-green);"></i> 4-3-3 프로젝트 스쿼드 보기 ↓
+                        <i class="fas fa-futbol" style="color:var(--accent-gold);"></i> 4-3-3 프로젝트 스쿼드 보기 ↓
                     </a>
                 </div>
             </div>
 
-            <!-- 실무 경력(컴투스 재직 중 + EA Korea) · 교육 · 학력 & 컨택트 카드 -->
+            <!-- 실무 경력 · 교육 · 학력 & 컨택트 카드 -->
             <div class="career-profile-card">
                 <div class="cp-header">
                     <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER & PROFILE SUMMARY</span>
@@ -2306,7 +2478,6 @@
                 </div>
 
                 <div class="cp-timeline">
-                    <!-- 현재 진행형 컴투스 경력 반영 -->
                     <div class="cp-item current-career">
                         <span class="cp-tag now tactical-font">재직중</span>
                         <div class="cp-body">
@@ -2318,7 +2489,6 @@
                         </div>
                     </div>
 
-                    <!-- EA Korea 경력 -->
                     <div class="cp-item highlight-career">
                         <span class="cp-tag work tactical-font">경력</span>
                         <div class="cp-body">
@@ -2330,7 +2500,6 @@
                         </div>
                     </div>
 
-                    <!-- 게임 기획 양성 교육 -->
                     <div class="cp-item">
                         <span class="cp-tag edu tactical-font">교육</span>
                         <div class="cp-body">
@@ -2342,7 +2511,6 @@
                         </div>
                     </div>
 
-                    <!-- 학력 -->
                     <div class="cp-item">
                         <span class="cp-tag univ tactical-font">학력</span>
                         <div class="cp-body">
@@ -2376,7 +2544,7 @@
                     <span class="squad-badge tactical-font">4-3-3</span>
                     PROJECT STARTING XI
                 </h2>
-                <p class="squad-subhint">왼쪽 공격진(FW)부터 골키퍼(GK)까지 각 포지션 카드를 클릭하면 기획서(PDF)와 시뮬레이터가 열립니다.</p>
+                <p class="squad-subhint"><strong>[C] 핵심</strong> 완장 카드는 FCO 직무 직결 대표작입니다. 카드를 클릭하면 기획서(PDF)와 웹 시뮬레이터가 열립니다.</p>
             </div>
             <div class="view-controls">
                 <button type="button" class="view-toggle-btn active" id="btnPitchView" onclick="switchSquadView('pitch')">
@@ -2388,17 +2556,24 @@
             </div>
         </div>
 
-        <!-- 포메이션 유지 스포트라이트 필터 -->
+        <!-- 스포트라이트 필터 + 열람 완료 트래커 -->
         <div class="spotlight-filter-bar">
             <div class="sf-pills">
                 <span class="sf-label tactical-font"><i class="fas fa-crosshairs"></i> TACTICAL FILTER</span>
                 <button type="button" class="sf-btn active" onclick="applySpotlightFilter('all', this)">전체 스쿼드 (11)</button>
+                <button type="button" class="sf-btn" onclick="applySpotlightFilter('core', this)">👑 [C] 핵심 대표작 (4)</button>
                 <button type="button" class="sf-btn" onclick="applySpotlightFilter('fco', this)">⚽ FCO · 스포츠 기획 (4)</button>
                 <button type="button" class="sf-btn" onclick="applySpotlightFilter('research', this)">📊 라이브 리서치 · BM (6)</button>
-                <button type="button" class="sf-btn" onclick="applySpotlightFilter('data', this)">⚙️ 데이터 · VBA 시뮬레이터 (5)</button>
+                <button type="button" class="sf-btn" onclick="applySpotlightFilter('data', this)">⚙️ 데이터 · 시뮬레이터 (5)</button>
                 <button type="button" class="sf-btn" onclick="applySpotlightFilter('collab', this)">🤝 협업 · UI/UX 명세 (4)</button>
             </div>
-            <span class="sf-hint"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent-green);"></i> 역량 탭 선택 시 해당 포지션이 하이라이트됩니다</span>
+            <div class="sf-right-status">
+                <span class="viewed-progress-pill">
+                    <i class="fas fa-circle-check" style="color:var(--accent-sky);"></i>
+                    열람 현황 <strong id="viewedCountLabel">0 / 11</strong>
+                    <button type="button" class="viewed-reset-btn" id="viewedResetBtn" onclick="resetViewedProjects()" style="display:none;">초기화</button>
+                </span>
+            </div>
         </div>
 
         <!-- [A] FIFA 표준 105:68 가로형 축구 경기장 전술 보드 -->
@@ -2406,29 +2581,23 @@
             <div class="pitch-turf-backdrop"></div>
 
             <svg class="pitch-markings-svg" viewBox="0 0 1050 680" xmlns="http://www.w3.org/2000/svg">
-                <!-- 외곽 터치라인 & 골라인 -->
                 <rect x="25" y="25" width="1000" height="630" rx="4" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
-
-                <!-- 중앙 하프라인 & 정원 센터서클 -->
                 <line x1="525" y1="25" x2="525" y2="655" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
                 <circle cx="525" cy="340" r="88" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
                 <circle cx="525" cy="340" r="4.5" fill="rgba(255,255,255,0.45)"/>
 
-                <!-- 좌측 페널티 에어리어 -->
                 <rect x="25" y="146" width="158" height="388" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="25" y="252" width="53" height="176" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="9" y="303" width="16" height="74" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
                 <circle cx="130" cy="340" r="3.5" fill="rgba(255,255,255,0.4)"/>
                 <path d="M 183 270 A 88 88 0 0 1 183 410" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.2"/>
 
-                <!-- 우측 페널티 에어리어 -->
                 <rect x="867" y="146" width="158" height="388" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="972" y="252" width="53" height="176" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2.2"/>
                 <rect x="1025" y="303" width="16" height="74" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
                 <circle cx="920" cy="340" r="3.5" fill="rgba(255,255,255,0.4)"/>
                 <path d="M 867 270 A 88 88 0 0 0 867 410" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.2"/>
 
-                <!-- 코너 아크 -->
                 <path d="M 25 40 A 15 15 0 0 0 40 25" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
                 <path d="M 1010 25 A 15 15 0 0 0 1025 40" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
                 <path d="M 40 655 A 15 15 0 0 0 25 640" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
@@ -2437,21 +2606,22 @@
 
             <div class="formation-columns">
 
-                <!-- ================= [1열 (왼쪽): FW 공격진 3인] ================= -->
+                <!-- [1열: FW 공격진 3인] -->
                 <div class="pitch-col fw-col">
                     <!-- 0: FCO 라이브 서비스 개선 -->
                     <div class="slot-rw">
                         <div class="player-float-wrap">
-                            <div class="player-card captain-card" data-idx="0" data-cats="fco research" onclick="openModal(0)">
+                            <div class="player-card captain-card" data-idx="0" data-cats="core fco research" onclick="openModal(0)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">EA Korea 실무 기반 · 로빙 스루 & 수비 AI</span>
                                     <p class="tip-desc">로빙 스루 83% 급감 원인(수비 AI 간접 너프) 규명 및 2,000건+ 유저 여론·패치 영향도 검증</p>
                                 </div>
                                 <div class="pc-header-row">
-                                    <span class="pos-badge fw">RW</span>
+                                    <span class="pc-pos-cluster"><span class="pos-badge fw">RW</span><span class="captain-armband">[C] 핵심</span></span>
                                     <span class="doc-badge gold">📑 자료 4종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P3.png" alt="FCO 라이브 서비스 개선">
                                 </div>
                                 <h3 class="pc-title">FCO 라이브 서비스 개선</h3>
@@ -2466,16 +2636,17 @@
                     <!-- 1: MLB 9이닝스 라이벌 분석 -->
                     <div class="slot-st">
                         <div class="player-float-wrap">
-                            <div class="player-card captain-card" data-idx="1" data-cats="fco research collab" onclick="openModal(1)">
+                            <div class="player-card captain-card" data-idx="1" data-cats="core fco research collab" onclick="openModal(1)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">스포츠 라이브 · 과금 효율 & UX/QA 명세</span>
                                     <p class="tip-desc">무과금(94.4) vs 과금(108.3) 3주 육성 비교, 랭킹전·라인업 조작 90% 단축 및 QA 예외 설계</p>
                                 </div>
                                 <div class="pc-header-row">
-                                    <span class="pos-badge fw">ST</span>
+                                    <span class="pc-pos-cluster"><span class="pos-badge fw">ST</span><span class="captain-armband">[C] 핵심</span></span>
                                     <span class="doc-badge gold">★ 신규 13p</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P11.png" alt="MLB 라이벌 분석서" onerror="handleMlbThumbError(this)">
                                     <div class="mlb-mini-fallback">
                                         <i class="fas fa-baseball-bat-ball"></i>
@@ -2494,16 +2665,17 @@
                     <!-- 2: FCO 신규 시스템 설계 -->
                     <div class="slot-lw">
                         <div class="player-float-wrap">
-                            <div class="player-card captain-card" data-idx="2" data-cats="fco research collab" onclick="openModal(2)">
+                            <div class="player-card captain-card" data-idx="2" data-cats="core fco research collab" onclick="openModal(2)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">FC ONLINE 신규 제안 · 감독의 전술 노트</span>
                                     <p class="tip-desc">수집-조합-시너지-성장 루프, 매니저 시즌 패스(1,900 FC)·감독팩 투트랙 BM 및 UI 설계</p>
                                 </div>
                                 <div class="pc-header-row">
-                                    <span class="pos-badge fw">LW</span>
-                                    <span class="doc-badge gold">★ FCO 핵심</span>
+                                    <span class="pc-pos-cluster"><span class="pos-badge fw">LW</span><span class="captain-armband">[C] 핵심</span></span>
+                                    <span class="doc-badge gold">★ FCO 제안</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P4.png" alt="FCO 신규 시스템 설계">
                                 </div>
                                 <h3 class="pc-title">FCO 신규 시스템 설계</h3>
@@ -2516,21 +2688,22 @@
                     </div>
                 </div>
 
-                <!-- ================= [2열: MF 미드필더 3인] ================= -->
+                <!-- [2열: MF 미드필더 3인] -->
                 <div class="pitch-col mf-col">
                     <!-- 3: 다인 협업 프로젝트 (코코두기) -->
                     <div class="slot-rcm">
                         <div class="player-float-wrap">
-                            <div class="player-card" data-idx="3" data-cats="data collab" onclick="openModal(3)">
+                            <div class="player-card captain-card" data-idx="3" data-cats="core data collab" onclick="openModal(3)">
                                 <div class="pc-hover-tooltip">
                                     <span class="tip-sub">10인 기업 연계 협업 · VBA 데이터 매니저</span>
                                     <p class="tip-desc">자체 개발 VBA 입력기로 휴먼 에러 0%·효율 30%↑, Figma UI 명세 및 단계별 튜토리얼 설계</p>
                                 </div>
                                 <div class="pc-header-row">
-                                    <span class="pos-badge mf">RCM</span>
+                                    <span class="pc-pos-cluster"><span class="pos-badge mf">RCM</span><span class="captain-armband">[C] 핵심</span></span>
                                     <span class="doc-badge gold">📑 자료 5종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P2.png" alt="다인 협업 코코두기">
                                 </div>
                                 <h3 class="pc-title">다인 협업 (코코두기)</h3>
@@ -2555,6 +2728,7 @@
                                     <span class="doc-badge">API · BM 분석</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P10.png" alt="던파 라이브 이벤트 BM">
                                 </div>
                                 <h3 class="pc-title">던파 라이브·패스 BM</h3>
@@ -2579,6 +2753,7 @@
                                     <span class="doc-badge gold">📑 자료 4종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P1.png" alt="축구 전략 리듬 게임">
                                 </div>
                                 <h3 class="pc-title">축구 전략 리듬 (1인 개발)</h3>
@@ -2591,21 +2766,22 @@
                     </div>
                 </div>
 
-                <!-- ================= [3열: DF 포백 수비진 4인] ================= -->
+                <!-- [3열: DF 포백 수비진 4인] -->
                 <div class="pitch-col df-col">
                     <!-- 6: 배틀그라운드 신규 총기 기획 -->
                     <div class="slot-rb">
                         <div class="player-float-wrap">
                             <div class="player-card" data-idx="6" data-cats="research data" onclick="openModal(6)">
                                 <div class="pc-hover-tooltip">
-                                    <span class="tip-sub">AN-94 : The Learning Bridge · VBA 검증</span>
-                                    <p class="tip-desc">초기 이탈률(39.6%)·DMR 격차 분석 기반 2점사 브릿지 총기 기획 및 엑셀 TTK 시뮬레이션</p>
+                                    <span class="tip-sub">AN-94 : The Learning Bridge · 웹 TTK 체험</span>
+                                    <p class="tip-desc">초기 이탈률(39.6%)·DMR 격차 분석 기반 2점사 브릿지 총기 기획 및 실시간 TTK 시뮬레이션</p>
                                 </div>
                                 <div class="pc-header-row">
                                     <span class="pos-badge df">RB</span>
-                                    <span class="doc-badge gold">📑 자료 2종</span>
+                                    <span class="doc-badge gold">⚡ 웹 시뮬 3종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P7.png" alt="배틀그라운드 신규 총기 기획">
                                 </div>
                                 <h3 class="pc-title">배그 신규 총기 기획</h3>
@@ -2630,6 +2806,7 @@
                                     <span class="doc-badge gold">📑 자료 3종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P8.png" alt="Mazing 디펜스 게임">
                                 </div>
                                 <h3 class="pc-title">자체 개발 (디펜스 게임)</h3>
@@ -2654,6 +2831,7 @@
                                     <span class="doc-badge">리텐션 분석</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P9.jpg" alt="아크레이더스 PVPVE 분석">
                                 </div>
                                 <h3 class="pc-title">아크레이더스 PVPVE 분석</h3>
@@ -2678,6 +2856,7 @@
                                     <span class="doc-badge">정량 모델링</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P5.png" alt="데이터 기반 분석 (약국)">
                                 </div>
                                 <h3 class="pc-title">데이터 기반 분석 (약국)</h3>
@@ -2690,20 +2869,21 @@
                     </div>
                 </div>
 
-                <!-- ================= [4열 (오른쪽): GK 골키퍼 1인] ================= -->
+                <!-- [4열: GK 골키퍼 1인] -->
                 <div class="pitch-col gk-col">
                     <div class="slot-gk">
                         <div class="player-float-wrap">
                             <div class="player-card" data-idx="10" data-cats="data" onclick="openModal(10)">
                                 <div class="pc-hover-tooltip">
-                                    <span class="tip-sub">최후방 밸런스 검증 수문장 · VBA 시뮬레이터</span>
-                                    <p class="tip-desc">정규분포 기반 치명타·회피 기댓값 수식화 및 대량 반복 매크로로 데이터 검토 시간 70% 단축</p>
+                                    <span class="tip-sub">최후방 밸런스 검증 수문장 · 웹 실시간 시뮬</span>
+                                    <p class="tip-desc">정규분포 기반 치명타·회피 기댓값 수식화 및 반복 검증 자동화로 검토 시간 70% 단축</p>
                                 </div>
                                 <div class="pc-header-row">
                                     <span class="pos-badge gk">GK</span>
-                                    <span class="doc-badge gold">📑 자료 2종</span>
+                                    <span class="doc-badge gold">⚡ 웹 시뮬 3종</span>
                                 </div>
                                 <div class="pc-thumb">
+                                    <span class="viewed-check-chip">✓ 열람함</span>
                                     <img src="P6_1.PNG" alt="전투 밸런스 시뮬레이터">
                                 </div>
                                 <h3 class="pc-title">밸런스 시뮬레이터</h3>
@@ -2723,14 +2903,14 @@
         <div class="squad-list-view" id="squadListView"></div>
     </main>
 
-    <!-- 4. FCO 직무 맞춤형 LIVE SERVICE CAPABILITIES & WORKFLOW -->
+    <!-- 4. FCO 직무 맞춤형 LIVE SERVICE CAPABILITIES & WORKFLOW (클릭 시 근거 기획서 직결) -->
     <section class="capabilities-section" id="capabilities-section">
         <div class="squad-title-wrap">
             <h2>
-                <span class="squad-badge tactical-font" style="background: var(--accent-gold);">FIT</span>
+                <span class="squad-badge tactical-font">FIT</span>
                 LIVE SERVICE CAPABILITIES & WORKFLOW
             </h2>
-            <p class="squad-subhint">EA Korea·컴투스 QA 실무 경험과 15년 FC 시리즈 플레이 통찰을 바탕으로 라이브 기획 실무에 즉시 기여합니다.</p>
+            <p class="squad-subhint">각 역량 카드를 클릭하면 해당 성과를 증명하는 실제 기획서 및 시뮬레이터 탭이 즉시 열립니다.</p>
         </div>
 
         <div class="cap-role-grid">
@@ -2745,26 +2925,29 @@
                     </div>
                 </div>
                 <ul class="cap-points-list">
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(0, 0)">
                         <div class="cap-point-head">
                             <strong>15년 FC 시리즈 경험 & 챔피언스 메타 이해</strong>
                             <span class="cap-proof-tag">챔피언스 유지</span>
                         </div>
                         <p>장기간 축적한 시리즈 컨텐츠 경험과 현역 챔피언스 티어 플레이를 바탕으로 인게임 공수 메타 및 스쿼드 성장 구조를 정확히 짚어냅니다.</p>
+                        <span class="cap-jump-link">근거 열람: RW FCO 밸런스 개선안 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(2, 0)">
                         <div class="cap-point-head">
-                            <strong>논리적 문서 작성 & 예외 규칙 구체화</strong>
-                            <span class="cap-proof-tag">QA 예외 명세</span>
+                            <strong>논리적 문서 작성 & 신규 시스템 구체화</strong>
+                            <span class="cap-proof-tag">코어루프·BM</span>
                         </div>
-                        <p>배경·문제 정의부터 세부 시스템 규칙, 재화 차감 조건 및 슬롯 교환 예외 처리까지 유관 부서가 즉시 구현 가능한 수준으로 구체화합니다.</p>
+                        <p>배경·문제 정의부터 세부 시스템 규칙, 기존 스쿼드 가치를 보존하는 시너지 루프와 투트랙 시즌패스 경제까지 논리적으로 설계합니다.</p>
+                        <span class="cap-jump-link">근거 열람: LW FCO 감독의 전술 노트 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(1, 0)">
                         <div class="cap-point-head">
-                            <strong>아웃게임 UX 직관화 & 화면 플로우 설계</strong>
+                            <strong>아웃게임 UX 직관화 & QA 예외 명세</strong>
                             <span class="cap-proof-tag">조작 90% 단축</span>
                         </div>
-                        <p>Figma를 활용해 유저의 반복 조작 피로도를 줄이는 라인업·매칭 진행 UI 플로우 및 상세 와이어프레임을 설계합니다.</p>
+                        <p>유저의 반복 조작 피로도를 줄이는 라인업·매칭 진행 UI 플로우와 함께 재화 차감·슬롯 교환 예외 처리까지 빈틈없이 명세합니다.</p>
+                        <span class="cap-jump-link">근거 열람: ST MLB 라이벌 UX 개선안 ↗</span>
                     </li>
                 </ul>
             </div>
@@ -2780,31 +2963,34 @@
                     </div>
                 </div>
                 <ul class="cap-points-list">
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(0, 2)">
                         <div class="cap-point-head">
                             <strong>정량·정성 라이브 유저 동향 리서치</strong>
                             <span class="cap-proof-tag">2,000건+ 분석</span>
                         </div>
                         <p>대규모 커뮤니티 여론 분석, 무과금 vs 과금 계정 직접 비교 육성, Open API 표본 분석으로 유저 이탈·불만 병목을 실증합니다.</p>
+                        <span class="cap-jump-link">근거 열람: RW FCO 플레이·여론 리서치 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(3, 3)">
                         <div class="cap-point-head">
                             <strong>Excel / VBA 데이터 테이블 정합성 관리</strong>
                             <span class="cap-proof-tag">휴먼 에러 0%</span>
                         </div>
                         <p>VBA 기반 데이터 입력·유효성 검증 도구를 자체 구축하여 대규모 테이블 관리 결함을 원천 차단하고 업무 효율을 30% 높였습니다.</p>
+                        <span class="cap-jump-link">근거 열람: RCM 코코두기 VBA 입력기 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(10, 2)">
                         <div class="cap-point-head">
                             <strong>밸런스 · 재화 수급 사전 시뮬레이션</strong>
                             <span class="cap-proof-tag">검토 시간 70%↓</span>
                         </div>
-                        <p>패치 적용 전 기댓값, 재화 수급·소모 불균형, 과금 효용 주기를 엑셀 시뮬레이터로 검증해 라이브 패치 리스크를 줄입니다.</p>
+                        <p>패치 적용 전 기댓값, 재화 수급·소모 불균형, 과금 효용 주기를 시뮬레이터로 사전 검증해 라이브 패치 리스크를 줄입니다.</p>
+                        <span class="cap-jump-link">근거 열람: GK 웹 전투 시뮬레이터 체험 ↗</span>
                     </li>
                 </ul>
             </div>
 
-            <div class="cap-role-card blue-accent">
+            <div class="cap-role-card green-accent">
                 <div class="cap-role-head">
                     <div class="cap-role-title-group">
                         <div class="cap-role-icon"><i class="fas fa-diagram-project"></i></div>
@@ -2815,32 +3001,34 @@
                     </div>
                 </div>
                 <ul class="cap-points-list">
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(0, 3)">
                         <div class="cap-point-head">
                             <strong>EA Korea · 컴투스 실무 기반 프로세스</strong>
                             <span class="cap-proof-tag">현업 QA 실무</span>
                         </div>
                         <p>EA Korea 및 컴투스 현업 QA 근무를 통해 체득한 개발 초기~라이브 전 단계 워크플로우와 Jira·Confluence 협업 체계에 익숙합니다.</p>
+                        <span class="cap-jump-link">근거 열람: RW FCO 패치 영향 분석서 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(3, 2)">
                         <div class="cap-point-head">
                             <strong>다직군 협업 조율 & 구현 비용 이해</strong>
                             <span class="cap-proof-tag">10인 팀 협업</span>
                         </div>
                         <p>기업 연계 10인 팀 협업 및 직접 스크립팅 프로토타이핑 경험을 바탕으로 개발·UI·QA 직군의 언어를 이해하고 합리적으로 조율합니다.</p>
+                        <span class="cap-jump-link">근거 열람: RCM 코코두기 Figma 명세서 ↗</span>
                     </li>
-                    <li>
+                    <li class="cap-interactive" onclick="openModal(4, 0)">
                         <div class="cap-point-head">
                             <strong>사이드 이펙트 검증 & 사후 지표 추적</strong>
                             <span class="cap-proof-tag">나비효과 검증</span>
                         </div>
                         <p>특정 패치가 다른 시스템에 미치는 간접 영향(사이드 이펙트)까지 선제 검증하며, 업데이트 후 리텐션·재화 유통량 추적 체계를 설계합니다.</p>
+                        <span class="cap-jump-link">근거 열람: CAM 라이브 BM·지표 추적안 ↗</span>
                     </li>
                 </ul>
             </div>
         </div>
 
-        <!-- 빈칸 없이 3x2 그리드로 정돈된 PRACTICAL TOOLKIT -->
         <div class="toolkit-strip">
             <div class="toolkit-header">
                 <div class="toolkit-label tactical-font">
@@ -2884,10 +3072,13 @@
                 <i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i> 종합 포트폴리오 (36p PDF) 열기
             </button>
             <button type="button" class="footer-copy-chip" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
-                <i class="fas fa-envelope" style="color:var(--accent-green);"></i> skh03081@naver.com (클릭 복사)
+                <i class="fas fa-envelope" style="color:var(--accent-sky);"></i> skh03081@naver.com (클릭 복사)
             </button>
             <button type="button" class="footer-copy-chip" onclick="copyText('010-8839-6684', '연락처(010-8839-6684)가 복사되었습니다!')">
-                <i class="fas fa-phone" style="color:var(--accent-green);"></i> 010.8839.6684 (클릭 복사)
+                <i class="fas fa-phone" style="color:var(--accent-sky);"></i> 010.8839.6684 (클릭 복사)
+            </button>
+            <button type="button" class="footer-copy-chip" onclick="replayIntro()">
+                <i class="fas fa-rotate-right" style="color:var(--accent-gold);"></i> 인트로 다시보기
             </button>
         </div>
     </footer>
@@ -2912,7 +3103,7 @@
                     </div>
 
                     <button type="button" class="share-link-btn" onclick="copyCurrentProjectLink()" title="이 문서가 바로 열리는 링크 복사">
-                        <i class="fas fa-link" style="color:var(--accent-green);"></i> 링크 복사
+                        <i class="fas fa-link" style="color:var(--accent-gold);"></i> 링크 복사
                     </button>
 
                     <button type="button" class="toggle-sidebar-btn" id="toggleSidebarBtn" onclick="toggleModalSidebar()">
@@ -2922,7 +3113,6 @@
                 </div>
             </div>
 
-            <!-- 다중 기획서 탭 데크 -->
             <div class="modal-doc-deck" id="modalDocDeck">
                 <div class="deck-bar-inner">
                     <div class="deck-tabs-grid" id="modalAssetTabs"></div>
@@ -2934,7 +3124,6 @@
                 </div>
             </div>
 
-            <!-- 좌측 요약 + 우측 문서 스테이지 -->
             <div class="modal-cockpit-body" id="modalCockpitBody">
                 <aside class="modal-left-info" id="modalLeftInfo">
                     <div class="modal-summary-box" id="modalDesc"></div>
@@ -2946,7 +3135,6 @@
         </div>
     </div>
 
-    <!-- 복사 알림 토스트 -->
     <div id="copyToast" class="copy-toast">
         <i class="fas fa-circle-check"></i>
         <span id="copyToastMsg">복사되었습니다!</span>
@@ -2960,8 +3148,51 @@
         var toastTimer = null;
         var introFinished = false;
         var introStepTimer = null;
+        var viewedMap = {};
 
-        // 종합 포트폴리오(36p PDF) 메타 데이터
+        // 열람 이력 로드 및 배지 업데이트
+        function loadViewedState() {
+            try {
+                var raw = localStorage.getItem('ljy_viewed_v1');
+                if (raw) viewedMap = JSON.parse(raw) || {};
+            } catch (e) { viewedMap = {}; }
+            refreshViewedBadges();
+        }
+
+        function markProjectViewed(idx) {
+            viewedMap[String(idx)] = true;
+            try { localStorage.setItem('ljy_viewed_v1', JSON.stringify(viewedMap)); } catch (e) {}
+            refreshViewedBadges();
+        }
+
+        window.resetViewedProjects = function() {
+            viewedMap = {};
+            try { localStorage.removeItem('ljy_viewed_v1'); } catch (e) {}
+            refreshViewedBadges();
+            showCopyToast('열람 표시가 초기화되었습니다.');
+        };
+
+        function refreshViewedBadges() {
+            var count = 0;
+            for (var i = 0; i < 11; i++) {
+                if (viewedMap[String(i)]) count++;
+            }
+            var pitchCards = document.querySelectorAll('#pitchBoard .player-card');
+            for (var j = 0; j < pitchCards.length; j++) {
+                var idx = pitchCards[j].getAttribute('data-idx');
+                pitchCards[j].classList.toggle('is-viewed', !!viewedMap[String(idx)]);
+            }
+            var listCards = document.querySelectorAll('#squadListView .list-card');
+            for (var k = 0; k < listCards.length; k++) {
+                var lIdx = listCards[k].getAttribute('data-idx');
+                listCards[k].classList.toggle('is-viewed', !!viewedMap[String(lIdx)]);
+            }
+            var label = document.getElementById('viewedCountLabel');
+            if (label) label.textContent = count + ' / 11';
+            var resetBtn = document.getElementById('viewedResetBtn');
+            if (resetBtn) resetBtn.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+
         var masterPortfolioDoc = {
             tag: "MASTER PORTFOLIO · 36 PAGES PDF",
             title: "이재영 종합 게임 기획 포트폴리오 (36p)",
@@ -2986,12 +3217,8 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(function() {
                     showCopyToast(msg || '클립보드에 복사되었습니다!');
-                }).catch(function() {
-                    fallbackCopy(text, msg);
-                });
-            } else {
-                fallbackCopy(text, msg);
-            }
+                }).catch(function() { fallbackCopy(text, msg); });
+            } else { fallbackCopy(text, msg); }
         };
 
         function fallbackCopy(text, msg) {
@@ -3013,9 +3240,7 @@
             msgEl.textContent = msg;
             toast.classList.add('show');
             if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(function() {
-                toast.classList.remove('show');
-            }, 2300);
+            toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2300);
         }
 
         window.copyCurrentProjectLink = function() {
@@ -3031,17 +3256,11 @@
 
         function handleMlbThumbError(img) {
             var step = img.getAttribute('data-step') || '0';
-            if (step === '0') {
-                img.setAttribute('data-step', '1');
-                img.src = 'P11.PNG';
-            } else if (step === '1') {
-                img.setAttribute('data-step', '2');
-                img.src = 'P11.jpg';
-            } else {
+            if (step === '0') { img.setAttribute('data-step', '1'); img.src = 'P11.PNG'; }
+            else if (step === '1') { img.setAttribute('data-step', '2'); img.src = 'P11.jpg'; }
+            else {
                 img.style.display = 'none';
-                if (img.nextElementSibling) {
-                    img.nextElementSibling.style.display = 'flex';
-                }
+                if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
             }
         }
 
@@ -3067,11 +3286,7 @@
             var listCards = document.querySelectorAll('#squadListView .list-card');
             for (var k = 0; k < listCards.length; k++) {
                 var lCats = (listCards[k].getAttribute('data-cats') || '').split(' ');
-                if (cat === 'all' || lCats.indexOf(cat) !== -1) {
-                    listCards[k].classList.remove('filter-dimmed');
-                } else {
-                    listCards[k].classList.add('filter-dimmed');
-                }
+                listCards[k].classList.toggle('filter-dimmed', !(cat === 'all' || lCats.indexOf(cat) !== -1));
             }
         };
 
@@ -3084,9 +3299,7 @@
         function schedulePdfLoaderFallback() {
             setTimeout(function() {
                 var loaders = document.querySelectorAll('.pdf-loading-overlay');
-                for (var i = 0; i < loaders.length; i++) {
-                    loaders[i].classList.add('is-loaded');
-                }
+                for (var i = 0; i < loaders.length; i++) loaders[i].classList.add('is-loaded');
             }, 1600);
         }
 
@@ -3099,14 +3312,10 @@
         };
 
         var projectsData = [
-            // 0: FW 상단 (RW) - FCO 라이브 서비스 개선
             {
-                pos: "RW",
-                posGroup: "fw",
-                cats: "fco research",
-                tag: "RW · FCO LIVE OPS & USER RESEARCH (EA KOREA 실무)",
-                title: "FC 온라인 라이브 서비스 개선 제안",
-                img: "P3.png",
+                pos: "RW", posGroup: "fw", isCore: true, cats: "core fco research",
+                tag: "RW · [C] 핵심 대표작 · FCO LIVE OPS (EA KOREA 실무)",
+                title: "FC 온라인 라이브 서비스 개선 제안", img: "P3.png",
                 desc: "EA Korea Gameplay 밸런스 QA 실무 경험을 바탕으로, 10th Next Field 전후 2,000건 이상의 유저 여론 및 경기당 패스 지표(로빙 스루 패스 1년 전 대비 83% 감소)를 교차 분석해 수비 AI 개선에 따른 간접 너프 원인을 규명하고 해결 로직을 설계한 프로젝트입니다.",
                 bullets: [
                     "2,000건+ 유저 동향 모니터링 및 로빙 스루 패스 83% 급감(1.2→0.26회) 원인 규명",
@@ -3124,15 +3333,10 @@
                     { type: "pdf", title: "패치 영향 분석서", url: "P3_2_게임분석서.pdf", portrait: true }
                 ]
             },
-
-            // 1: FW 중앙 (ST) - MLB 9이닝스 라이벌 분석
             {
-                pos: "ST",
-                posGroup: "fw",
-                cats: "fco research collab",
-                tag: "ST · SPORTS LIVE ECONOMY & OUT-GAME UX/QA",
-                title: "MLB 9이닝스 라이벌 과금 검증 및 아웃게임 UX 개선",
-                img: "P11.png",
+                pos: "ST", posGroup: "fw", isCore: true, cats: "core fco research collab",
+                tag: "ST · [C] 핵심 대표작 · SPORTS LIVE ECONOMY & UX/QA",
+                title: "MLB 9이닝스 라이벌 과금 검증 및 아웃게임 UX 개선", img: "P11.png",
                 desc: "동일 기간(3주) 무과금 계정(OVR 94.4)과 80만 원 과금 계정(OVR 108.3)을 직접 비교 육성해 신규 유저 허들과 재화 수급 불균형을 진단하고, 아웃게임 반복 조작 피로도를 약 90% 줄이는 UX 개선안과 QA 예외 처리를 명세한 보고서입니다.",
                 bullets: [
                     "무과금(OVR 94.4) vs 과금(108.3) 3주 비교 육성으로 온보딩 허들·재화 불균형 진단",
@@ -3147,15 +3351,10 @@
                     { type: "pdf", title: "MLB 라이벌 분석 보고서 (13p)", url: "P11.pdf", altUrls: ["P11.PDF", "P11_1.pdf", "MLB 라이벌 보고서.pdf"], portrait: true }
                 ]
             },
-
-            // 2: FW 하단 (LW) - FCO 신규 시스템 설계 (감독의 전술 노트)
             {
-                pos: "LW",
-                posGroup: "fw",
-                cats: "fco research collab",
-                tag: "LW · FC ONLINE NEW SYSTEM (감독의 전술 노트)",
-                title: "FC 온라인 신규 시스템 설계 (감독의 전술 노트)",
-                img: "P4.png",
+                pos: "LW", posGroup: "fw", isCore: true, cats: "core fco research collab",
+                tag: "LW · [C] 핵심 대표작 · FC ONLINE NEW SYSTEM",
+                title: "FC 온라인 신규 시스템 설계 (감독의 전술 노트)", img: "P4.png",
                 desc: "기존 팀컬러에만 집중된 메타 한계를 극복하기 위해 감독 카드 수집-클럽 조합-케미 시너지-지도력(Lv.1~5) 성장으로 순환하는 '감독의 전술 노트' 시스템과 유저 성향별 투트랙 BM을 설계한 제안서입니다.",
                 bullets: [
                     "감독 카드 수집-조합-시너지-지도력 성장이 순환하는 코어 루프 및 팀 관리 UI 설계",
@@ -3170,15 +3369,10 @@
                     { type: "pdf", title: "신규 시스템 제안서", url: "P4_1_신규 시스템 제안서.pdf", portrait: false }
                 ]
             },
-
-            // 3: MF 상단 (RCM) - 다인 협업 프로젝트 (코코두기)
             {
-                pos: "RCM",
-                posGroup: "mf",
-                cats: "data collab",
-                tag: "RCM · 10인 기업 연계 협업, UI/UX & VBA TOOL",
-                title: "다인 협업 프로젝트 (코코두기)",
-                img: "P2.png",
+                pos: "RCM", posGroup: "mf", isCore: true, cats: "core data collab",
+                tag: "RCM · [C] 핵심 대표작 · 10인 협업, UI/UX & VBA TOOL",
+                title: "다인 협업 프로젝트 (코코두기)", img: "P2.png",
                 desc: "10인 체제 기업 연계 팀 프로젝트에서 Excel VBA 기반 전용 데이터 매니저 자체 개발로 테이블 휴먼 에러 0%를 달성하고, 플레이 데이터 기반 학습 곡선 튜토리얼 및 Figma UI/UX 상세 가이드를 주도했습니다.",
                 bullets: [
                     "GUI 기반 VBA 데이터 입력·검증 툴 자체 개발로 테이블 결함 0% 및 작업 효율 30%↑",
@@ -3197,15 +3391,10 @@
                     { type: "link", title: "Notion 상세 기획서", url: "https://www.notion.so/2bedfa2a48818195bbcdc00abec311d2" }
                 ]
             },
-
-            // 4: MF 중앙 (CAM) - 던파 라이브 이벤트·BM 분석
             {
-                pos: "CAM",
-                posGroup: "mf",
-                cats: "research",
+                pos: "CAM", posGroup: "mf", cats: "research",
                 tag: "CAM · LIVE EVENT, PASS BM & OPEN API",
-                title: "던파 라이브 이벤트·패스 BM 분석",
-                img: "P10.png",
+                title: "던파 라이브 이벤트·패스 BM 분석", img: "P10.png",
                 desc: "Neople Open API 실제 유저 표본 분석으로 정착 이탈 구조를 규명하고, 후결제 소급 적용형 패스 BM과 사내 DW 지표 추적 계획을 제안한 분석서입니다.",
                 bullets: [
                     "Neople Open API 표본 데이터 분석으로 세팅 불균형 및 이탈 병목 수치화",
@@ -3220,15 +3409,10 @@
                     { type: "pdf", title: "유료화 분석서", url: "P10_1.pdf", portrait: true }
                 ]
             },
-
-            // 5: MF 하단 (LCM) - 자체 개발 축구 전략 리듬 (RHYTHM ELEVEN)
             {
-                pos: "LCM",
-                posGroup: "mf",
-                cats: "fco collab",
+                pos: "LCM", posGroup: "mf", cats: "fco collab",
                 tag: "LCM · RHYTHM ELEVEN (축구 전략 + 리듬 1인 기획·개발)",
-                title: "자체 개발 (축구 전략 리듬 : RHYTHM ELEVEN)",
-                img: "P1.png",
+                title: "자체 개발 (축구 전략 리듬 : RHYTHM ELEVEN)", img: "P1.png",
                 desc: "축구의 전술적 패스·슛 판단과 리듬 액션을 융합한 'RHYTHM ELEVEN'을 1인 기획·개발(180H)하며, 선수 간 거리·행동에 따라 실시간 변화하는 9단계 동적 난이도 시스템과 화면 설계·포스트모템까지 완수한 프로젝트입니다.",
                 bullets: [
                     "오프사이드·반칙 등 축구 규칙을 리듬 실수와 연동해 자연스럽게 체득하는 시스템",
@@ -3246,39 +3430,30 @@
                     { type: "pdf", title: "포스트 모템", url: "P1_4.pdf", portrait: false }
                 ]
             },
-
-            // 6: DF 1 (RB) - 배틀그라운드 신규 총기 기획 (AN-94)
             {
-                pos: "RB",
-                posGroup: "df",
-                cats: "research data",
+                pos: "RB", posGroup: "df", cats: "research data",
                 tag: "RB · AN-94 : THE LEARNING BRIDGE & TTK SIMULATOR",
-                title: "배틀그라운드 신규 총기 기획 (AN-94)",
-                img: "P7.png",
-                desc: "유입 대비 높은 초기 이탈률(39.6%)과 일반/랭크 매치 간 DMR 사용률 격차(17.19% vs 23.08%) 및 유저 VOC를 교차 분석해, 입문자와 숙련자를 잇는 하이퍼 버스트(2점사) 브릿지 총기를 설계하고 VBA 시뮬레이터로 검증한 기획안입니다.",
+                title: "배틀그라운드 신규 총기 기획 (AN-94)", img: "P7.png",
+                desc: "유입 대비 높은 초기 이탈률(39.6%)과 일반/랭크 매치 간 DMR 사용률 격차(17.19% vs 23.08%) 및 유저 VOC를 교차 분석해, 입문자와 숙련자를 잇는 하이퍼 버스트(2점사) 브릿지 총기를 설계하고 시뮬레이터로 검증한 기획안입니다.",
                 bullets: [
                     "초기 이탈률(39.6%)·DMR 사용률 격차 및 VOC 교차 분석으로 브릿지 무기 필요성 확립",
-                    "1클릭 2히트 하이퍼 버스트 설계 및 AR/DMR 전수 비교 엑셀 시뮬레이터 검증"
+                    "1클릭 2히트 하이퍼 버스트 설계 및 AR/DMR 비교 실시간 TTK 시뮬레이터 검증"
                 ],
                 achievements: [
                     { title: "지표(이탈률·사용률) + VOC 교차 문제 정의", desc: "반동 제어와 리드샷의 물리적 한계로 인한 중장거리 교전 무력감을 정량 지표와 커뮤니티 VOC로 입증했습니다." },
                     { title: "하이퍼 버스트(1클릭 2히트) 브릿지 설계", desc: "실제 풀리 메커니즘을 고증해 초탄·차탄이 동일 지점에 박히는 2점사로 사격 스트레스를 줄이고 DMR 연착륙을 유도했습니다." },
-                    { title: "4사분면 포지셔닝 & VBA 시뮬레이터 검증", desc: "숙련자 남용을 막는 낮은 연사 DPS(430) 페널티와 거리별 명중 효율·TTK를 자체 엑셀 시뮬레이터로 전수 검증했습니다." }
+                    { title: "4사분면 포지셔닝 & 시뮬레이터 검증", desc: "숙련자 남용을 막는 낮은 연사 DPS(430) 페널티와 거리별 명중 효율·TTK를 자체 시뮬레이터로 전수 검증했습니다." }
                 ],
                 assets: [
                     { type: "pdf", title: "기획 제안서", url: "P7_1.pdf", portrait: false },
-                    { type: "excel-combined", title: "TTK 엑셀 시뮬레이터", videoUrl: "https://www.youtube.com/embed/-xaOORJoAKg", downloadUrl: "./AN94_Weapon_Simulator.xlsm" }
+                    { type: "excel-combined", title: "TTK 엑셀 시뮬레이터", videoUrl: "https://www.youtube.com/embed/-xaOORJoAKg", downloadUrl: "./AN94_Weapon_Simulator.xlsm" },
+                    { type: "websim-ttk", title: "⚡ 웹 TTK 시뮬레이터 체험" }
                 ]
             },
-
-            // 7: DF 2 (RCB) - 자체 개발 디펜스 게임
             {
-                pos: "RCB",
-                posGroup: "df",
-                cats: "data",
+                pos: "RCB", posGroup: "df", cats: "data",
                 tag: "RCB · LEVEL DESIGN & WAVE SIMULATION",
-                title: "자체 개발 (Mazing 디펜스 게임)",
-                img: "P8.png",
+                title: "자체 개발 (Mazing 디펜스 게임)", img: "P8.png",
                 desc: "타워 배치가 곧 적의 이동 경로가 되는 실시간 Mazing 격자 레벨 시스템과 Excel 성장 시뮬레이션 밸런싱을 구축한 프로젝트입니다.",
                 bullets: [
                     "타워 배치가 곧 실시간 적 이동 경로가 되는 유동적 Mazing 레벨 설계",
@@ -3295,15 +3470,10 @@
                     { type: "pdf", title: "포스트 모템", url: "P8_2.pdf", portrait: false }
                 ]
             },
-
-            // 8: DF 3 (LCB) - 아크레이더스 PVPVE 분석
             {
-                pos: "LCB",
-                posGroup: "df",
-                cats: "research",
+                pos: "LCB", posGroup: "df", cats: "research",
                 tag: "LCB · RETENTION DEFENSE & RAID LOOP",
-                title: "아크레이더스 PVPVE 시스템 분석",
-                img: "P9.jpg",
+                title: "아크레이더스 PVPVE 시스템 분석", img: "P9.jpg",
                 desc: "익스트랙션 슈터 장르의 리텐션 방어 요인을 도출하고 ARC 레이드 생태계 및 절차적 부위 파괴-거점 성장 루프를 심층 도식화한 분석 보고서입니다.",
                 bullets: [
                     "익스트랙션 슈터 장르의 유저 이탈을 방어하는 PVE 레이드 재미 요인 입증",
@@ -3318,15 +3488,10 @@
                     { type: "pdf", title: "시스템 분석 보고서", url: "P9.pdf", portrait: true }
                 ]
             },
-
-            // 9: DF 4 (LB) - 데이터 기반 입지 분석 (서울시 공공 야간약국)
             {
-                pos: "LB",
-                posGroup: "df",
-                cats: "data",
+                pos: "LB", posGroup: "df", cats: "data",
                 tag: "LB · PYTHON & QGIS WEIGHTED DATA MODELING",
-                title: "데이터 기반 분석 (공공 야간약국 최적 입지)",
-                img: "P5.png",
+                title: "데이터 기반 분석 (공공 야간약국 최적 입지)", img: "P5.png",
                 desc: "시민 체감 불만과 자치구별 운영 불균형(0개소~3개소)을 포착하고, Python 데이터 전처리·정규화와 7개 복합 지표(응급실·고위험군·총인구 등) 가중치 모델링 및 QGIS 시각화로 최적 입지 1순위(양천구)와 홍보 전략을 도출한 프로젝트입니다.",
                 bullets: [
                     "정성적 시민 불만을 정량 지표로 전환하고 Python 7개 복합 변수 가중치 정규화",
@@ -3341,15 +3506,10 @@
                     { type: "pdf", title: "데이터 분석 보고서", url: "P5_데이터분석.pdf", portrait: false }
                 ]
             },
-
-            // 10: GK - 밸런스 시뮬레이터
             {
-                pos: "GK",
-                posGroup: "gk",
-                cats: "data",
+                pos: "GK", posGroup: "gk", cats: "data",
                 tag: "GK · STATISTICAL BALANCE SIMULATOR",
-                title: "전투 밸런스 자동화 시뮬레이터",
-                img: "P6_1.PNG",
+                title: "전투 밸런스 자동화 시뮬레이터", img: "P6_1.PNG",
                 desc: "통계적 확률 모델을 통해 전투 수치 및 기댓값을 정밀 산출하고 반복 검증을 자동화하여 데이터 검토 시간을 70% 단축한 최후방 검증 도구입니다.",
                 bullets: [
                     "정규분포 기반 치명타·회피 산출 통계 전투 로직 수식화 및 반복 시뮬레이션",
@@ -3362,44 +3522,193 @@
                 ],
                 assets: [
                     { type: "excel-combined", title: "시뮬레이터 시연 & 파일", videoUrl: "https://www.youtube.com/embed/1uGaO8PXr3k", downloadUrl: "./Weapon_Balance_Simulator.xlsm.xlsm" },
-                    { type: "pdf", title: "설계 기획서", url: "P6_1_1.pdf", portrait: false }
+                    { type: "pdf", title: "설계 기획서", url: "P6_1_1.pdf", portrait: false },
+                    { type: "websim-combat", title: "⚡ 웹 전투 시뮬레이터 체험" }
                 ]
             }
         ];
 
-        // 인트로 완료 및 전체 기능 동시 노출
+        // 웹 내장 시뮬레이터 1: AN-94 거리별 실효 TTK 비교
+        function renderTtkSimHtml() {
+            return '<div class="websim-wrap"><div class="websim-board">' +
+                '<div class="websim-head"><div><h3>⚡ AN-94 브릿지 포지셔닝 — 거리·숙련도별 실효 TTK 비교 시뮬레이터</h3>' +
+                '<p>엑셀(.xlsm) 다운로드 없이 웹에서 거리와 사격 숙련도 변수를 조작해 AR · AN-94(2점사) · DMR 간 교전 효율 역전 구간을 검증합니다.</p></div></div>' +
+                '<div class="websim-controls">' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>교전 거리 (m)</span><strong id="ttkDistVal">75m</strong></div>' +
+                    '<input type="range" id="ttkDistInput" min="15" max="180" step="5" value="75" oninput="updateTtkSim()"></div>' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>유저 반동 제어 숙련도 (%)</span><strong id="ttkSkillVal">45% (입문~중급)</strong></div>' +
+                    '<input type="range" id="ttkSkillInput" min="25" max="90" step="5" value="45" oninput="updateTtkSim()"></div>' +
+                '</div>' +
+                '<div class="websim-metrics">' +
+                    '<div class="sim-kpi-card gold"><span>AN-94 (2점사 하이퍼 버스트)</span><strong id="ttkAnVal">0.58s</strong><small id="ttkAnNote">초탄·차탄 동점 명중 보정</small></div>' +
+                    '<div class="sim-kpi-card"><span>7.62mm 연사 AR (Beryl 기준)</span><strong id="ttkArVal">0.84s</strong><small>중장거리 반동 탄퍼짐 발생</small></div>' +
+                    '<div class="sim-kpi-card"><span>5.56mm DMR (Mini14 기준)</span><strong id="ttkDmrVal">0.69s</strong><small>단발 광클·리드샷 요구</small></div>' +
+                '</div>' +
+                '<div class="sim-bars-panel">' +
+                    '<div class="sim-bar-row"><div class="sim-bar-top"><span>AN-94 실효 교전 우위도 (낮은 TTK일수록 우세)</span><strong id="ttkVerdict" style="color:var(--accent-gold);">중거리 브릿지 최적 구간</strong></div>' +
+                    '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAn" style="width:78%; background:var(--accent-gold);"></div></div></div>' +
+                    '<div class="sim-bar-row"><div class="sim-bar-top"><span>연사 AR 교전 효율</span><span id="ttkArPct">54%</span></div>' +
+                    '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAr" style="width:54%; background:var(--accent-red);"></div></div></div>' +
+                    '<div class="sim-bar-row"><div class="sim-bar-top"><span>DMR 교전 효율</span><span id="ttkDmrPct">66%</span></div>' +
+                    '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarDmr" style="width:66%; background:var(--accent-sky);"></div></div></div>' +
+                '</div>' +
+            '</div></div>';
+        }
+
+        window.updateTtkSim = function() {
+            var dEl = document.getElementById('ttkDistInput');
+            var sEl = document.getElementById('ttkSkillInput');
+            if (!dEl || !sEl) return;
+            var dist = parseInt(dEl.value, 10);
+            var skill = parseInt(sEl.value, 10) / 100;
+
+            document.getElementById('ttkDistVal').textContent = dist + 'm';
+            var tierTxt = skill < 0.45 ? '입문 유저' : (skill < 0.7 ? '중급 유저' : '숙련 유저');
+            document.getElementById('ttkSkillVal').textContent = Math.round(skill * 100) + '% (' + tierTxt + ')';
+
+            var arAcc = Math.max(0.16, Math.min(0.95, (1.05 - dist * 0.0048) * (0.45 + skill * 0.72)));
+            var anAcc = Math.max(0.28, Math.min(0.96, (1.08 - dist * 0.0031) * (0.62 + skill * 0.46)));
+            var dmrAcc = Math.max(0.24, Math.min(0.95, (0.98 - dist * 0.0018) * (0.38 + skill * 0.78)));
+
+            var arTtk = (0.27 / arAcc).toFixed(2);
+            var anTtk = (0.34 / anAcc).toFixed(2);
+            var dmrTtk = (0.36 / dmrAcc).toFixed(2);
+
+            document.getElementById('ttkAnVal').textContent = anTtk + 's';
+            document.getElementById('ttkArVal').textContent = arTtk + 's';
+            document.getElementById('ttkDmrVal').textContent = dmrTtk + 's';
+
+            var anScore = Math.min(98, Math.max(20, Math.round(115 - anTtk * 65)));
+            var arScore = Math.min(98, Math.max(15, Math.round(115 - arTtk * 65)));
+            var dmrScore = Math.min(98, Math.max(18, Math.round(115 - dmrTtk * 65)));
+
+            document.getElementById('ttkBarAn').style.width = anScore + '%';
+            document.getElementById('ttkBarAr').style.width = arScore + '%';
+            document.getElementById('ttkBarDmr').style.width = dmrScore + '%';
+            document.getElementById('ttkArPct').textContent = arScore + '%';
+            document.getElementById('ttkDmrPct').textContent = dmrScore + '%';
+
+            var verdict = dist < 40 ? '근거리: 연사 AR 우세 (AN-94 낮은 기본 DPS 페널티 작동)' :
+                          (dist <= 115 && skill <= 0.7 ? '중거리 입문~중급: AN-94 브릿지 총기 최고 효율 구간!' :
+                          '장거리/고숙련: DMR 정밀 사격 우세 (밸런스 생태계 유지)');
+            document.getElementById('ttkVerdict').textContent = verdict;
+        };
+
+        // 웹 내장 시뮬레이터 2: 전투 밸런스 기댓값 & 1,000회 몬테카를로 검증
+        function renderCombatSimHtml() {
+            return '<div class="websim-wrap"><div class="websim-board">' +
+                '<div class="websim-head"><div><h3>⚡ 전투 밸런스 기댓값 & 1,000회 반복 모의전투 시뮬레이터</h3>' +
+                '<p>테이블 스탯 변경 시 이론 기댓값과 1,000회 난수 전투 승률·평균 처치 턴 수를 즉시 산출해 사전 밸런스를 검증합니다.</p></div>' +
+                '<button type="button" class="sim-run-btn" onclick="updateCombatSim(true)"><i class="fas fa-play"></i> 1,000회 재시뮬레이션</button></div>' +
+                '<div class="websim-controls">' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>캐릭터 공격력 (ATK)</span><strong id="cbAtkVal">145</strong></div>' +
+                    '<input type="range" id="cbAtkInput" min="80" max="240" step="5" value="145" oninput="updateCombatSim(false)"></div>' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>치명타 확률 (CRIT %)</span><strong id="cbCritVal">35%</strong></div>' +
+                    '<input type="range" id="cbCritInput" min="5" max="85" step="5" value="35" oninput="updateCombatSim(false)"></div>' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>몬스터 방어력 (DEF)</span><strong id="cbDefVal">55</strong></div>' +
+                    '<input type="range" id="cbDefInput" min="20" max="140" step="5" value="55" oninput="updateCombatSim(false)"></div>' +
+                    '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>몬스터 회피율 (EVA %)</span><strong id="cbEvaVal">15%</strong></div>' +
+                    '<input type="range" id="cbEvaInput" min="0" max="45" step="5" value="15" oninput="updateCombatSim(false)"></div>' +
+                '</div>' +
+                '<div class="websim-metrics">' +
+                    '<div class="sim-kpi-card gold"><span>턴당 유효 기대 피해량 (E-DMG)</span><strong id="cbEdmgVal">116.8</strong><small>회피·치명타(1.75x) 정규 기댓값</small></div>' +
+                    '<div class="sim-kpi-card"><span>보스(HP 900) 평균 처치 턴</span><strong id="cbTurnVal">7.7 턴</strong><small>목표 권장 밸런스: 7.0 ~ 8.5턴</small></div>' +
+                    '<div class="sim-kpi-card gold"><span>1,000회 모의전투 승률 (8턴 제한)</span><strong id="cbWinVal">64.2%</strong><small id="cbStateNote">적정 긴장감 밸런스 구간</small></div>' +
+                '</div>' +
+                '<div class="sim-bars-panel">' +
+                    '<div class="sim-bar-row"><div class="sim-bar-top"><span>1,000회 시뮬레이션 승률 분포</span><strong id="cbWinBarTxt" style="color:var(--accent-gold);">64.2%</strong></div>' +
+                    '<div class="sim-bar-track"><div class="sim-bar-fill" id="cbWinBar" style="width:64%; background:var(--accent-gold);"></div></div></div>' +
+                '</div>' +
+            '</div></div>';
+        }
+
+        window.updateCombatSim = function() {
+            var atkEl = document.getElementById('cbAtkInput');
+            if (!atkEl) return;
+            var atk = parseInt(atkEl.value, 10);
+            var crit = parseInt(document.getElementById('cbCritInput').value, 10) / 100;
+            var def = parseInt(document.getElementById('cbDefInput').value, 10);
+            var eva = parseInt(document.getElementById('cbEvaInput').value, 10) / 100;
+
+            document.getElementById('cbAtkVal').textContent = atk;
+            document.getElementById('cbCritVal').textContent = Math.round(crit * 100) + '%';
+            document.getElementById('cbDefVal').textContent = def;
+            document.getElementById('cbEvaVal').textContent = Math.round(eva * 100) + '%';
+
+            var baseDmg = Math.max(12, atk - def * 0.65);
+            var hitProb = 1 - eva;
+            var expectedDmg = baseDmg * hitProb * (1 + crit * 0.75);
+            var avgTurns = 900 / expectedDmg;
+
+            var wins = 0;
+            for (var n = 0; n < 1000; n++) {
+                var hp = 900;
+                for (var t = 0; t < 8; t++) {
+                    if (Math.random() < hitProb) {
+                        var variance = 0.9 + Math.random() * 0.2;
+                        var isCrit = Math.random() < crit ? 1.75 : 1.0;
+                        hp -= baseDmg * variance * isCrit;
+                    }
+                }
+                if (hp <= 0) wins++;
+            }
+            var winRate = (wins / 10).toFixed(1);
+
+            document.getElementById('cbEdmgVal').textContent = expectedDmg.toFixed(1);
+            document.getElementById('cbTurnVal').textContent = avgTurns.toFixed(1) + ' 턴';
+            document.getElementById('cbWinVal').textContent = winRate + '%';
+            document.getElementById('cbWinBarTxt').textContent = winRate + '%';
+            document.getElementById('cbWinBar').style.width = Math.min(100, Math.round(wins / 10)) + '%';
+
+            var note = winRate > 82 ? '난이도 과도 하락 (스탯 하향 또는 DEF 상향 권장)' :
+                       (winRate < 35 ? '성장 절벽 위험 구간 (보상 또는 ATK 보정 필요)' : '적정 도전 난이도 밸런스 유지 중');
+            document.getElementById('cbStateNote').textContent = note;
+        };
+
+        // 인트로 완료 및 재방문 세션 저장
         window.finishIntro = function(instant) {
             if (introFinished) return;
             introFinished = true;
             if (introStepTimer) clearTimeout(introStepTimer);
+            try { sessionStorage.setItem('ljy_intro_seen', '1'); } catch (e) {}
 
             var splash = document.getElementById('introSplash');
             var splashText = document.getElementById('introTypingName');
             if (splashText) splashText.textContent = "LEE JAE YOUNG";
 
             if (splash) {
-                if (instant) {
-                    splash.style.transition = 'none';
-                }
+                splash.style.transition = instant ? 'none' : 'opacity 0.45s ease, visibility 0.45s ease';
                 splash.classList.add('is-hidden');
             }
             document.body.classList.remove('intro-active');
         };
 
-        // 빈 화면 중앙에서 영어 이름 한 글자씩 타이핑 후 전체 화면 오픈
-        function runIntroSequence() {
+        window.replayIntro = function() {
+            try { sessionStorage.removeItem('ljy_intro_seen'); } catch (e) {}
+            introFinished = false;
+            var splash = document.getElementById('introSplash');
+            if (splash) {
+                splash.style.transition = 'none';
+                splash.classList.remove('is-hidden');
+            }
+            document.body.classList.add('intro-active');
+            window.scrollTo(0, 0);
+            runIntroSequence(true);
+        };
+
+        function runIntroSequence(forcePlay) {
             var hash = window.location.hash || '';
             var isDeepLink = (hash === '#portfolio' || /^#project-\d+/.test(hash));
-            if (isDeepLink) {
+            var alreadySeen = false;
+            try { alreadySeen = sessionStorage.getItem('ljy_intro_seen') === '1'; } catch (e) {}
+
+            if (!forcePlay && (isDeepLink || alreadySeen)) {
                 finishIntro(true);
                 return;
             }
 
             var splashText = document.getElementById('introTypingName');
-            if (!splashText) {
-                finishIntro(true);
-                return;
-            }
+            if (!splashText) { finishIntro(true); return; }
 
             var fullText = "LEE JAE YOUNG";
             splashText.textContent = "";
@@ -3410,20 +3719,14 @@
                 if (idx < fullText.length) {
                     splashText.textContent += fullText.charAt(idx);
                     idx++;
-                    introStepTimer = setTimeout(step, 80);
+                    introStepTimer = setTimeout(step, 75);
                 } else {
-                    introStepTimer = setTimeout(function() {
-                        finishIntro(false);
-                    }, 340);
+                    introStepTimer = setTimeout(function() { finishIntro(false); }, 340);
                 }
             }
 
-            introStepTimer = setTimeout(step, 180);
-
-            // 예외 상황 대비 안전 타이머
-            setTimeout(function() {
-                finishIntro(false);
-            }, 3200);
+            introStepTimer = setTimeout(step, 160);
+            setTimeout(function() { finishIntro(false); }, 3100);
         }
 
         function buildListView() {
@@ -3434,25 +3737,25 @@
             for (var i = 0; i < projectsData.length; i++) {
                 var p = projectsData[i];
                 var bList = '';
-                for (var j = 0; j < p.bullets.length; j++) {
-                    bList += '<li>' + p.bullets[j] + '</li>';
-                }
+                for (var j = 0; j < p.bullets.length; j++) bList += '<li>' + p.bullets[j] + '</li>';
+                var coreBadge = p.isCore ? '<span class="captain-armband" style="margin-left:6px;">[C] 핵심</span>' : '';
                 var multiBadge = p.assets.length > 1
-                    ? '<span class="doc-badge gold" style="margin-left:8px;">📑 자료 ' + p.assets.length + '종</span>'
+                    ? '<span class="doc-badge gold" style="margin-left:6px;">📑 자료 ' + p.assets.length + '종</span>'
                     : '';
 
-                html += '<article class="list-card" data-cats="' + p.cats + '" onclick="openModal(' + i + ')">' +
+                html += '<article class="list-card" data-idx="' + i + '" data-cats="' + p.cats + '" onclick="openModal(' + i + ')">' +
                             '<div class="list-thumb">' +
                                 '<img src="' + p.img + '" alt="' + p.title + '" onerror="handleMlbThumbError(this)">' +
                                 '<div class="mlb-mini-fallback"><i class="fas fa-baseball-bat-ball"></i><span>MLB 라이벌 26</span></div>' +
                             '</div>' +
                             '<div class="list-body">' +
                                 '<div>' +
-                                    '<span class="pos-badge ' + p.posGroup + '">' + p.pos + '</span>' + multiBadge +
+                                    '<span class="pos-badge ' + p.posGroup + '">' + p.pos + '</span>' + coreBadge + multiBadge +
+                                    '<span class="list-viewed-chip">✓ 열람함</span>' +
                                     '<h3>' + p.title + '</h3>' +
                                     '<ul class="list-bullets">' + bList + '</ul>' +
                                 '</div>' +
-                                '<div style="text-align:right; font-size:0.82rem; font-weight:800; color:var(--accent-green); margin-top:4px;">기획서·상세 열람 ▶</div>' +
+                                '<div style="text-align:right; font-size:0.82rem; font-weight:800; color:var(--accent-gold); margin-top:4px;">기획서·상세 열람 ▶</div>' +
                             '</div>' +
                         '</article>';
             }
@@ -3462,42 +3765,25 @@
         window.switchSquadView = function(mode) {
             var pitch = document.getElementById('pitchBoard');
             var list = document.getElementById('squadListView');
-            var btnPitch = document.getElementById('btnPitchView');
-            var btnList = document.getElementById('btnListView');
-
-            if (mode === 'list') {
-                pitch.classList.add('hidden-view');
-                list.classList.add('active-view');
-                btnPitch.classList.remove('active');
-                btnList.classList.add('active');
-            } else {
-                pitch.classList.remove('hidden-view');
-                list.classList.remove('active-view');
-                btnPitch.classList.add('active');
-                btnList.classList.remove('active');
-            }
+            document.getElementById('btnPitchView').classList.toggle('active', mode !== 'list');
+            document.getElementById('btnListView').classList.toggle('active', mode === 'list');
+            pitch.classList.toggle('hidden-view', mode === 'list');
+            list.classList.toggle('active-view', mode === 'list');
         };
 
         window.setPdfViewMode = function(paneId, rawUrl, isPortrait, mode, btnEl) {
             var holder = document.getElementById('holder-' + paneId);
             if (!holder) return;
 
-            var parentSwitch = btnEl.parentElement;
-            var btns = parentSwitch.querySelectorAll('.fit-mode-btn');
+            var btns = btnEl.parentElement.querySelectorAll('.fit-mode-btn');
             for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
             btnEl.classList.add('active');
 
             var viewParam = 'FitH';
             var cls = 'pdf-embed-frame';
-
             if (isPortrait) {
-                if (mode === 'full') {
-                    viewParam = 'Fit';
-                    cls += ' portrait-fullpage';
-                } else {
-                    viewParam = 'FitH';
-                    cls += ' portrait-default';
-                }
+                viewParam = (mode === 'full') ? 'Fit' : 'FitH';
+                cls += (mode === 'full') ? ' portrait-fullpage' : ' portrait-default';
             } else {
                 viewParam = (mode === 'full') ? 'Fit' : 'FitH';
             }
@@ -3514,7 +3800,6 @@
             if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
 
             var candidates = [asset.url].concat(asset.altUrls);
-
             function tryIndex(idx) {
                 if (idx >= candidates.length) return;
                 var testUrl = encodeURI(candidates[idx]);
@@ -3524,8 +3809,8 @@
                             asset.url = candidates[idx];
                             var pane = document.getElementById(paneId);
                             if (pane) {
-                                var link = pane.querySelector('.btn-large-orig');
-                                if (link) link.href = testUrl;
+                                var links = pane.querySelectorAll('a[target="_blank"]');
+                                for (var l = 0; l < links.length; l++) links[l].href = testUrl;
                                 var holder = document.getElementById('holder-' + paneId);
                                 var cls = 'pdf-embed-frame' + (asset.portrait ? ' portrait-default' : '');
                                 var defView = asset.portrait ? 'FitH' : 'Fit';
@@ -3537,31 +3822,24 @@
                                 }
                             }
                         }
-                    } else {
-                        tryIndex(idx + 1);
-                    }
+                    } else { tryIndex(idx + 1); }
                 }).catch(function() {});
             }
-
             tryIndex(0);
         }
 
         function syncUrlHash(hashStr) {
-            if (!window.history || !window.history.replaceState) return;
-            window.history.replaceState(null, '', hashStr);
+            if (window.history && window.history.replaceState) window.history.replaceState(null, '', hashStr);
         }
 
-        // 종합 포트폴리오(포트폴리오.pdf) 전용 모달 열기
         window.openMasterPortfolio = function() {
             finishIntro(true);
             isMasterPortfolioOpen = true;
             var p = masterPortfolioDoc;
             var modal = document.getElementById('projectModal');
 
-            var cockpit = document.getElementById('modalCockpitBody');
-            var toggleBtn = document.getElementById('toggleSidebarBtn');
-            if (cockpit) cockpit.classList.remove('sidebar-collapsed');
-            if (toggleBtn) toggleBtn.textContent = '◀ 좌측 요약 접기';
+            document.getElementById('modalCockpitBody').classList.remove('sidebar-collapsed');
+            document.getElementById('toggleSidebarBtn').textContent = '◀ 좌측 요약 접기';
 
             document.getElementById('modalPosTag').textContent = p.tag;
             document.getElementById('modalTitle').textContent = p.title;
@@ -3574,11 +3852,8 @@
             var achHtml = '';
             for (var i = 0; i < p.achievements.length; i++) {
                 var a = p.achievements[i];
-                achHtml += '<div class="ach-card">' +
-                               '<span class="ach-step tactical-font">SECTION 0' + (i + 1) + '</span>' +
-                               '<strong>' + a.title + '</strong>' +
-                               '<p>' + a.desc + '</p>' +
-                           '</div>';
+                achHtml += '<div class="ach-card"><span class="ach-step tactical-font">SECTION 0' + (i + 1) + '</span>' +
+                           '<strong>' + a.title + '</strong><p>' + a.desc + '</p></div>';
             }
             document.getElementById('modalAchievements').innerHTML = achHtml;
 
@@ -3587,30 +3862,23 @@
             var safeUrl = encodeURI(as.url);
             var escapedRawUrl = as.url.replace(/'/g, "\\'");
 
-            var switchButtonsHtml =
-                '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'full\', this)">한 페이지 전체</button>' +
-                '<button type="button" class="fit-mode-btn" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'default\', this)">가로폭 채우기</button>';
-
             var panesHtml =
                 '<div class="asset-view-pane active" id="' + paneId + '">' +
                     '<div class="stage-control-bar">' +
-                        '<div class="stage-doc-info">' +
-                            '<i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i>' +
-                            '<span>' + as.title + '</span>' +
-                        '</div>' +
+                        '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div>' +
                         '<div class="stage-right-actions">' +
-                            '<div class="fit-mode-switch">' + switchButtonsHtml + '</div>' +
-                            '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig">' +
-                                '<i class="fas fa-up-right-from-square"></i> 새 창에서 원본 PDF 크게 보기' +
-                            '</a>' +
+                            '<div class="fit-mode-switch">' +
+                                '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'full\', this)">한 페이지 전체</button>' +
+                                '<button type="button" class="fit-mode-btn" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'default\', this)">가로폭 채우기</button>' +
+                            '</div>' +
+                            '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig"><i class="fas fa-up-right-from-square"></i> 새 창에서 원본 PDF 크게 보기</a>' +
                         '</div>' +
                     '</div>' +
-                    '<div class="stage-canvas-center">' +
-                        '<div class="pdf-frame-holder" id="holder-' + paneId + '">' +
-                            '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>종합 포트폴리오 PDF를 불러오는 중...</span></div>' +
-                            '<iframe class="pdf-embed-frame" onload="hidePdfLoader(this)" src="' + safeUrl + '#page=1&view=Fit&toolbar=0&navpanes=0"></iframe>' +
-                        '</div>' +
-                    '</div>' +
+                    '<div class="mobile-pdf-banner"><span>📱 모바일/태블릿에서는 1페이지만 미리보기로 표시될 수 있습니다.</span><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">전체 36p 원본 열기 ↗</a></div>' +
+                    '<div class="stage-canvas-center"><div class="pdf-frame-holder" id="holder-' + paneId + '">' +
+                        '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>종합 포트폴리오 PDF를 불러오는 중...</span></div>' +
+                        '<iframe class="pdf-embed-frame" onload="hidePdfLoader(this)" src="' + safeUrl + '#page=1&view=Fit&toolbar=0&navpanes=0"></iframe>' +
+                    '</div></div>' +
                 '</div>';
 
             document.getElementById('modalAssetTabs').innerHTML = '';
@@ -3628,8 +3896,7 @@
         window.navigateProject = function(delta) {
             if (isMasterPortfolioOpen) return;
             var total = projectsData.length;
-            var nextProj = (currentProjIndex + delta + total) % total;
-            openModal(nextProj, 0);
+            openModal((currentProjIndex + delta + total) % total, 0);
         };
 
         window.activateModalAsset = function(assetIdx) {
@@ -3638,19 +3905,13 @@
             currentAssetIndex = assetIdx;
 
             var allTabs = document.querySelectorAll('#modalAssetTabs .asset-tab-btn');
-            for (var i = 0; i < allTabs.length; i++) {
-                allTabs[i].classList.toggle('active', i === assetIdx);
-            }
+            for (var i = 0; i < allTabs.length; i++) allTabs[i].classList.toggle('active', i === assetIdx);
 
             var allPanes = document.querySelectorAll('#modalViewerBox .asset-view-pane');
-            for (var j = 0; j < allPanes.length; j++) {
-                allPanes[j].classList.toggle('active', j === assetIdx);
-            }
+            for (var j = 0; j < allPanes.length; j++) allPanes[j].classList.toggle('active', j === assetIdx);
 
             var pageNum = document.getElementById('deckPageNum');
-            if (pageNum) {
-                pageNum.textContent = (assetIdx + 1) + ' / ' + p.assets.length;
-            }
+            if (pageNum) pageNum.textContent = (assetIdx + 1) + ' / ' + p.assets.length;
 
             syncUrlHash('#project-' + currentProjIndex + (currentAssetIndex > 0 ? '-' + currentAssetIndex : ''));
         };
@@ -3658,8 +3919,7 @@
         window.stepModalAsset = function(delta) {
             var p = projectsData[currentProjIndex];
             if (!p || p.assets.length <= 1) return;
-            var nextIdx = (currentAssetIndex + delta + p.assets.length) % p.assets.length;
-            activateModalAsset(nextIdx);
+            activateModalAsset((currentAssetIndex + delta + p.assets.length) % p.assets.length);
         };
 
         window.openModal = function(projIdx, initTabIdx) {
@@ -3667,23 +3927,19 @@
             if (!p) return;
 
             finishIntro(true);
+            markProjectViewed(projIdx);
             isMasterPortfolioOpen = false;
             currentProjIndex = projIdx;
             currentAssetIndex = (typeof initTabIdx === 'number' && p.assets[initTabIdx]) ? initTabIdx : 0;
 
             var modal = document.getElementById('projectModal');
-            var wasAlreadyOpen = modal.classList.contains('is-open');
-
-            if (!wasAlreadyOpen) {
-                var cockpit = document.getElementById('modalCockpitBody');
-                var toggleBtn = document.getElementById('toggleSidebarBtn');
-                if (cockpit) cockpit.classList.remove('sidebar-collapsed');
-                if (toggleBtn) toggleBtn.textContent = '◀ 좌측 요약 접기';
+            if (!modal.classList.contains('is-open')) {
+                document.getElementById('modalCockpitBody').classList.remove('sidebar-collapsed');
+                document.getElementById('toggleSidebarBtn').textContent = '◀ 좌측 요약 접기';
             }
 
             document.getElementById('posNavCluster').style.display = 'inline-flex';
             document.getElementById('modalKbdHint').style.display = 'block';
-
             document.getElementById('modalPosTag').textContent = p.tag;
             document.getElementById('modalTitle').textContent = p.title;
             document.getElementById('modalDesc').textContent = p.desc;
@@ -3691,44 +3947,37 @@
             var total = projectsData.length;
             var prevP = projectsData[(projIdx - 1 + total) % total];
             var nextP = projectsData[(projIdx + 1) % total];
-            var seqStr = (projIdx + 1 < 10 ? '0' + (projIdx + 1) : (projIdx + 1)) + ' / ' + total;
-
-            document.getElementById('projSeqIndicator').textContent = seqStr;
+            document.getElementById('projSeqIndicator').textContent = (projIdx + 1 < 10 ? '0' + (projIdx + 1) : (projIdx + 1)) + ' / ' + total;
             document.getElementById('prevProjBtn').textContent = '◀ 이전 (' + prevP.pos + ')';
             document.getElementById('nextProjBtn').textContent = '다음 (' + nextP.pos + ') ▶';
 
             var achHtml = '';
             for (var i = 0; i < p.achievements.length; i++) {
                 var a = p.achievements[i];
-                achHtml += '<div class="ach-card">' +
-                               '<span class="ach-step tactical-font">KEY POINT 0' + (i + 1) + '</span>' +
-                               '<strong>' + a.title + '</strong>' +
-                               '<p>' + a.desc + '</p>' +
-                           '</div>';
+                achHtml += '<div class="ach-card"><span class="ach-step tactical-font">KEY POINT 0' + (i + 1) + '</span>' +
+                           '<strong>' + a.title + '</strong><p>' + a.desc + '</p></div>';
             }
             document.getElementById('modalAchievements').innerHTML = achHtml;
 
             var docDeck = document.getElementById('modalDocDeck');
-            var tabsHtml = '';
-            var panesHtml = '';
-
             if (p.assets.length > 1) {
                 docDeck.classList.add('has-multi');
-                document.getElementById('deckPageNum').textContent =
-                    (currentAssetIndex + 1) + ' / ' + p.assets.length;
-            } else {
-                docDeck.classList.remove('has-multi');
-            }
+                document.getElementById('deckPageNum').textContent = (currentAssetIndex + 1) + ' / ' + p.assets.length;
+            } else { docDeck.classList.remove('has-multi'); }
+
+            var tabsHtml = '';
+            var panesHtml = '';
+            var hasTtkSim = false;
+            var hasCombatSim = false;
 
             for (var k = 0; k < p.assets.length; k++) {
                 var as = p.assets[k];
                 var isAct = (k === currentAssetIndex) ? 'active' : '';
                 var paneId = 'modal-pane-' + projIdx + '-' + k;
                 var safeUrl = as.url ? encodeURI(as.url) : '';
-                var numStr = '0' + (k + 1);
 
                 tabsHtml += '<button type="button" class="asset-tab-btn ' + isAct + '" onclick="activateModalAsset(' + k + ')">' +
-                                '<span class="tab-num-box">' + numStr + '</span>' +
+                                '<span class="tab-num-box">0' + (k + 1) + '</span>' +
                                 '<span class="tab-main-title">' + as.title + '</span>' +
                             '</button>';
 
@@ -3737,89 +3986,62 @@
                     var frameCls = 'pdf-embed-frame' + (as.portrait ? ' portrait-default' : '');
                     var isPortStr = as.portrait ? 'true' : 'false';
 
-                    var switchButtonsHtml =
-                        '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', ' + isPortStr + ', \'default\', this)">기본 보기</button>' +
-                        '<button type="button" class="fit-mode-btn" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', ' + isPortStr + ', \'full\', this)">한 페이지 전체</button>';
-
                     panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
                                      '<div class="stage-control-bar">' +
-                                         '<div class="stage-doc-info">' +
-                                             '<i class="fas fa-file-pdf" style="color:var(--accent-green);"></i>' +
-                                             '<span>' + as.title + '</span>' +
-                                         '</div>' +
+                                         '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div>' +
                                          '<div class="stage-right-actions">' +
-                                             '<div class="fit-mode-switch">' + switchButtonsHtml + '</div>' +
-                                             '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig">' +
-                                                 '<i class="fas fa-up-right-from-square"></i> 새 창에서 원본 PDF 크게 보기' +
-                                             '</a>' +
+                                             '<div class="fit-mode-switch">' +
+                                                 '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', ' + isPortStr + ', \'default\', this)">기본 보기</button>' +
+                                                 '<button type="button" class="fit-mode-btn" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', ' + isPortStr + ', \'full\', this)">한 페이지 전체</button>' +
+                                             '</div>' +
+                                             '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig"><i class="fas fa-up-right-from-square"></i> 새 창에서 원본 PDF 크게 보기</a>' +
                                          '</div>' +
                                      '</div>' +
-                                     '<div class="stage-canvas-center">' +
-                                         '<div class="pdf-frame-holder" id="holder-' + paneId + '">' +
-                                             '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>기획서 데이터를 불러오는 중...</span></div>' +
-                                             '<iframe class="' + frameCls + '" onload="hidePdfLoader(this)" src="' + safeUrl + '#page=1&view=FitH&toolbar=0&navpanes=0"></iframe>' +
-                                         '</div>' +
-                                     '</div>' +
+                                     '<div class="mobile-pdf-banner"><span>📱 모바일/태블릿에서는 1페이지만 미리보기로 표시될 수 있습니다.</span><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">전체 페이지 원본 열기 ↗</a></div>' +
+                                     '<div class="stage-canvas-center"><div class="pdf-frame-holder" id="holder-' + paneId + '">' +
+                                         '<div class="pdf-loading-overlay"><div class="tactical-spinner"></div><span>기획서 데이터를 불러오는 중...</span></div>' +
+                                         '<iframe class="' + frameCls + '" onload="hidePdfLoader(this)" src="' + safeUrl + '#page=1&view=FitH&toolbar=0&navpanes=0"></iframe>' +
+                                     '</div></div>' +
                                  '</div>';
                 } else if (as.type === 'video') {
                     panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                                     '<div class="stage-control-bar">' +
-                                         '<div class="stage-doc-info">' +
-                                             '<i class="fas fa-circle-play" style="color:var(--accent-green);"></i>' +
-                                             '<span>' + as.title + '</span>' +
-                                         '</div>' +
-                                     '</div>' +
-                                     '<div class="video-stage-inner">' +
-                                         '<div class="video-embed-box"><iframe src="' + as.url + '" allowfullscreen></iframe></div>' +
-                                     '</div>' +
+                                     '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-circle-play" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div></div>' +
+                                     '<div class="video-stage-inner"><div class="video-embed-box"><iframe src="' + as.url + '" allowfullscreen></iframe></div></div>' +
                                  '</div>';
                 } else if (as.type === 'excel-combined') {
                     var safeDl = encodeURI(as.downloadUrl);
                     panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                                     '<div class="stage-control-bar">' +
-                                         '<div class="stage-doc-info">' +
-                                             '<i class="fas fa-file-excel" style="color:var(--accent-green);"></i>' +
-                                             '<span>' + as.title + ' (시연 영상 & 엑셀 원본)</span>' +
-                                         '</div>' +
-                                     '</div>' +
+                                     '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-file-excel" style="color:var(--accent-gold);"></i><span>' + as.title + ' (시연 영상 & 엑셀 원본)</span></div></div>' +
                                      '<div class="video-stage-inner">' +
                                          '<div class="video-embed-box with-dl"><iframe src="' + as.videoUrl + '" allowfullscreen></iframe></div>' +
                                          '<div class="file-action-card">' +
-                                             '<div class="file-action-text">' +
-                                                 '<h4><i class="fas fa-file-excel" style="color:var(--accent-green);"></i> Excel / VBA 시뮬레이터 원본 (.xlsm)</h4>' +
-                                                 '<p>기획 데이터 검증 및 자동화에 사용된 실제 엑셀 매크로 원본 파일을 확인하실 수 있습니다.</p>' +
-                                             '</div>' +
-                                             '<a href="' + safeDl + '" download class="btn-large-orig">' +
-                                                 '<i class="fas fa-download"></i> 시뮬레이터 파일 다운로드' +
-                                             '</a>' +
+                                             '<div class="file-action-text"><h4><i class="fas fa-file-excel" style="color:var(--accent-green-bright);"></i> Excel / VBA 시뮬레이터 원본 (.xlsm)</h4><p>기획 데이터 검증 및 자동화에 사용된 실제 엑셀 매크로 원본 파일을 확인하실 수 있습니다.</p></div>' +
+                                             '<a href="' + safeDl + '" download class="btn-large-orig"><i class="fas fa-download"></i> 시뮬레이터 파일 다운로드</a>' +
                                          '</div>' +
                                      '</div>' +
                                  '</div>';
                 } else if (as.type === 'link') {
                     panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                                     '<div class="stage-control-bar">' +
-                                         '<div class="stage-doc-info">' +
-                                             '<i class="fas fa-database" style="color:var(--accent-green);"></i>' +
-                                             '<span>' + as.title + '</span>' +
-                                         '</div>' +
-                                     '</div>' +
-                                     '<div class="video-stage-inner">' +
-                                         '<div class="file-action-card">' +
-                                             '<div class="file-action-text">' +
-                                                 '<h4><i class="fas fa-database" style="color:var(--accent-green);"></i> 외부 상세 기획 데이터베이스 (Notion)</h4>' +
-                                                 '<p>세부 테이블 명세와 협업 기획 히스토리가 아카이빙된 노션 데이터베이스로 이동합니다.</p>' +
-                                             '</div>' +
-                                             '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig">' +
-                                                 '<i class="fas fa-up-right-from-square"></i> 새 창에서 Notion 기획서 열기' +
-                                             '</a>' +
-                                         '</div>' +
-                                     '</div>' +
+                                     '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-database" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div></div>' +
+                                     '<div class="video-stage-inner"><div class="file-action-card">' +
+                                         '<div class="file-action-text"><h4><i class="fas fa-database" style="color:var(--accent-sky);"></i> 외부 상세 기획 데이터베이스 (Notion)</h4><p>세부 테이블 명세와 협업 기획 히스토리가 아카이빙된 노션 데이터베이스로 이동합니다.</p></div>' +
+                                         '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig"><i class="fas fa-up-right-from-square"></i> 새 창에서 Notion 기획서 열기</a>' +
+                                     '</div></div>' +
                                  '</div>';
+                } else if (as.type === 'websim-ttk') {
+                    hasTtkSim = true;
+                    panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' + renderTtkSimHtml() + '</div>';
+                } else if (as.type === 'websim-combat') {
+                    hasCombatSim = true;
+                    panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' + renderCombatSimHtml() + '</div>';
                 }
             }
 
             document.getElementById('modalAssetTabs').innerHTML = tabsHtml;
             document.getElementById('modalViewerBox').innerHTML = panesHtml;
+
+            if (hasTtkSim) updateTtkSim();
+            if (hasCombatSim) updateCombatSim();
 
             for (var m = 0; m < p.assets.length; m++) {
                 if (p.assets[m].type === 'pdf' && p.assets[m].altUrls) {
@@ -3849,49 +4071,36 @@
 
         function checkDeepLinkOnLoad() {
             var hash = window.location.hash || '';
-            if (hash === '#portfolio') {
-                openMasterPortfolio();
-                return;
-            }
+            if (hash === '#portfolio') { openMasterPortfolio(); return; }
             var match = hash.match(/^#project-(\d+)(?:-(\d+))?$/);
             if (match) {
                 var pIdx = parseInt(match[1], 10);
                 var aIdx = match[2] ? parseInt(match[2], 10) : 0;
-                if (projectsData[pIdx]) {
-                    openModal(pIdx, aIdx);
-                }
+                if (projectsData[pIdx]) openModal(pIdx, aIdx);
             }
         }
 
         document.addEventListener('click', function(e) {
-            if (e.target.id === 'projectModal' || e.target.closest('#modalCloseBtn')) {
-                closeProjectModal();
-            }
+            if (e.target.id === 'projectModal' || e.target.closest('#modalCloseBtn')) closeProjectModal();
         });
 
         window.addEventListener('keydown', function(e) {
             var modal = document.getElementById('projectModal');
             var isOpen = modal && modal.classList.contains('is-open');
             if (!isOpen) {
-                if (!introFinished && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
-                    finishIntro(false);
-                }
+                if (!introFinished && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) finishIntro(false);
                 return;
             }
-
-            if (e.key === 'Escape') {
-                closeProjectModal();
-            } else if (!isMasterPortfolioOpen && e.key === 'ArrowLeft') {
-                navigateProject(-1);
-            } else if (!isMasterPortfolioOpen && e.key === 'ArrowRight') {
-                navigateProject(1);
-            }
+            if (e.key === 'Escape') closeProjectModal();
+            else if (!isMasterPortfolioOpen && e.key === 'ArrowLeft') navigateProject(-1);
+            else if (!isMasterPortfolioOpen && e.key === 'ArrowRight') navigateProject(1);
         });
 
         window.addEventListener('hashchange', checkDeepLinkOnLoad);
 
         buildListView();
-        runIntroSequence();
+        loadViewedState();
+        runIntroSequence(false);
         checkDeepLinkOnLoad();
     </script>
 </body>

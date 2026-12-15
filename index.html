@@ -219,11 +219,11 @@
     .cp-header-title { font-size: 0.86rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 7px; }
     .cp-header-title i { color: var(--accent-gold); }
     .cp-exp-badge { font-size: 0.72rem; font-weight: 800; color: #090D14; background: var(--accent-gold); padding: 2px 9px; border-radius: 4px; }
-    .cp-timeline { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .cp-timeline { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px; }
     .cp-item {
       display: flex; align-items: flex-start; gap: 10px;
       background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 7px; padding: 8px 11px;
+      border-radius: 7px; padding: 7px 11px;
     }
     .cp-item.current-career {
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
@@ -233,12 +233,17 @@
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
       border-color: rgba(56, 189, 248, 0.42);
     }
+    .cp-item.solo-career {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
     .cp-tag {
       font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
-      flex-shrink: 0; margin-top: 2px; min-width: 52px; text-align: center;
+      flex-shrink: 0; margin-top: 2px; min-width: 54px; text-align: center;
     }
     .cp-tag.now { background: var(--accent-gold); color: #090D14; }
     .cp-tag.work { background: var(--accent-sky); color: #051322; }
+    .cp-tag.solo { background: rgba(16, 185, 129, 0.2); color: var(--accent-green-bright); border: 1px solid rgba(52, 211, 153, 0.48); }
     .cp-tag.edu { background: rgba(56, 189, 248, 0.16); color: var(--accent-sky); border: 1px solid rgba(56, 189, 248, 0.38); }
     .cp-tag.univ { background: rgba(255, 255, 255, 0.1); color: var(--text-sub); }
     .cp-body { flex: 1; min-width: 0; }
@@ -1066,14 +1071,14 @@
           <span>끈기 있는 데이터 기반의 게임 체인저</span> · 기획자 이재영입니다.
         </div>
 
-        <div class="fc-career-strip">
-          <div class="fc-career-pill">
-            <i class="fas fa-futbol"></i>
-            <span><strong>FC 시리즈 15년+</strong> 꾸준한 플레이 · 역대 컨텐츠·시스템 체감</span>
-          </div>
+    <div class="fc-career-strip">
           <div class="fc-career-pill">
             <i class="fas fa-trophy"></i>
-            <span>FCO <strong>챔피언스 티어</strong></span>
+            <span><strong>FC 시리즈 15년+</strong> · 현역 <strong>챔피언스 티어</strong> 유지</span>
+          </div>
+          <div class="fc-career-pill">
+            <i class="fas fa-clipboard-check"></i>
+            <span><strong>실제 축구 전술 분석</strong> → 인게임 개선·신규 콘텐츠 기획 도출</span>
           </div>
         </div>
 
@@ -1099,9 +1104,9 @@
       </div>
 
       <div class="career-profile-card">
-        <div class="cp-header">
+<div class="cp-header">
           <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER & PROFILE SUMMARY</span>
-          <span class="cp-exp-badge tactical-font">LIVE QA & GAME DESIGN</span>
+          <span class="cp-exp-badge tactical-font">LIVE QA · 16M GAME DESIGN</span>
         </div>
 
         <div class="cp-timeline">
@@ -1123,7 +1128,18 @@
                 <strong>Electronic Arts Korea — Gameplay 밸런스 QA</strong>
                 <span class="cp-period">2022.10 ~ 2024.10 (2년)</span>
               </div>
-              <span class="cp-desc">개발 초기~라이브 서비스 전 단계 밸런스 검증, 인게임 테스트 및 다부서 유기적 협업</span>
+              <span class="cp-desc">9·10차 넥스트 필드 압박 스테미너 로직 개선 제안·메타 다변화 검증 및 개발~라이브 전 과정 협업</span>
+            </div>
+          </div>
+
+          <div class="cp-item solo-career">
+            <span class="cp-tag solo tactical-font">실전독학</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>실전 기획 독학 & 1인 게임 개발 (기여도 100%)</strong>
+                <span class="cp-period">2026.02 ~ 2026.09 (8개월)</span>
+              </div>
+              <span class="cp-desc">축구 전략 리듬·디펜스 게임 100% 단독 기획·엔진 구현 및 Excel VBA 전투·TTK 시뮬레이터 구축</span>
             </div>
           </div>
 
@@ -1132,7 +1148,7 @@
             <div class="cp-body">
               <div class="cp-top-line">
                 <strong>유니티 엔진 기반 모바일 게임 기획자 양성</strong>
-                <span class="cp-period">2025.06 ~ 2026.01</span>
+                <span class="cp-period">2025.06 ~ 2026.01 (8개월)</span>
               </div>
               <span class="cp-desc">10인 팀 협업(기획 4·개발 6) PM·전체 레벨 디자인·컨셉 기획 및 VBA 데이터 툴 구축 (최우수 수료)</span>
             </div>

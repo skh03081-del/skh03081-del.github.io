@@ -706,6 +706,11 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .tab-main-title { font-size: 0.87rem; font-weight: 800; color: #FFFFFF; }
+    /* 6종 다중 문서 탭일 때 한 줄에 깔끔하게 들어가도록 밀도 최적화 */
+    .deck-tabs-grid.dense-tabs { gap: 6px; }
+    .deck-tabs-grid.dense-tabs .asset-tab-btn { padding: 5px 10px; gap: 6px; }
+    .deck-tabs-grid.dense-tabs .tab-num-box { width: 21px; height: 21px; font-size: 0.73rem; }
+    .deck-tabs-grid.dense-tabs .tab-main-title { font-size: 0.81rem; }
     .asset-tab-btn.active {
       background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
       border-color: #FFFFFF; color: #090D14; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
@@ -1041,8 +1046,8 @@
   <header class="hero-intro" id="top-profile">
     <div class="hero-marquee">
       <div class="marquee-track">
+        <div class="marquee-item"><img src="P12.png" alt=""></div>
         <div class="marquee-item"><img src="P3.png" alt=""></div>
-        <div class="marquee-item"><img src="P4.png" alt=""></div>
         <div class="marquee-item"><img src="P2.png" alt=""></div>
         <div class="marquee-item"><img src="P10.png" alt=""></div>
         <div class="marquee-item"><img src="P6_1.PNG" alt=""></div>
@@ -1051,8 +1056,8 @@
         <div class="marquee-item"><img src="P8.png" alt=""></div>
         <div class="marquee-item"><img src="P9.jpg" alt=""></div>
         <div class="marquee-item"><img src="P5.png" alt=""></div>
+        <div class="marquee-item"><img src="P12.png" alt=""></div>
         <div class="marquee-item"><img src="P3.png" alt=""></div>
-        <div class="marquee-item"><img src="P4.png" alt=""></div>
         <div class="marquee-item"><img src="P2.png" alt=""></div>
         <div class="marquee-item"><img src="P10.png" alt=""></div>
         <div class="marquee-item"><img src="P6_1.PNG" alt=""></div>
@@ -1071,7 +1076,7 @@
           <span>끈기 있는 데이터 기반의 게임 체인저</span> · 기획자 이재영입니다.
         </div>
 
-    <div class="fc-career-strip">
+        <div class="fc-career-strip">
           <div class="fc-career-pill">
             <i class="fas fa-trophy"></i>
             <span><strong>FC 시리즈 15년+</strong> · 현역 <strong>챔피언스 티어</strong> 유지</span>
@@ -1104,7 +1109,7 @@
       </div>
 
       <div class="career-profile-card">
-<div class="cp-header">
+        <div class="cp-header">
           <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER & PROFILE SUMMARY</span>
           <span class="cp-exp-badge tactical-font">LIVE QA · 16M GAME DESIGN</span>
         </div>
@@ -1250,18 +1255,44 @@
 
       <div class="formation-columns">
 
-        <!-- [1열: FW 공격진 3인] -->
+        <!-- [1열: FW 공격진 3인 — RW(신규 FCO 6종) → ST(FCO 라이브 개선) → LW(MLB 라이벌 분석)] -->
         <div class="pitch-col fw-col">
-          <!-- 0: RW FCO 라이브 서비스 개선 -->
+          <!-- 0: RW FCO 감독 리뉴얼 · 연속 강화 시스템 기획 (6종 PDF) -->
           <div class="slot-rw">
             <div class="player-float-wrap">
-              <div class="player-card captain-card" data-idx="0" data-cats="solo core fco research" onclick="openModal(0)">
+              <div class="player-card captain-card" data-idx="0" data-cats="solo core fco research collab" onclick="openModal(0)">
+                <div class="pc-hover-tooltip">
+                  <span class="tip-sub">👤 개인 100% · FCO 아웃게임 시스템 & UI 설계 6종</span>
+                  <p class="tip-desc">감독 시스템 리뉴얼(12주 LP 순환·UI 23종) 및 선수 연속 강화(전용 재료 격리·UI 14종) 종합기획서·배치도·상세설계서</p>
+                </div>
+                <div class="pc-header-row">
+                  <span class="pc-pos-cluster"><span class="pos-badge fw">RW</span><span class="captain-armband">[C] 핵심</span></span>
+                  <span class="doc-badge gold">📑 자료 6종</span>
+                </div>
+                <div class="pc-thumb">
+                  <span class="work-type-chip solo">👤 1인 100%</span>
+                  <span class="viewed-check-chip">✓ 열람함</span>
+                  <img src="P12.png" alt="FCO 감독 리뉴얼 및 연속 강화 시스템 기획">
+                </div>
+                <h3 class="pc-title">FCO 감독·연속강화 기획</h3>
+                <div class="pc-bottom-line">
+                  <p class="pc-metric">시스템 2종 · UI 명세 37화면</p>
+                  <span class="pc-arrow">열람 ▶</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1: ST FCO 라이브 서비스 개선 -->
+          <div class="slot-st">
+            <div class="player-float-wrap">
+              <div class="player-card captain-card" data-idx="1" data-cats="solo core fco research" onclick="openModal(1)">
                 <div class="pc-hover-tooltip">
                   <span class="tip-sub">👤 개인 100% · EA Korea 실무 기반 개선</span>
                   <p class="tip-desc">로빙 스루 83% 급감 원인(수비 AI 간접 너프) 규명 및 2,000건+ 유저 여론·패치 영향도 검증</p>
                 </div>
                 <div class="pc-header-row">
-                  <span class="pc-pos-cluster"><span class="pos-badge fw">RW</span><span class="captain-armband">[C] 핵심</span></span>
+                  <span class="pc-pos-cluster"><span class="pos-badge fw">ST</span><span class="captain-armband">[C] 핵심</span></span>
                   <span class="doc-badge gold">📑 자료 4종</span>
                 </div>
                 <div class="pc-thumb">
@@ -1278,16 +1309,16 @@
             </div>
           </div>
 
-          <!-- 1: ST MLB 9이닝스 라이벌 분석 -->
-          <div class="slot-st">
+          <!-- 2: LW MLB 9이닝스 라이벌 분석 -->
+          <div class="slot-lw">
             <div class="player-float-wrap">
-              <div class="player-card captain-card" data-idx="1" data-cats="solo core fco research collab" onclick="openModal(1)">
+              <div class="player-card captain-card" data-idx="2" data-cats="solo core fco research collab" onclick="openModal(2)">
                 <div class="pc-hover-tooltip">
                   <span class="tip-sub">👤 개인 100% · 과금 효율 & UX/QA 명세</span>
                   <p class="tip-desc">무과금(94.4) vs 과금(108.3) 3주 육성 비교, 랭킹전·라인업 조작 90% 단축 및 QA 예외 설계</p>
                 </div>
                 <div class="pc-header-row">
-                  <span class="pc-pos-cluster"><span class="pos-badge fw">ST</span><span class="captain-armband">[C] 핵심</span></span>
+                  <span class="pc-pos-cluster"><span class="pos-badge fw">LW</span><span class="captain-armband">[C] 핵심</span></span>
                   <span class="doc-badge gold">★ 신규 13p</span>
                 </div>
                 <div class="pc-thumb">
@@ -1302,32 +1333,6 @@
                 <h3 class="pc-title">MLB 라이벌 분석·UX 개선</h3>
                 <div class="pc-bottom-line">
                   <p class="pc-metric">A/B 과금 검증 · 조작 90%↓</p>
-                  <span class="pc-arrow">열람 ▶</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2: LW FCO 신규 시스템 설계 -->
-          <div class="slot-lw">
-            <div class="player-float-wrap">
-              <div class="player-card captain-card" data-idx="2" data-cats="solo core fco research collab" onclick="openModal(2)">
-                <div class="pc-hover-tooltip">
-                  <span class="tip-sub">👤 개인 100% · FC ONLINE 감독의 전술 노트</span>
-                  <p class="tip-desc">수집-조합-시너지-성장 루프, 매니저 시즌 패스(1,900 FC)·감독팩 투트랙 BM 및 UI 설계</p>
-                </div>
-                <div class="pc-header-row">
-                  <span class="pc-pos-cluster"><span class="pos-badge fw">LW</span><span class="captain-armband">[C] 핵심</span></span>
-                  <span class="doc-badge gold">★ FCO 제안</span>
-                </div>
-                <div class="pc-thumb">
-                  <span class="work-type-chip solo">👤 1인 100%</span>
-                  <span class="viewed-check-chip">✓ 열람함</span>
-                  <img src="P4.png" alt="FCO 신규 시스템 설계">
-                </div>
-                <h3 class="pc-title">FCO 신규 시스템 설계</h3>
-                <div class="pc-bottom-line">
-                  <p class="pc-metric">코어 루프 · 시즌패스 경제</p>
                   <span class="pc-arrow">열람 ▶</span>
                 </div>
               </div>
@@ -1580,29 +1585,29 @@
           </div>
         </div>
         <ul class="cap-points-list">
-          <li class="cap-interactive" onclick="openModal(0, 0)">
+          <li class="cap-interactive" onclick="openModal(1, 0)">
             <div class="cap-point-head">
               <strong>15년 FC 시리즈 경험 & 챔피언스 메타 이해</strong>
               <span class="cap-proof-tag">챔피언스 유지</span>
             </div>
             <p>장기간 축적한 시리즈 컨텐츠 경험과 현역 챔피언스 티어 플레이를 바탕으로 인게임 공수 메타 및 스쿼드 성장 구조를 정확히 짚어냅니다.</p>
-            <span class="cap-jump-link">근거 열람: RW FCO 밸런스 개선안 ↗</span>
+            <span class="cap-jump-link">근거 열람: ST FCO 밸런스 개선안 ↗</span>
+          </li>
+          <li class="cap-interactive" onclick="openModal(0, 0)">
+            <div class="cap-point-head">
+              <strong>논리적 문서 작성 & 아웃게임 시스템 구체화</strong>
+              <span class="cap-proof-tag">기획·설계 6종</span>
+            </div>
+            <p>감독 시스템 리뉴얼(12주 LP 밸런스·지휘 구단 시너지)과 선수 연속 강화(전용 재료 격리·횟수 상한)를 종합기획서·배치도·UI 명세서 6종으로 설계했습니다.</p>
+            <span class="cap-jump-link">근거 열람: RW FCO 감독 리뉴얼·연속 강화 6종 ↗</span>
           </li>
           <li class="cap-interactive" onclick="openModal(2, 0)">
-            <div class="cap-point-head">
-              <strong>논리적 문서 작성 & 신규 시스템 구체화</strong>
-              <span class="cap-proof-tag">코어루프·BM</span>
-            </div>
-            <p>배경·문제 정의부터 세부 시스템 규칙, 기존 스쿼드 가치를 보존하는 시너지 루프와 투트랙 시즌패스 경제까지 논리적으로 설계합니다.</p>
-            <span class="cap-jump-link">근거 열람: LW FCO 감독의 전술 노트 ↗</span>
-          </li>
-          <li class="cap-interactive" onclick="openModal(1, 0)">
             <div class="cap-point-head">
               <strong>아웃게임 UX 직관화 & QA 예외 명세</strong>
               <span class="cap-proof-tag">조작 90% 단축</span>
             </div>
             <p>유저의 반복 조작 피로도를 줄이는 라인업·매칭 진행 UI 플로우와 함께 재화 차감·슬롯 교환 예외 처리까지 빈틈없이 명세합니다.</p>
-            <span class="cap-jump-link">근거 열람: ST MLB 라이벌 UX 개선안 ↗</span>
+            <span class="cap-jump-link">근거 열람: LW MLB 라이벌 UX 개선안 ↗</span>
           </li>
         </ul>
       </div>
@@ -1618,13 +1623,13 @@
           </div>
         </div>
         <ul class="cap-points-list">
-          <li class="cap-interactive" onclick="openModal(0, 2)">
+          <li class="cap-interactive" onclick="openModal(1, 2)">
             <div class="cap-point-head">
               <strong>정량·정성 라이브 유저 동향 리서치</strong>
               <span class="cap-proof-tag">2,000건+ 분석</span>
             </div>
             <p>대규모 커뮤니티 여론 분석, 무과금 vs 과금 계정 직접 비교 육성, Open API 표본 분석으로 유저 이탈·불만 병목을 실증합니다.</p>
-            <span class="cap-jump-link">근거 열람: RW FCO 플레이·여론 리서치 ↗</span>
+            <span class="cap-jump-link">근거 열람: ST FCO 플레이·여론 리서치 ↗</span>
           </li>
           <li class="cap-interactive" onclick="openModal(3, 3)">
             <div class="cap-point-head">
@@ -1656,13 +1661,13 @@
           </div>
         </div>
         <ul class="cap-points-list">
-          <li class="cap-interactive" onclick="openModal(0, 3)">
+          <li class="cap-interactive" onclick="openModal(1, 3)">
             <div class="cap-point-head">
               <strong>EA Korea · 컴투스 실무 기반 프로세스</strong>
               <span class="cap-proof-tag">현업 QA 실무</span>
             </div>
             <p>EA Korea 및 컴투스 현업 QA 근무를 통해 체득한 개발 초기~라이브 전 단계 워크플로우와 Jira·Confluence 협업 체계에 익숙합니다.</p>
-            <span class="cap-jump-link">근거 열람: RW FCO 패치 영향 분석서 ↗</span>
+            <span class="cap-jump-link">근거 열람: ST FCO 패치 영향 분석서 ↗</span>
           </li>
           <li class="cap-interactive" onclick="openModal(3, 1)">
             <div class="cap-point-head">
@@ -1809,7 +1814,7 @@
 
     function loadViewedState() {
       try {
-        var raw = localStorage.getItem('ljy_viewed_v1');
+        var raw = localStorage.getItem('ljy_viewed_v2');
         if (raw) viewedMap = JSON.parse(raw) || {};
       } catch (e) { viewedMap = {}; }
       refreshViewedBadges();
@@ -1817,13 +1822,13 @@
 
     function markProjectViewed(idx) {
       viewedMap[String(idx)] = true;
-      try { localStorage.setItem('ljy_viewed_v1', JSON.stringify(viewedMap)); } catch (e) {}
+      try { localStorage.setItem('ljy_viewed_v2', JSON.stringify(viewedMap)); } catch (e) {}
       refreshViewedBadges();
     }
 
     window.resetViewedProjects = function() {
       viewedMap = {};
-      try { localStorage.removeItem('ljy_viewed_v1'); } catch (e) {}
+      try { localStorage.removeItem('ljy_viewed_v2'); } catch (e) {}
       refreshViewedBadges();
       showCopyToast('열람 표시가 초기화되었습니다.');
     };
@@ -1852,10 +1857,10 @@
     var masterPortfolioDoc = {
       tag: "MASTER PORTFOLIO · 36 PAGES PDF",
       title: "이재영 종합 게임 기획 포트폴리오 (36p)",
-      desc: "이력 및 실무 경력 소개부터 1인 기획·개발(기여도 100%, RHYTHM ELEVEN 등), 10인 팀 협업(기획 4·개발 6, 코코두기 초기 컨셉·전체 레벨 디자인·PM·VBA 툴), FCO 밸런스 개선안 및 신규 시스템(감독의 전술 노트), 데이터 분석까지 한 권으로 집약한 종합 포트폴리오입니다.",
+      desc: "이력 및 실무 경력 소개부터 1인 기획·개발(기여도 100%, RHYTHM ELEVEN 등), 10인 팀 협업(기획 4·개발 6, 코코두기 초기 컨셉·전체 레벨 디자인·PM·VBA 툴), FCO 라이브 밸런스 개선안 및 아웃게임 신규·리뉴얼 시스템 기획, 데이터 분석까지 한 권으로 집약한 종합 포트폴리오입니다.",
       achievements: [
         { title: "Part 1 · 1인 개발(100%) & 10인 협업(PM·레벨·VBA)", desc: "축구 전략 리듬 'RHYTHM ELEVEN' 1인 단독 기획·개발 및 10인 팀 협업 '코코두기'(컨셉 기획·전체 레벨·PM·오입력 방지 VBA 툴) 수록" },
-        { title: "Part 2 · 라이브 밸런스 & 신규 시스템 제안 (개인 100%)", desc: "EA Korea 실무 기반 FCO 로빙 스루·수비 AI 밸런스 개선안, FCO '감독의 전술 노트' 시스템·BM, 배그 브릿지 총기 기획 수록" },
+        { title: "Part 2 · 라이브 밸런스 & 신규 시스템 제안 (개인 100%)", desc: "EA Korea 실무 기반 FCO 로빙 스루·수비 AI 밸런스 개선안, FCO 아웃게임 신규·리뉴얼 시스템 기획, 배그 브릿지 총기 기획 수록" },
         { title: "Part 3 · 정량 데이터 모델링 & 이력 요약", desc: "Python·QGIS 복합 가중치 기반 최적 입지 데이터 분석 및 실무 협업 툴킷·경력 사항 수록" }
       ],
       assets: [
@@ -1967,8 +1972,39 @@
     var projectsData = [
       {
         pos: "RW", posGroup: "fw", isCore: true, workMode: "solo", listBadge: "👤 개인 프로젝트 100%",
+        cats: "solo core fco research collab",
+        tag: "RW · [C] 핵심 대표작 · 개인 100% (FC ONLINE OUT-GAME SYSTEM & UI SPEC 6종)",
+        title: "FC 온라인 아웃게임 시스템 기획 2종 (감독 리뉴얼 · 선수 연속 강화)", img: "P12.png",
+        roleBoard: {
+          badge: "👤 1인 단독 시스템 · UI/UX 기획", total: "전체 기여도 100%",
+          bars: [
+            ["감독 리뉴얼 3종 (12주 LP 밸런스 · 배치도 · UI 23종)", 100, "100% (단독)"],
+            ["선수 연속 강화 3종 (전용 재료 격리 · 배치도 · UI 14종)", 100, "100% (단독)"]
+          ]
+        },
+        desc: "FC 온라인 숙련 유저의 육성 포화와 다회차 강화 반복 피로도·보유 카드 오소모 문제를 해결하기 위해, [감독 시스템 리뉴얼]과 [선수 연속 강화 시스템] 2개 주제를 각각 '종합 시스템 기획서 + 전체 화면 배치도 + UI 화면 상세 설계서(총 37화면)' 6종 세트로 100% 단독 설계한 프로젝트입니다.",
+        bullets: [
+          "감독 시스템 리뉴얼 (3종) : 실제 지휘 구단 시너지(선발 5명), 분기 팀교체(12주·15,300 LP) 순환 경제 및 UI-01~23 상세 명세",
+          "선수 연속 강화 시스템 (3종) : 전용 [강화 재료] 분리, 보유량 기반 횟수 상한(최대 10회)·+1강 즉시 종료 및 UI-01~14 상세 명세"
+        ],
+        achievements: [
+          { title: "감독 시스템 리뉴얼 · 12주 LP 재화 밸런스 (자료 01~03)", desc: "급여·수수료 쿠폰·팀교체 주기(12~14주)에 맞춘 전용 재화(15,300 LP, J-커브)와 지휘 구단 고유 시너지(선발 5명)·3슬롯 중복 잠금·대표팀 공유 구조를 설계했습니다." },
+          { title: "선수 연속 강화 · 전용 재료 격리 & 횟수 상한 (자료 04~06)", desc: "[일반|연속] 탭 분리, 3대 경로 [강화 재료] 태깅·저가 카드 우선 소모, 가용 재료 기반 횟수 제한(최대 10회·120초→26초 단축) 및 보호 BP 부족 선제 정지를 설계했습니다." },
+          { title: "전체 화면 배치도 & 총 37개 화면 UI/예외 명세", desc: "감독 리뉴얼(UI-01~23)과 연속 강화(UI-01~14)의 전체 플로우차트, 의도된 UX 이원화(재화·재료 부족 분기), 컴포넌트 활성/차단 및 엣지 케이스를 표준 문서화했습니다." }
+        ],
+        assets: [
+          { type: "pdf", title: "[감독] 종합 기획서", url: "감독 시스템 리뉴얼_종합기획서.pdf", portrait: true },
+          { type: "pdf", title: "[감독] 전체 화면 배치도", url: "감독 시스템 리뉴얼_전체 화면 배치도.pdf", portrait: false },
+          { type: "pdf", title: "[감독] UI 상세 설계서", url: "감독 시스템 리뉴얼_UI 화면 상세 설계서.pdf", portrait: false },
+          { type: "pdf", title: "[연속강화] 종합 기획서", url: "연속 강화 _종합기획서.pdf", altUrls: ["연속 강화_종합기획서.pdf"], portrait: true },
+          { type: "pdf", title: "[연속강화] 전체 화면 배치도", url: "연속 강화 _전체 화면 배치도.pdf", altUrls: ["연속 강화_전체 화면 배치도.pdf"], portrait: false },
+          { type: "pdf", title: "[연속강화] UI 상세 설계서", url: "연속 강화 _UI 화면 상세 설계서.pdf", altUrls: ["연속 강화_UI 화면 상세 설계서.pdf"], portrait: false }
+        ]
+      },
+      {
+        pos: "ST", posGroup: "fw", isCore: true, workMode: "solo", listBadge: "👤 개인 프로젝트 100%",
         cats: "solo core fco research",
-        tag: "RW · [C] 핵심 대표작 · 개인 100% (EA KOREA 실무 기반)",
+        tag: "ST · [C] 핵심 대표작 · 개인 100% (EA KOREA 실무 기반)",
         title: "FC 온라인 라이브 서비스 개선 제안", img: "P3.png",
         roleBoard: {
           badge: "👤 1인 단독 기획 프로젝트", total: "전체 기여도 100%",
@@ -1995,9 +2031,9 @@
         ]
       },
       {
-        pos: "ST", posGroup: "fw", isCore: true, workMode: "solo", listBadge: "👤 개인 프로젝트 100%",
+        pos: "LW", posGroup: "fw", isCore: true, workMode: "solo", listBadge: "👤 개인 프로젝트 100%",
         cats: "solo core fco research collab",
-        tag: "ST · [C] 핵심 대표작 · 개인 100% (SPORTS ECONOMY & UX/QA)",
+        tag: "LW · [C] 핵심 대표작 · 개인 100% (SPORTS ECONOMY & UX/QA)",
         title: "MLB 9이닝스 라이벌 과금 검증 및 아웃게임 UX 개선", img: "P11.png",
         roleBoard: {
           badge: "👤 1인 단독 분석·UX 기획", total: "전체 기여도 100%",
@@ -2018,32 +2054,6 @@
         ],
         assets: [
           { type: "pdf", title: "MLB 라이벌 분석 보고서 (13p)", url: "P11.pdf", altUrls: ["P11.PDF", "P11_1.pdf", "MLB 라이벌 보고서.pdf"], portrait: true }
-        ]
-      },
-      {
-        pos: "LW", posGroup: "fw", isCore: true, workMode: "solo", listBadge: "👤 개인 프로젝트 100%",
-        cats: "solo core fco research collab",
-        tag: "LW · [C] 핵심 대표작 · 개인 100% (FC ONLINE NEW SYSTEM)",
-        title: "FC 온라인 신규 시스템 설계 (감독의 전술 노트)", img: "P4.png",
-        roleBoard: {
-          badge: "👤 1인 단독 시스템·BM 기획", total: "전체 기여도 100%",
-          bars: [
-            ["신규 시스템 코어 루프 & 팀 관리 UI 화면 설계", 100, "100% (단독)"],
-            ["매니저 시즌패스·감독팩 투트랙 BM 경제 설계", 100, "100% (단독)"]
-          ]
-        },
-        desc: "기존 팀컬러에만 집중된 메타 한계를 극복하기 위해 감독 카드 수집-클럽 조합-케미 시너지-지도력(Lv.1~5) 성장으로 순환하는 '감독의 전술 노트' 시스템과 유저 성향별 투트랙 BM을 100% 단독 설계한 제안서입니다.",
-        bullets: [
-          "감독 카드 수집-조합-시너지-지도력 성장이 순환하는 코어 루프 및 팀 관리 UI 설계",
-          "라이트 유저용 매니저 시즌 패스(1,900 FC) & 헤비 유저용 감독팩(9,900 FC) 투트랙 BM"
-        ],
-        achievements: [
-          { title: "기존 스쿼드 가치를 보존하는 코어 루프", desc: "인기 클럽 스쿼드를 교체할 필요 없이 감독-클럽 케미 시너지와 지도력 성장축을 더해 엔드 컨텐츠와 복귀 유저 안착을 동시에 해결했습니다." },
-          { title: "직관적인 '전술 노트 · 감독 사무실' UI 설계", desc: "로비 → 팀 관리 내 전술 노트 탭을 신설해 감독 슬롯, 보유 목록, 케미 시너지 미리보기를 한눈에 파악하도록 구성했습니다." },
-          { title: "소비 성향별 맞춤형 투트랙 유료화(BM)", desc: "확정 성장형 '매니저 시즌 패스(1,900 FC)'와 즉시 시너지 체감형 '감독 추천 패키지(9,900 FC)'를 구분 설계해 참여도와 매출을 다각화했습니다." }
-        ],
-        assets: [
-          { type: "pdf", title: "신규 시스템 제안서", url: "P4_1_신규 시스템 제안서.pdf", portrait: false }
         ]
       },
       {
@@ -2675,7 +2685,9 @@
           '</div></div>' +
         '</div>';
 
-      document.getElementById('modalAssetTabs').innerHTML = '';
+      var tabsEl = document.getElementById('modalAssetTabs');
+      tabsEl.classList.remove('dense-tabs');
+      tabsEl.innerHTML = '';
       document.getElementById('modalViewerBox').innerHTML = panesHtml;
 
       verifyPdfUrlWithFallback(as, paneId);
@@ -2763,6 +2775,9 @@
         document.getElementById('deckPageNum').textContent = (currentAssetIndex + 1) + ' / ' + p.assets.length;
       } else { docDeck.classList.remove('has-multi'); }
 
+      var tabsEl = document.getElementById('modalAssetTabs');
+      tabsEl.classList.toggle('dense-tabs', p.assets.length >= 6);
+
       var tabsHtml = '';
       var panesHtml = '';
       var hasTtkSim = false;
@@ -2835,7 +2850,7 @@
         }
       }
 
-      document.getElementById('modalAssetTabs').innerHTML = tabsHtml;
+      tabsEl.innerHTML = tabsHtml;
       document.getElementById('modalViewerBox').innerHTML = panesHtml;
 
       if (hasTtkSim) updateTtkSim();
